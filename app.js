@@ -122,7 +122,6 @@
     };
     let players=[], squad={}, selectedSlot=0;
     const pitch=document.getElementById("squadSlots"), pool=document.getElementById("squadPlayerPool");
-    const escapeAttr=s=>esc(s).replace(/\`/g,"&#96;");
     const formationSelect=document.getElementById("squadFormation");
     const usedIds=()=>Object.values(squad).filter(Boolean).map(p=>p.id);
     function renderSlots(){
