@@ -124,3 +124,9 @@ body{background:radial-gradient(ellipse at 78% 8%,rgba(23,75,69,.34),transparent
  .home-cta .btn{width:100%;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feature-card,.gold-btn,.outline-btn{transition:none}}
+
+
+/* Don Emmanic DLS premium player card */
+.hero-art{min-height:460px}
+.hero-card-image{position:relative;z-index:3;display:block;width:min(100%,390px);max-height:470px;height:auto;object-fit:contain;border-radius:15px;border:1px solid rgba(217,164,65,.65);box-shadow:0 22px 65px rgba(0,0,0,.55),0 0 35px rgba(22,217,210,.17)}
+@media(max-width:760px){.hero-art{min-height:unset;padding:12px 0 20px}.hero-card-image{width:min(78%,310px);max-height:440px;margin:0 auto}.art-glow,.art-orbit,.art-caption,.art-number,.art-corner{display:none}}
