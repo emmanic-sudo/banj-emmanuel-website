@@ -108,6 +108,51 @@
     app.innerHTML=pageWrap('<section class="play-dls-hero"><p class="eyebrow">THE NEXT MATCH STARTS HERE</p><h1 class="page-title">READY TO<br><span class="gold">KICK OFF?</span></h1><p class="market-lead">Take the action to Dream League Soccer 2027. Choose your phone’s app store to open the official game listing.</p><div class="play-store-grid"><a class="play-store-card" href="https://apps.apple.com/ng/app/dream-league-soccer-2027/id1462911602" target="_blank" rel="noopener noreferrer"><span class="play-store-symbol"></span><span><small>FOR IPHONE & IPAD</small><b>Get DLS 27 on the App Store ↗</b></span></a><a class="play-store-card" href="https://play.google.com/store/apps/details?id=com.firsttouchgames.dls7" target="_blank" rel="noopener noreferrer"><span class="play-store-symbol">▶</span><span><small>FOR ANDROID</small><b>Get DLS 27 on Google Play ↗</b></span></a></div><p class="play-store-note">If DLS 27 is already installed, your phone may offer to open it from its store listing. This website cannot open a specific player or complete an in-game signing.</p></section><section class="play-dls-bottom"><p class="eyebrow">BACK TO THE MARKET</p><h2>FOUND YOUR NEXT<br><span class="gold">SUPERSTAR?</span></h2><a class="btn gold-btn" href="#/transfer-market">Browse player cards ↗</a></section>');
   }
 
+  async function renderSquadBuilder() {
+    app.innerHTML=pageWrap(`
+      <section class="squad-hero"><div><p class="eyebrow">BANJ EMMANUEL · DREAM TEAM STUDIO</p><h1 class="page-title">BUILD YOUR<br><span class="gold">DREAM XI.</span></h1><p class="market-lead">Pick players from the Transfer Market, choose your formation and put your ultimate team on the pitch.</p></div><div class="squad-hero-mark"><span>YOUR CLUB</span><b>XI</b><i>SELECT · POSITION · PLAY</i></div></section>
+      <section class="squad-controls"><div class="squad-control-group"><label for="squadFormation">FORMATION</label><select id="squadFormation"><option value="433">4-3-3 ATTACK</option><option value="4231">4-2-3-1</option><option value="352">3-5-2</option></select></div><div class="squad-stat"><small>PLAYERS SELECTED</small><strong id="squadCount">0 / 11</strong></div><div class="squad-stat"><small>TEAM RATING</small><strong id="squadRating">—</strong></div><button id="clearSquad" class="btn-small btn-quiet" type="button">Clear squad</button></section>
+      <div class="squad-layout"><section class="squad-pitch-panel"><div class="squad-pitch-heading"><div><p class="eyebrow">THE STARTING LINE-UP</p><h2>YOUR <span class="gold">PITCH.</span></h2></div><span id="squadFormationLabel">4-3-3</span></div><div id="squadPitch" class="squad-pitch" aria-label="Football pitch formation"><div class="pitch-lines"><span class="pitch-halfway"></span><span class="pitch-centre-circle"></span><span class="pitch-box pitch-box-top"></span><span class="pitch-box pitch-box-bottom"></span><span class="pitch-goal pitch-goal-top"></span><span class="pitch-goal pitch-goal-bottom"></span></div><div id="squadSlots" class="squad-slots"></div></div><p class="squad-hint">Tap a position, then choose a player. You can also drag a player card onto a position.</p></section>
+      <aside class="squad-player-panel"><div class="squad-pool-heading"><div><p class="eyebrow">YOUR PLAYER MARKET</p><h2>PLAYER <span class="gold">POOL.</span></h2></div><span id="squadPoolCount">0 PLAYERS</span></div><input id="squadSearch" class="squad-search" type="search" placeholder="Search your players…"><div id="squadPlayerPool" class="squad-player-pool"><div class="empty">Loading players…</div></div></aside></div>
+      <section class="squad-bottom"><p class="eyebrow">MAKE IT YOURS</p><h2>YOUR XI. <span class="gold">YOUR LEGACY.</span></h2><p class="muted">Add players to your Transfer Market from the Admin dashboard to use them here.</p><a class="text-link" href="#/transfer-market">Visit Transfer Market →</a></section>`);
+    const formations={
+      "433":[["LW",50,13],["ST",50,23],["RW",50,13],["CM",30,43],["CM",50,48],["CM",70,43],["LB",14,68],["CB",38,72],["CB",62,72],["RB",86,68],["GK",50,91]],
+      "4231":[["ST",50,15],["LAM",22,34],["CAM",50,39],["RAM",78,34],["CDM",37,55],["CDM",63,55],["LB",14,73],["CB",38,76],["CB",62,76],["RB",86,73],["GK",50,92]],
+      "352":[["ST",36,16],["ST",64,16],["LM",12,47],["CM",37,48],["CM",63,48],["RM",88,47],["CDM",50,64],["CB",22,78],["CB",50,81],["CB",78,78],["GK",50,93]]
+    };
+    let players=[], squad={}, selectedSlot=0;
+    const pitch=document.getElementById("squadSlots"), pool=document.getElementById("squadPlayerPool");
+    const escapeAttr=s=>esc(s).replace(/\`/g,"&#96;");
+    const formationSelect=document.getElementById("squadFormation");
+    const usedIds=()=>Object.values(squad).filter(Boolean).map(p=>p.id);
+    function renderSlots(){
+      const slots=formations[formationSelect.value];
+      document.getElementById("squadFormationLabel").textContent=formationSelect.value==="433"?"4-3-3":formationSelect.value==="4231"?"4-2-3-1":"3-5-2";
+      pitch.innerHTML=slots.map((s,n)=>{const p=squad[n];return '<button type="button" class="squad-slot '+(selectedSlot===n?"is-selected ":"")+(p?"has-player":"")+'" data-slot="'+n+'" style="left:'+s[1]+'%;top:'+s[2]+'%" aria-label="'+esc(s[0])+' position, '+(p?esc(p.name):"empty")+'"><span class="slot-position">'+esc(s[0])+'</span>'+(p?'<span class="slot-rating">'+esc(p.rating)+'</span><span class="slot-player-name">'+esc(p.name)+'</span>':'<span class="slot-plus">+</span><span class="slot-empty-label">ADD PLAYER</span>')+'</button>';}).join("");
+      pitch.querySelectorAll("[data-slot]").forEach(b=>{b.addEventListener("click",()=>{selectedSlot=Number(b.dataset.slot);renderSlots();renderPool();});b.addEventListener("dragover",e=>{e.preventDefault();b.classList.add("drop-target");});b.addEventListener("dragleave",()=>b.classList.remove("drop-target"));b.addEventListener("drop",e=>{e.preventDefault();b.classList.remove("drop-target");const id=e.dataTransfer.getData("text/plain");assignPlayer(id,Number(b.dataset.slot));});});
+      const chosen=Object.values(squad).filter(Boolean),avg=chosen.length?Math.round(chosen.reduce((n,p)=>n+Number(p.rating||0),0)/chosen.length):null;
+      document.getElementById("squadCount").textContent=chosen.length+" / 11";document.getElementById("squadRating").textContent=avg===null?"—":avg+" OVR";
+    }
+    function renderPool(){
+      const q=document.getElementById("squadSearch").value.trim().toLowerCase(),used=usedIds();
+      const rows=players.filter(p=>!used.includes(p.id)&&[p.name,p.club,p.position].join(" ").toLowerCase().includes(q));
+      document.getElementById("squadPoolCount").textContent=players.length+" PLAYERS";
+      pool.innerHTML=rows.length?rows.map(p=>'<button type="button" draggable="true" class="squad-player" data-player="'+p.id+'"><span class="squad-player-art">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'<b>'+esc(p.name.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase())+'</b>')+'</span><span class="squad-player-info"><b>'+esc(p.name)+'</b><small>'+esc(p.position)+' · '+esc(p.club||"No club")+'</small></span><strong>'+esc(p.rating)+'</strong></button>').join(""):'<div class="empty">'+(players.length?"No matching available players.":"No players in your Transfer Market yet. Add players from Admin first.")+'</div>';
+      pool.querySelectorAll("[data-player]").forEach(b=>{b.addEventListener("click",()=>assignPlayer(b.dataset.player,selectedSlot));b.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",b.dataset.player);e.dataTransfer.effectAllowed="move";});});
+    }
+    function assignPlayer(id,slot){
+      const p=players.find(x=>x.id===id);if(!p)return;
+      const existing=Object.keys(squad).find(k=>squad[k]?.id===id);if(existing!==undefined)delete squad[existing];
+      squad[slot]=p;selectedSlot=(slot+1)%11;renderSlots();renderPool();
+    }
+    formationSelect.addEventListener("change",()=>{squad={};selectedSlot=0;renderSlots();renderPool();});
+    document.getElementById("squadSearch").addEventListener("input",renderPool);
+    document.getElementById("clearSquad").addEventListener("click",()=>{squad={};selectedSlot=0;renderSlots();renderPool();});
+    renderSlots();
+    try{if(!sb)throw new Error("database unavailable");const r=await sb.from("market_players").select("id,name,position,rating,club,image_url").order("created_at",{ascending:false});if(r.error)throw r.error;players=r.data||[];renderPool();}
+    catch(e){pool.innerHTML='<div class="empty">Could not load the Transfer Market. Please try again later.</div>';}
+  }
+
   async function renderDlsResources() {
     app.innerHTML=pageWrap(`
       <section class="dls-resources-hero"><p class="eyebrow">THE DLS RESOURCE CENTRE</p><h1 class="page-title">BUILD YOUR CLUB.<br><span class="gold">KNOW YOUR GAME.</span></h1><p class="dls-resources-lead">Discover useful Dream League Soccer resources for customising your team and learning more about the players, cards and clubs in the game.</p><div class="dls-resource-stats"><span>01 / CUSTOM KITS</span><span>02 / PLAYER DATABASE</span><span>03 / EXPLORE MORE</span></div></section>
@@ -211,7 +256,7 @@
   async function deleteMedia(id,path){if(!confirm("Delete this photo?"))return;await sb.storage.from("gallery").remove([path]);const {error}=await sb.from("media").delete().eq("id",id);if(error)toast("Delete failed.");else{toast("Photo deleted.");renderAdminTab("manage");}}
   async function route(){const raw=location.hash.slice(1)||"/";const [path,...rest]=raw.split("/").filter(Boolean);const id=rest[0]?decodeURIComponent(rest[0]):null;
     if(!path){app.querySelector(".hero")?.scrollIntoView();return;}
-    if(path==="about")return renderAbout();if(path==="transfer-market")return renderTransferMarket();if(path==="play-dls")return renderPlayDls();if(path==="dls-resources")return renderDlsResources();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
+    if(path==="about")return renderAbout();if(path==="squad-builder")return renderSquadBuilder();if(path==="transfer-market")return renderTransferMarket();if(path==="play-dls")return renderPlayDls();if(path==="dls-resources")return renderDlsResources();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
   }
   window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();renderTurnstileWidgets();
 })();
