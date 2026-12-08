@@ -92,6 +92,16 @@
       <section class="about-bottom-cta"><p class="eyebrow">STAY IN THE GAME</p><h2>FOLLOW THE<br><span class="gold">JOURNEY.</span></h2><p class="muted">Explore the latest uploads or get in touch.</p><div class="about-actions"><a class="btn gold-btn" href="#/gallery">View gallery ↗</a><a class="btn outline-btn" href="https://www.tiktok.com/@banj.emmanuel" target="_blank" rel="noopener">Follow on TikTok ↗</a></div></section>
     `);
   }
+  async function renderDlsResources() {
+    app.innerHTML=pageWrap(`
+      <section class="dls-resources-hero"><p class="eyebrow">THE DLS RESOURCE CENTRE</p><h1 class="page-title">BUILD YOUR CLUB.<br><span class="gold">KNOW YOUR GAME.</span></h1><p class="dls-resources-lead">Discover useful Dream League Soccer resources for customising your team and learning more about the players, cards and clubs in the game.</p><div class="dls-resource-stats"><span>01 / CUSTOM KITS</span><span>02 / PLAYER DATABASE</span><span>03 / EXPLORE MORE</span></div></section>
+      <section class="dls-resource-grid">
+        <article class="dls-resource-card dls-kit-card"><div class="dls-resource-number">01</div><div class="dls-resource-icon">⚽</div><p class="eyebrow">CUSTOMISE YOUR TEAM</p><h2>DLS KITS</h2><p>Find custom Dream League Soccer kits for your favourite clubs and national teams. Explore kit designs and learn how to use custom kit links in the game.</p><ul><li>Home, away and third-kit designs</li><li>Club and national-team options</li><li>Guidance for importing custom kits</li></ul><a class="btn gold-btn dls-resource-link" href="https://dlskit.net/" target="_blank" rel="noopener noreferrer">Explore DLS Kits ↗</a><span class="dls-resource-domain">dlskit.net</span></article>
+        <article class="dls-resource-card dls-inside-card"><div class="dls-resource-number">02</div><div class="dls-resource-icon">✦</div><p class="eyebrow">PLAYERS · RATINGS · CARDS</p><h2>DLS INSIDE</h2><p>Explore a Dream League Soccer database with player information, ratings, teams, special-card categories, stadiums and other game details.</p><ul><li>Search players and check their profiles</li><li>Explore special and classic card categories</li><li>Browse teams, stadiums and game versions</li></ul><a class="btn gold-btn dls-resource-link" href="https://dlsinside.com/" target="_blank" rel="noopener noreferrer">Explore DLS Inside ↗</a><span class="dls-resource-domain">dlsinside.com</span></article>
+      </section>
+      <section class="dls-resource-note"><p class="eyebrow">A QUICK NOTE</p><h2>THIRD-PARTY FAN RESOURCES.</h2><p>These links lead to independent websites, not official Banj Emmanuel pages. Their content and availability are managed by their respective owners. Always check kit links and game-version compatibility before importing anything.</p></section>
+      <section class="dls-resource-footer"><p class="eyebrow">PLAY SMART. BUILD YOUR SQUAD.</p><h2>MORE DLS. <span class="gold">MORE POSSIBILITIES.</span></h2><a class="text-link" href="#/gallery">Back to my DLS gallery →</a></section>`);
+  }
   async function renderGallery() {
     if(!sb){app.innerHTML=pageWrap(missing);return;}
     app.innerHTML=pageWrap(`<div class="section-heading"><div><p class="eyebrow">MATCHES · GOALS · MOMENTS</p><h1 class="page-title">Gaming <span class="gold">Gallery</span></h1></div></div><div id="galleryGrid" class="media-grid"><p class="muted">Loading…</p></div>`);
@@ -181,7 +191,7 @@
   async function deleteMedia(id,path){if(!confirm("Delete this photo?"))return;await sb.storage.from("gallery").remove([path]);const {error}=await sb.from("media").delete().eq("id",id);if(error)toast("Delete failed.");else{toast("Photo deleted.");renderAdminTab("manage");}}
   async function route(){const raw=location.hash.slice(1)||"/";const [path,...rest]=raw.split("/").filter(Boolean);const id=rest[0]?decodeURIComponent(rest[0]):null;
     if(!path){app.querySelector(".hero")?.scrollIntoView();return;}
-    if(path==="about")return renderAbout();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
+    if(path==="about")return renderAbout();if(path==="dls-resources")return renderDlsResources();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
   }
   window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();renderTurnstileWidgets();
 })();
