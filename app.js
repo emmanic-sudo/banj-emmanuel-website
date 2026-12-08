@@ -113,6 +113,51 @@
   }
 
 
+
+  function renderDonEmmanicAI() {
+    const storageKey="don-emmanic-ai-history-v1";
+    let history=[];
+    try { history=JSON.parse(localStorage.getItem(storageKey)||"[]"); if(!Array.isArray(history))history=[]; } catch(_){history=[];}
+    const starter=history.length?history:[{role:"assistant",content:"Haffa! I’m Don Emmanic AI. Ask me anything — DLS, technology, school, writing, business, sports or everyday questions. What’s on your mind?"}];
+    app.innerHTML=pageWrap(`
+      <section class="ai-hero"><p class="eyebrow">BANJ EMMANUEL HUB · INTELLIGENCE STUDIO</p><div class="ai-orb"><span>DE</span></div><h1 class="page-title">DON EMMANIC<br><span class="gold">AI.</span></h1><p class="market-lead">One place for your questions. Talk football, learn something new, solve a problem or get help with everyday tasks.</p><div class="ai-status"><i></i> GENERAL AI ASSISTANT <span>·</span> POWERED BY AI</div></section>
+      <section class="ai-chat-shell">
+        <div class="ai-chat-top"><div><span class="ai-chat-mark">DE.</span><div><strong>DON EMMANIC AI</strong><small>Your all-purpose assistant</small></div></div><button type="button" id="aiClear" class="ai-clear">NEW CHAT ↻</button></div>
+        <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+        <div class="ai-suggestions"><span>TRY ASKING</span><button type="button" data-ai-prompt="Give me three ways to improve my DLS defending.">DLS tips</button><button type="button" data-ai-prompt="Explain artificial intelligence in simple terms.">Explain AI</button><button type="button" data-ai-prompt="Help me write a professional message.">Writing help</button></div>
+        <form id="aiForm" class="ai-compose"><textarea id="aiInput" rows="1" maxlength="2000" placeholder="Ask Don Emmanic AI anything…" required></textarea><button type="submit" id="aiSend" aria-label="Send message">➤</button></form>
+        <p class="ai-disclaimer">AI can make mistakes. Check important information. Do not share passwords or private information.</p>
+      </section>`);
+    const messages=document.getElementById("aiMessages");
+    const input=document.getElementById("aiInput");
+    const send=document.getElementById("aiSend");
+    const form=document.getElementById("aiForm");
+    function save(){try{localStorage.setItem(storageKey,JSON.stringify(history.slice(-20)));}catch(_){}}
+    function paint(){
+      const visible=history.length?history:starter;
+      messages.innerHTML=visible.map(m=>`<div class="ai-message ${m.role==="user"?"user":"assistant"}"><span>${m.role==="user"?"YOU":"DON EMMANIC AI"}</span><p>${esc(m.content)}</p></div>`).join("");
+      messages.scrollTop=messages.scrollHeight;
+    }
+    function addMessage(role,content){history.push({role,content});history=history.slice(-20);save();paint();}
+    async function ask(){
+      const prompt=input.value.trim(); if(!prompt||send.disabled)return;
+      input.value=""; addMessage("user",prompt); send.disabled=true; send.textContent="…";
+      const loading=document.createElement("div");loading.className="ai-typing";loading.textContent="DON EMMANIC AI IS THINKING…";messages.appendChild(loading);messages.scrollTop=messages.scrollHeight;
+      try{
+        if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw new Error("The AI connection is not configured yet.");
+        const response=await fetch(cfg.SUPABASE_URL+"/functions/v1/don-emmanic-ai",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.SUPABASE_ANON_KEY,"Authorization":"Bearer "+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({messages:history.filter(m=>m.role==="user"||m.role==="assistant").slice(-12)})});
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(data.error||"The AI could not reply. Please try again.");
+        addMessage("assistant",data.reply||"I couldn't create a reply just now. Please try again.");
+      }catch(error){addMessage("assistant",error.message||"Something went wrong. Please try again.");}
+      finally{loading.remove();send.disabled=false;send.textContent="➤";input.focus();}
+    }
+    form.addEventListener("submit",e=>{e.preventDefault();ask();});
+    document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.aiPrompt;ask();}));
+    document.getElementById("aiClear").addEventListener("click",()=>{history=[];try{localStorage.removeItem(storageKey);}catch(_){}paint();input.focus();});
+    paint();
+  }
+
   function renderSquadDoctor() {
     const players=[];
     const positions=["GK","CB","LB","RB","DM","CM","AM","LW","RW","ST"];
@@ -347,7 +392,7 @@
     if(path==="transfer-market"){location.hash="#/dls-hub";return;}
     if(path==="squad-builder"){location.hash="#/player-comparison";return;}
     if(!path){app.querySelector(".hero")?.scrollIntoView();return;}
-    if(path==="match-report")return renderMatchReportStudio();if(path==="squad-doctor")return renderSquadDoctor();if(path==="about")return renderAbout();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
+    if(path==="don-emmanic-ai")return renderDonEmmanicAI();if(path==="match-report")return renderMatchReportStudio();if(path==="squad-doctor")return renderSquadDoctor();if(path==="about")return renderAbout();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
   }
   window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();renderTurnstileWidgets();
 })();
