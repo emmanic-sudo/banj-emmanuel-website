@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <meta name="description" content="Banj Emmanuel, also known as Don Emmanic — Dream League Soccer gamer and DLS content creator.">
-  <title>Banj Emmanuel | Don Emmanic</title>
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="Enter the gaming world of Banj Emmanuel, also known as Don Emmanic — Dream League Soccer gamer, Lagos FC manager and DLS content creator.">
+  <title>Banj Emmanuel | Don Emmanic — Official Gaming Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="/config.js"></script>
@@ -13,38 +15,81 @@
 </head>
 <body>
   <header class="top wrap">
-    <a class="wordmark" href="#/">BANJ EMMANUEL <span>DON EMMANIC</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-    <nav id="nav">
+    <a class="wordmark" href="#/" aria-label="Banj Emmanuel home">BANJ EMMANUEL <span>DON EMMANIC</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Main navigation">
       <a href="#/">Home</a><a href="#/about">About</a><a href="#/gallery">Gallery</a>
       <a href="#/posts">Updates</a><a href="#/achievements">Achievements</a><a href="#/contact">Contact</a>
     </nav>
   </header>
+
   <main id="app" class="wrap">
-    <section class="hero">
-      <div class="avatar" id="heroAvatar">BE</div>
-      <p class="eyebrow">DLS GAMER · CONTENT CREATOR</p>
-      <h1>BANJ EMMANUEL</h1>
-      <h2 class="gold">DON EMMANIC</h2>
-      <p class="lead">Dream League Soccer gamer and content creator.<br>Known in DLS as <b>Coach Banj Emmanuel</b> · Lagos FC · Chelsea supporter.</p>
-      <div class="actions">
-        <a class="btn gold-btn" href="https://www.tiktok.com/@banj.emmanuel" target="_blank" rel="noopener">Watch on TikTok</a>
-        <a class="btn outline-btn" href="https://wa.me/2348127133432" target="_blank" rel="noopener">WhatsApp me</a>
+    <section class="home-hero">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="hero-status"><span class="status-dot"></span> THE OFFICIAL GAMING SPACE</div>
+        <p class="eyebrow">DREAM LEAGUE SOCCER · CONTENT CREATOR</p>
+        <h1>BANJ<br><span>EMMANUEL</span></h1>
+        <div class="hero-alias">AKA <strong>DON EMMANIC</strong></div>
+        <p class="lead">The game is more than a match. It’s passion, precision and the pursuit of greatness. Welcome to my world of football gaming.</p>
+        <div class="hero-tags"><span>COACH BANJ EMMANUEL</span><span>LAGOS FC</span><span>CHELSEA</span></div>
+        <div class="actions hero-actions">
+          <a class="btn gold-btn" href="#/gallery">Explore my game <span aria-hidden="true">↗</span></a>
+          <a class="btn outline-btn" href="https://www.tiktok.com/@banj.emmanuel" target="_blank" rel="noopener">Watch on TikTok</a>
+        </div>
+        <a class="hero-scroll" href="#home-intro"><span></span> SCROLL TO EXPLORE</a>
+      </div>
+      <div class="hero-art" aria-label="Banj Emmanuel gaming identity artwork">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-glow"></div>
+        <div class="art-monogram" id="heroAvatar">BE</div>
+        <div class="art-caption"><small>PLAYER PROFILE</small><strong>DON EMMANIC</strong><span>DLS · LAGOS FC</span></div>
+        <div class="art-number">01<span>/ THE JOURNEY</span></div>
+        <div class="art-corner corner-one"></div><div class="art-corner corner-two"></div>
+      </div>
+      <div class="hero-bottomline"><span>BUILT ON PASSION</span><span>FOCUSED ON THE GAME</span><span>EST. IN THE MAKING</span></div>
+    </section>
+
+    <section class="identity-strip" aria-label="Gaming identity">
+      <div><small>IN-GAME NAME</small><strong>Coach Banj Emmanuel</strong></div>
+      <div><small>CLUB</small><strong>Lagos FC</strong></div>
+      <div><small>ALLEGIANCE</small><strong>Chelsea FC</strong></div>
+      <div><small>CREATOR</small><strong>@banj.emmanuel</strong></div>
+    </section>
+
+    <section class="home-intro" id="home-intro">
+      <div class="intro-mark">BE<span>.</span></div>
+      <div class="intro-copy">
+        <p class="eyebrow">WELCOME TO MY WORLD</p>
+        <h2>ONE PLAYER.<br><span class="gold">A BIGGER GAME.</span></h2>
+        <p class="muted">I’m Banj Emmanuel, known as Don Emmanic. This is where I share my Dream League Soccer journey — match moments, gameplay, milestones and updates from the pitch.</p>
+        <a class="text-link" href="#/about">Discover my story <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="intro-side"><span class="side-line"></span><p>PLAY WITH PURPOSE.<br>CREATE YOUR LEGACY.</p></div>
+    </section>
+
+    <section class="home-features">
+      <div class="section-heading"><div><p class="eyebrow">INSIDE THE GAME</p><h2>Explore the <span class="gold">experience</span></h2></div><p class="muted">Every match has a story.<br>Here’s where to find mine.</p></div>
+      <div class="feature-grid">
+        <a class="feature-card feature-gallery" href="#/gallery"><span class="feature-index">01 / VISUALS</span><span class="feature-icon">▧</span><h3>The Gallery</h3><p>Goals, matchday moments and screenshots from my DLS journey.</p><span class="feature-link">VIEW GALLERY ↗</span></a>
+        <a class="feature-card feature-updates" href="#/posts"><span class="feature-index">02 / THE LATEST</span><span class="feature-icon">✦</span><h3>Gaming Updates</h3><p>Fresh news, thoughts and announcements from my gaming world.</p><span class="feature-link">READ UPDATES ↗</span></a>
+        <a class="feature-card feature-awards" href="#/achievements"><span class="feature-index">03 / MILESTONES</span><span class="feature-icon">♛</span><h3>Achievements</h3><p>Progress, highlights and milestones worth celebrating.</p><span class="feature-link">SEE ACHIEVEMENTS ↗</span></a>
       </div>
     </section>
-    <section class="quick-grid">
-      <a class="quick-card" href="#/gallery"><span>▧</span><b>Latest screenshots</b><small>Match moments and gameplay</small></a>
-      <a class="quick-card" href="#/posts"><span>✦</span><b>Gaming updates</b><small>News and announcements</small></a>
-      <a class="quick-card" href="#/achievements"><span>♛</span><b>Achievements</b><small>Milestones and highlights</small></a>
+
+    <section class="home-latest">
+      <div class="section-heading"><div><p class="eyebrow">FRESH FROM THE PITCH</p><h2>Latest <span class="gold">uploads</span></h2></div><a class="text-link" href="#/gallery">View all moments ↗</a></div>
+      <div id="homeGallery" class="media-grid"><p class="muted">Loading uploads…</p></div>
     </section>
-    <section class="section-card">
-      <p class="eyebrow">WELCOME TO MY SPACE</p><h2>Welcome to <span class="gold">my gaming world</span></h2>
-      <p class="muted">Follow my DLS journey, check out recent screenshots, and leave a comment on a post. This site is managed by Banj Emmanuel.</p>
-      <a class="text-link" href="#/about">Get to know me →</a>
+
+    <section class="home-cta">
+      <p class="eyebrow">LET’S CONNECT</p><h2>THE GAME IS BETTER<br><span class="gold">WHEN WE SHARE IT.</span></h2>
+      <p class="muted">Follow the journey, join the conversation and stay connected.</p>
+      <div class="actions"><a class="btn gold-btn" href="https://www.tiktok.com/@banj.emmanuel" target="_blank" rel="noopener">Follow on TikTok ↗</a><a class="btn outline-btn" href="https://wa.me/2348127133432" target="_blank" rel="noopener">Connect on WhatsApp ↗</a></div>
     </section>
-    <section><div class="section-heading"><div><p class="eyebrow">FRESH FROM THE PITCH</p><h2>Latest uploads</h2></div><a class="text-link" href="#/gallery">View gallery →</a></div><div id="homeGallery" class="media-grid"><p class="muted">Loading uploads…</p></div></section>
   </main>
-  <footer class="wrap footer"><div><b>BANJ EMMANUEL · DON EMMANIC</b><p>Dream League Soccer gamer and content creator.</p></div><div class="footer-links"><a href="https://www.tiktok.com/@banj.emmanuel" target="_blank" rel="noopener">TikTok</a><a href="https://wa.me/2348127133432" target="_blank" rel="noopener">WhatsApp</a><a href="#/admin">Admin</a></div><small>© <span id="year"></span> Banj Emmanuel</small></footer>
+
+  <footer class="wrap footer"><div><b>BANJ EMMANUEL · DON EMMANIC</b><p>Dream League Soccer gamer and content creator.</p></div><div class="footer-links"><a href="https://www.tiktok.com/@banj.emmanuel" target="_blank" rel="noopener">TikTok</a><a href="https://wa.me/2348127133432" target="_blank" rel="noopener">WhatsApp</a><a href="#/admin">Admin</a></div><small>© <span id="year"></span> Banj Emmanuel. All rights reserved.</small></footer>
   <div id="toast" class="toast" role="status"></div>
 </body>
 </html>
