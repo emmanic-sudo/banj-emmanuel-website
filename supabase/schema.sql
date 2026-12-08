@@ -61,44 +61,70 @@ with check (
   and ((post_id is not null and media_id is null) or (post_id is null and media_id is not null))
 );
 
--- Only signed-in admins can create, edit or delete site content.
+-- Owner allow-list. Insert only the owner's Auth user UUID using the SQL editor.
+create table if not exists public.site_admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.site_admins enable row level security;
+drop policy if exists "Admins can read own admin record" on public.site_admins;
+create policy "Admins can read own admin record" on public.site_admins
+for select to authenticated using (user_id = (select auth.uid()));
+
+drop policy if exists "Public read approved comments" on public.comments;
+create policy "Public read approved comments" on public.comments
+for select to anon, authenticated
+using (status = 'approved' or exists (
+  select 1 from public.site_admins a where a.user_id = (select auth.uid())
+));
+
 drop policy if exists "Admins insert posts" on public.posts;
-create policy "Admins insert posts" on public.posts for insert to authenticated with check (auth.uid() is not null);
+create policy "Admins insert posts" on public.posts for insert to authenticated
+with check (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 drop policy if exists "Admins update posts" on public.posts;
-create policy "Admins update posts" on public.posts for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+create policy "Admins update posts" on public.posts for update to authenticated
+using (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())))
+with check (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 drop policy if exists "Admins delete posts" on public.posts;
-create policy "Admins delete posts" on public.posts for delete to authenticated using (auth.uid() is not null);
+create policy "Admins delete posts" on public.posts for delete to authenticated
+using (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 
 drop policy if exists "Admins insert media" on public.media;
-create policy "Admins insert media" on public.media for insert to authenticated with check (auth.uid() is not null);
+create policy "Admins insert media" on public.media for insert to authenticated
+with check (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 drop policy if exists "Admins update media" on public.media;
-create policy "Admins update media" on public.media for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+create policy "Admins update media" on public.media for update to authenticated
+using (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())))
+with check (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 drop policy if exists "Admins delete media" on public.media;
-create policy "Admins delete media" on public.media for delete to authenticated using (auth.uid() is not null);
+create policy "Admins delete media" on public.media for delete to authenticated
+using (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 
 drop policy if exists "Admins insert achievements" on public.achievements;
-create policy "Admins insert achievements" on public.achievements for insert to authenticated with check (auth.uid() is not null);
+create policy "Admins insert achievements" on public.achievements for insert to authenticated
+with check (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 drop policy if exists "Admins update achievements" on public.achievements;
-create policy "Admins update achievements" on public.achievements for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+create policy "Admins update achievements" on public.achievements for update to authenticated
+using (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())))
+with check (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 drop policy if exists "Admins delete achievements" on public.achievements;
-create policy "Admins delete achievements" on public.achievements for delete to authenticated using (auth.uid() is not null);
+create policy "Admins delete achievements" on public.achievements for delete to authenticated
+using (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 
 drop policy if exists "Admins update comments" on public.comments;
-create policy "Admins update comments" on public.comments for update to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+create policy "Admins update comments" on public.comments for update to authenticated
+using (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())))
+with check (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 drop policy if exists "Admins delete comments" on public.comments;
-create policy "Admins delete comments" on public.comments for delete to authenticated using (auth.uid() is not null);
+create policy "Admins delete comments" on public.comments for delete to authenticated
+using (exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 
--- Public image bucket. Upload/delete permissions are restricted to signed-in users.
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('gallery', 'gallery', true, 8388608, array['image/jpeg','image/png','image/webp'])
-on conflict (id) do update set public = true, file_size_limit = 8388608, allowed_mime_types = array['image/jpeg','image/png','image/webp'];
-
-drop policy if exists "Public view gallery images" on storage.objects;
-create policy "Public view gallery images" on storage.objects for select to anon, authenticated using (bucket_id = 'gallery');
 drop policy if exists "Admins upload gallery images" on storage.objects;
-create policy "Admins upload gallery images" on storage.objects for insert to authenticated with check (bucket_id = 'gallery');
+create policy "Admins upload gallery images" on storage.objects for insert to authenticated
+with check (bucket_id = 'gallery' and exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 drop policy if exists "Admins delete gallery images" on storage.objects;
-create policy "Admins delete gallery images" on storage.objects for delete to authenticated using (bucket_id = 'gallery');
+create policy "Admins delete gallery images" on storage.objects for delete to authenticated
+using (bucket_id = 'gallery' and exists (select 1 from public.site_admins a where a.user_id = (select auth.uid())));
 
 -- IMPORTANT: create your owner account in Authentication > Users.
 -- The app's admin panel is not a substitute for Supabase RLS. Never expose service_role keys.
