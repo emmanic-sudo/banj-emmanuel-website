@@ -483,3 +483,45 @@ body{background:radial-gradient(ellipse at 78% 8%,rgba(23,75,69,.34),transparent
 .tactics-plan-card p{margin:0;color:#aebbb5;font-size:.75rem;line-height:1.7}
 @media(max-width:850px){.tactics-layout{grid-template-columns:1fr}}
 @media(max-width:480px){.tactics-panel{padding:17px}.tactics-pitch{min-height:370px;padding:20px 7px}.tactics-player{padding:6px 3px}.tactics-player span{width:25px;height:25px}.tactics-player b{font-size:.48rem}.tactics-actions{flex-direction:column}.tactics-actions .btn{width:100%;text-align:center}}
+
+
+/* DLS Brain — offline knowledge guide */
+.brain-hero{padding:clamp(30px,6vw,64px);margin-bottom:22px;border:1px solid rgba(22,217,210,.24);border-radius:24px;background:radial-gradient(ellipse at 82% 12%,rgba(22,217,210,.15),transparent 42%),linear-gradient(125deg,#172323,#111519 68%,#211b12)}
+.brain-hero .page-title{font-size:clamp(2.8rem,7vw,5rem);margin:10px 0 16px}
+.brain-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
+.brain-chat-panel,.brain-side-panel{min-width:0;padding:clamp(18px,3vw,27px);border:1px solid rgba(22,217,210,.2);border-radius:18px;background:linear-gradient(145deg,#192626,#111619)}
+.brain-panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brain-panel-top h2,.brain-side-panel h2{margin:5px 0 20px;font:700 clamp(1.3rem,3vw,2rem) 'Space Grotesk'}
+.brain-online{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(22,217,210,.25);border-radius:20px;color:#25d8d0;font-size:.55rem;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.brain-online i{width:7px;height:7px;border-radius:50%;background:#25d8d0;box-shadow:0 0 10px #25d8d0}
+.brain-question-form{display:grid;gap:10px;margin-top:14px}
+.brain-question-form label{color:#b9c7c0;font-size:.7rem;font-weight:800}
+.brain-question-form textarea{width:100%;resize:vertical;padding:14px;border:1px solid rgba(22,217,210,.22);border-radius:11px;background:#0e1517;color:#f5f5ef;font:500 .9rem/1.6 'Space Grotesk'}
+.brain-question-form textarea:focus{outline:2px solid rgba(22,217,210,.3);border-color:#16d9d2}
+.brain-question-form button{width:100%;cursor:pointer}
+.brain-suggestions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:17px 0 20px}
+.brain-suggestions>span,.brain-related>span{width:100%;color:#83958b;font-size:.55rem;font-weight:900;letter-spacing:1.5px}
+.brain-suggestions button,.brain-related button{padding:8px 10px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.035);color:#cbd6cf;font:600 .65rem 'Space Grotesk';cursor:pointer}
+.brain-suggestions button:hover,.brain-related button:hover{border-color:rgba(22,217,210,.5);color:#25d8d0}
+.brain-answer{min-height:220px;padding:22px;border:1px solid rgba(217,164,65,.2);border-radius:15px;background:radial-gradient(ellipse at 10% 0%,rgba(217,164,65,.09),transparent 55%),#111719}
+.brain-welcome-mark{margin-bottom:14px;color:#e8c77f;font:900 2rem 'Space Grotesk';letter-spacing:-.08em}
+.brain-answer .eyebrow{margin:0 0 7px}
+.brain-answer h3{margin:8px 0 12px;font:700 1.25rem 'Space Grotesk'}
+.brain-answer>p{color:#c0ccc4;font-size:.82rem;line-height:1.85}
+.brain-answer-tag{display:inline-block;padding:7px 9px;border:1px solid rgba(22,217,210,.24);border-radius:20px;color:#25d8d0;font-size:.55rem;font-weight:900;letter-spacing:1px}
+.brain-answer-foot{margin-top:17px!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.09);color:#82928a!important;font-size:.64rem!important}
+.brain-related{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.brain-related>span{flex-basis:100%}
+.brain-side-panel{background:linear-gradient(145deg,#282317,#141719);border-color:rgba(217,164,65,.23)}
+.brain-side-panel>p:not(.eyebrow){color:#aebbb5;font-size:.78rem;line-height:1.8}
+.brain-library-stats{display:flex;align-items:center;gap:13px;margin:24px 0;padding:17px;border:1px solid rgba(217,164,65,.2);border-radius:12px;background:rgba(217,164,65,.05)}
+.brain-library-stats strong{color:#f1d18d;font:800 2.4rem 'Space Grotesk'}
+.brain-library-stats span{color:#aebbb5;font-size:.58rem;font-weight:900;letter-spacing:1.2px}
+.brain-topic-list{display:grid;gap:0}
+.brain-topic-list span{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#c6d1ca;font-size:.63rem;font-weight:800;letter-spacing:1px}
+.brain-side-panel .brain-disclaimer{margin-top:20px;color:#89978f;font-size:.66rem;line-height:1.8}
+.brain-bottom{text-align:center;padding:48px 15px 25px}
+.brain-bottom h2{margin:12px 0 22px;font:700 clamp(2rem,4vw,3.2rem)/1 'Space Grotesk';letter-spacing:-.05em}
+.brain-bottom .actions{justify-content:center}
+@media(max-width:850px){.brain-layout{grid-template-columns:1fr}.brain-side-panel{order:2}}
+@media(max-width:520px){.brain-panel-top{align-items:flex-start;flex-direction:column}.brain-suggestions{gap:7px}.brain-suggestions button{font-size:.6rem}.brain-bottom .actions{flex-direction:column}.brain-bottom .btn{width:100%;text-align:center}}
