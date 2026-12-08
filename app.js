@@ -181,7 +181,7 @@
     document.getElementById("tacticsReset").addEventListener("click",()=>{textarea.value="";formation.value="4-3-3";plan.value="Balanced";renderBoard();});
     document.getElementById("tacticsCopy").addEventListener("click",async()=>{
       const entered=textarea.value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,11);
-      const sheet="DLS TACTICS LAB\\nFormation: "+activeShape+"\\nApproach: "+activePlan+"\\nStarting XI:\\n"+shapes[activeShape].flat().map((p,i)=>(i+1)+". "+p+" — "+(entered[i]||"TBC")).join("\\n")+"\\n\\n"+plans[activePlan].text;
+      const sheet="DLS TACTICS LAB\nFormation: "+activeShape+"\nApproach: "+activePlan+"\nStarting XI:\n"+shapes[activeShape].flat().map((p,i)=>(i+1)+". "+p+" — "+(entered[i]||"TBC")).join("\n")+"\n\n"+plans[activePlan].text;
       try{await navigator.clipboard.writeText(sheet);document.getElementById("tacticsCopy").textContent="COPIED ✓";}
       catch(_){const temp=document.createElement("textarea");temp.value=sheet;document.body.appendChild(temp);temp.select();try{document.execCommand("copy");document.getElementById("tacticsCopy").textContent="COPIED ✓";}catch(__){document.getElementById("tacticsCopy").textContent="COPY UNAVAILABLE";}temp.remove();}
     });
