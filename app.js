@@ -114,48 +114,78 @@
 
 
 
-  function renderDonEmmanicAI() {
-    const storageKey="don-emmanic-ai-history-v1";
-    let history=[];
-    try { history=JSON.parse(localStorage.getItem(storageKey)||"[]"); if(!Array.isArray(history))history=[]; } catch(_){history=[];}
-    const starter=history.length?history:[{role:"assistant",content:"Haffa! I’m Don Emmanic AI. Ask me anything — DLS, technology, school, writing, business, sports or everyday questions. What’s on your mind?"}];
-    app.innerHTML=pageWrap(`
-      <section class="ai-hero"><p class="eyebrow">BANJ EMMANUEL HUB · INTELLIGENCE STUDIO</p><div class="ai-orb"><span>DE</span></div><h1 class="page-title">DON EMMANIC<br><span class="gold">AI.</span></h1><p class="market-lead">One place for your questions. Talk football, learn something new, solve a problem or get help with everyday tasks.</p><div class="ai-status"><i></i> GENERAL AI ASSISTANT <span>·</span> POWERED BY AI</div></section>
-      <section class="ai-chat-shell">
-        <div class="ai-chat-top"><div><span class="ai-chat-mark">DE.</span><div><strong>DON EMMANIC AI</strong><small>Your all-purpose assistant</small></div></div><button type="button" id="aiClear" class="ai-clear">NEW CHAT ↻</button></div>
-        <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
-        <div class="ai-suggestions"><span>TRY ASKING</span><button type="button" data-ai-prompt="Give me three ways to improve my DLS defending.">DLS tips</button><button type="button" data-ai-prompt="Explain artificial intelligence in simple terms.">Explain AI</button><button type="button" data-ai-prompt="Help me write a professional message.">Writing help</button></div>
-        <form id="aiForm" class="ai-compose"><textarea id="aiInput" rows="1" maxlength="2000" placeholder="Ask Don Emmanic AI anything…" required></textarea><button type="submit" id="aiSend" aria-label="Send message">➤</button></form>
-        <p class="ai-disclaimer">AI can make mistakes. Check important information. Do not share passwords or private information.</p>
+  function renderTacticsLab() {
+    const shapes = {
+      "4-3-3": [["LW","ST","RW"],["CM","CM","CM"],["LB","CB","CB","RB"],["GK"]],
+      "4-2-3-1": [["ST"],["LW","AM","RW"],["DM","DM"],["LB","CB","CB","RB"],["GK"]],
+      "4-4-2": [["ST","ST"],["LM","CM","CM","RM"],["LB","CB","CB","RB"],["GK"]],
+      "3-5-2": [["ST","ST"],["LM","CM","DM","CM","RM"],["CB","CB","CB"],["GK"]],
+      "4-1-2-1-2": [["ST","ST"],["AM"],["CM","CM"],["DM"],["LB","CB","CB","RB"],["GK"]]
+    };
+    const plans = {
+      "Attacking": {title:"Play on the front foot",text:"Use quick forward passing, keep your wide players high and press immediately after losing possession. Watch the space behind your full-backs."},
+      "Balanced": {title:"Control the match",text:"Keep your lines connected, recycle possession when forward lanes close and let one midfielder support attacks while the other protects the defence."},
+      "Defensive": {title:"Stay compact",text:"Keep your defensive shape narrow, avoid pulling centre-backs out of position and use quick counter-attacks when the opponent commits players forward."}
+    };
+    let names = ["Goalkeeper","Right Back","Centre Back","Centre Back","Left Back","Defensive Midfielder","Central Midfielder","Central Midfielder","Right Winger","Striker","Left Winger"];
+    let activeShape = "4-3-3";
+    let activePlan = "Balanced";
+    app.innerHTML = pageWrap(`
+      <section class="tactics-hero">
+        <p class="eyebrow">BANJ EMMANUEL HUB · MATCH PREPARATION</p>
+        <h1 class="page-title">DLS TACTICS<br><span class="gold">LAB.</span></h1>
+        <p class="market-lead">Build your starting eleven, choose your formation and set the approach you want to take into your next match.</p>
+        <div class="doctor-hero-tags"><span>01 / PICK YOUR SHAPE</span><span>02 / NAME YOUR XI</span><span>03 / SET YOUR PLAN</span></div>
+      </section>
+      <section class="tactics-layout">
+        <div class="tactics-panel">
+          <p class="eyebrow">YOUR STARTING XI</p><h2>Set up your team</h2>
+          <label class="tactics-field">Formation<select id="tacticsFormation"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>3-5-2</option><option>4-1-2-1-2</option></select></label>
+          <label class="tactics-field">Tactical approach<select id="tacticsPlan"><option>Balanced</option><option>Attacking</option><option>Defensive</option></select></label>
+          <label class="tactics-field">Player names <span>Enter up to 11 names, one per line. Leave a line blank for an unnamed position.</span><textarea id="tacticsNames" rows="11" maxlength="500" placeholder="Goalkeeper&#10;Right Back&#10;Centre Back&#10;Centre Back&#10;Left Back&#10;Defensive Midfielder&#10;Central Midfielder&#10;Central Midfielder&#10;Right Winger&#10;Striker&#10;Left Winger"></textarea></label>
+          <div class="tactics-actions"><button class="btn gold-btn" id="tacticsBuild" type="button">BUILD MY FORMATION ↗</button><button class="btn outline-btn" id="tacticsReset" type="button">RESET</button></div>
+          <p class="tactics-note">This is a fan-made planning tool. It does not connect to or change your in-game DLS squad.</p>
+        </div>
+        <div class="tactics-panel tactics-preview-panel">
+          <div class="tactics-preview-head"><div><p class="eyebrow">LIVE FORMATION BOARD</p><h2 id="tacticsShapeTitle">4-3-3</h2></div><span class="tactics-live">YOUR GAME PLAN</span></div>
+          <div class="tactics-pitch" id="tacticsPitch" aria-label="Football formation pitch"></div>
+          <div class="tactics-plan-card"><small id="tacticsPlanLabel">BALANCED APPROACH</small><h3 id="tacticsPlanTitle">Control the match</h3><p id="tacticsPlanText">Keep your lines connected and control the centre of the pitch.</p></div>
+          <div class="tactics-actions"><button class="btn outline-btn" id="tacticsCopy" type="button">COPY TEAM SHEET</button></div>
+        </div>
       </section>`);
-    const messages=document.getElementById("aiMessages");
-    const input=document.getElementById("aiInput");
-    const send=document.getElementById("aiSend");
-    const form=document.getElementById("aiForm");
-    function save(){try{localStorage.setItem(storageKey,JSON.stringify(history.slice(-20)));}catch(_){}}
-    function paint(){
-      const visible=history.length?history:starter;
-      messages.innerHTML=visible.map(m=>`<div class="ai-message ${m.role==="user"?"user":"assistant"}"><span>${m.role==="user"?"YOU":"DON EMMANIC AI"}</span><p>${esc(m.content)}</p></div>`).join("");
-      messages.scrollTop=messages.scrollHeight;
+    const formation=document.getElementById("tacticsFormation");
+    const plan=document.getElementById("tacticsPlan");
+    const textarea=document.getElementById("tacticsNames");
+    const pitch=document.getElementById("tacticsPitch");
+    const shapeTitle=document.getElementById("tacticsShapeTitle");
+    const planLabel=document.getElementById("tacticsPlanLabel");
+    const planTitle=document.getElementById("tacticsPlanTitle");
+    const planText=document.getElementById("tacticsPlanText");
+    function renderBoard(){
+      activeShape=formation.value; activePlan=plan.value;
+      const rows=shapes[activeShape];
+      const entered=textarea.value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,11);
+      const slots=rows.flat();
+      const displayNames=slots.map((_,i)=>entered[i]||"Tap to name");
+      shapeTitle.textContent=activeShape;
+      pitch.innerHTML=rows.map((row,ri)=>'<div class="tactics-pitch-row">'+row.map((pos,pi)=>{const idx=rows.slice(0,ri).reduce((n,r)=>n+r.length,0)+pi;return '<button type="button" class="tactics-player" data-slot="'+idx+'"><span>'+esc(pos)+'</span><b>'+esc(displayNames[idx])+'</b></button>';}).join("")+'</div>').join("");
+      pitch.querySelectorAll("[data-slot]").forEach(button=>button.addEventListener("click",()=>{
+        const idx=Number(button.dataset.slot);const current=textarea.value.split("\n");const ordered=slots.map((_,i)=>entered[i]||"");
+        const value=prompt("Enter player name for "+slots[idx]+":",ordered[idx]||"");
+        if(value===null)return;ordered[idx]=value.trim();textarea.value=ordered.join("\n");renderBoard();
+      }));
+      const selected=plans[activePlan];planLabel.textContent=activePlan.toUpperCase()+" APPROACH";planTitle.textContent=selected.title;planText.textContent=selected.text;
     }
-    function addMessage(role,content){history.push({role,content});history=history.slice(-20);save();paint();}
-    async function ask(){
-      const prompt=input.value.trim(); if(!prompt||send.disabled)return;
-      input.value=""; addMessage("user",prompt); send.disabled=true; send.textContent="…";
-      const loading=document.createElement("div");loading.className="ai-typing";loading.textContent="DON EMMANIC AI IS THINKING…";messages.appendChild(loading);messages.scrollTop=messages.scrollHeight;
-      try{
-        if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw new Error("The AI connection is not configured yet.");
-        const response=await fetch(cfg.SUPABASE_URL+"/functions/v1/don-emmanic-ai",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.SUPABASE_ANON_KEY,"Authorization":"Bearer "+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({messages:history.filter(m=>m.role==="user"||m.role==="assistant").slice(-12)})});
-        const data=await response.json().catch(()=>({}));
-        if(!response.ok)throw new Error(data.error||"The AI could not reply. Please try again.");
-        addMessage("assistant",data.reply||"I couldn't create a reply just now. Please try again.");
-      }catch(error){addMessage("assistant",error.message||"Something went wrong. Please try again.");}
-      finally{loading.remove();send.disabled=false;send.textContent="➤";input.focus();}
-    }
-    form.addEventListener("submit",e=>{e.preventDefault();ask();});
-    document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.aiPrompt;ask();}));
-    document.getElementById("aiClear").addEventListener("click",()=>{history=[];try{localStorage.removeItem(storageKey);}catch(_){}paint();input.focus();});
-    paint();
+    formation.addEventListener("change",renderBoard);plan.addEventListener("change",renderBoard);
+    document.getElementById("tacticsBuild").addEventListener("click",renderBoard);
+    document.getElementById("tacticsReset").addEventListener("click",()=>{textarea.value="";formation.value="4-3-3";plan.value="Balanced";renderBoard();});
+    document.getElementById("tacticsCopy").addEventListener("click",async()=>{
+      const entered=textarea.value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,11);
+      const sheet="DLS TACTICS LAB\\nFormation: "+activeShape+"\\nApproach: "+activePlan+"\\nStarting XI:\\n"+shapes[activeShape].flat().map((p,i)=>(i+1)+". "+p+" — "+(entered[i]||"TBC")).join("\\n")+"\\n\\n"+plans[activePlan].text;
+      try{await navigator.clipboard.writeText(sheet);document.getElementById("tacticsCopy").textContent="COPIED ✓";}
+      catch(_){const temp=document.createElement("textarea");temp.value=sheet;document.body.appendChild(temp);temp.select();try{document.execCommand("copy");document.getElementById("tacticsCopy").textContent="COPIED ✓";}catch(__){document.getElementById("tacticsCopy").textContent="COPY UNAVAILABLE";}temp.remove();}
+    });
+    renderBoard();
   }
 
   function renderSquadDoctor() {
@@ -392,7 +422,7 @@
     if(path==="transfer-market"){location.hash="#/dls-hub";return;}
     if(path==="squad-builder"){location.hash="#/player-comparison";return;}
     if(!path){app.querySelector(".hero")?.scrollIntoView();return;}
-    if(path==="don-emmanic-ai")return renderDonEmmanicAI();if(path==="match-report")return renderMatchReportStudio();if(path==="squad-doctor")return renderSquadDoctor();if(path==="about")return renderAbout();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
+    if(path==="tactics-lab")return renderTacticsLab();if(path==="match-report")return renderMatchReportStudio();if(path==="squad-doctor")return renderSquadDoctor();if(path==="about")return renderAbout();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
   }
   window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();renderTurnstileWidgets();
 })();
