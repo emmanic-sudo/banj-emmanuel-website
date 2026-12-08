@@ -117,7 +117,7 @@
     const players=[];
     const positions=["GK","CB","LB","RB","DM","CM","AM","LW","RW","ST"];
     const groups={GK:"Goalkeeper",CB:"Defence",LB:"Defence",RB:"Defence",DM:"Midfield",CM:"Midfield",AM:"Midfield",LW:"Attack",RW:"Attack",ST:"Attack"};
-    const formationNeeds={"4-3-3":{GK:1,DEF:4,MID:3,ATT:3},"4-2-3-1":{GK:1,DEF:4,MID:5,ATT:1},"4-4-2":{GK:1,DEF:4,MID:4,ATT:2},"3-5-2":{GK:1,DEF:3,MID:5,ATT:2},"4-1-2-1-2":{GK:1,DEF:4,MID:5,ATT:2}};
+    const formationNeeds={"4-3-3":{GK:1,DEF:4,MID:3,ATT:3},"4-2-3-1":{GK:1,DEF:4,MID:5,ATT:1},"4-4-2":{GK:1,DEF:4,MID:4,ATT:2},"3-5-2":{GK:1,DEF:3,MID:5,ATT:2},"4-1-2-1-2":{GK:1,DEF:4,MID:4,ATT:2}};
     app.innerHTML=pageWrap(`
       <section class="doctor-hero">
         <p class="eyebrow">BANJ EMMANUEL HUB · SQUAD INTELLIGENCE</p>
