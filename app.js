@@ -112,6 +112,79 @@
     });
   }
 
+
+  function renderSquadDoctor() {
+    const players=[];
+    const positions=["GK","CB","LB","RB","DM","CM","AM","LW","RW","ST"];
+    const groups={GK:"Goalkeeper",CB:"Defence",LB:"Defence",RB:"Defence",DM:"Midfield",CM:"Midfield",AM:"Midfield",LW:"Attack",RW:"Attack",ST:"Attack"};
+    const formationNeeds={"4-3-3":{GK:1,DEF:4,MID:3,ATT:3},"4-2-3-1":{GK:1,DEF:4,MID:5,ATT:1},"4-4-2":{GK:1,DEF:4,MID:4,ATT:2},"3-5-2":{GK:1,DEF:3,MID:5,ATT:2},"4-1-2-1-2":{GK:1,DEF:4,MID:5,ATT:2}};
+    app.innerHTML=pageWrap(`
+      <section class="doctor-hero">
+        <p class="eyebrow">BANJ EMMANUEL HUB · SQUAD INTELLIGENCE</p>
+        <h1 class="page-title">DLS SQUAD<br><span class="gold">DOCTOR.</span></h1>
+        <p class="market-lead">Build your squad list, choose your formation and get an instant squad report with strengths, weak areas and tactical advice.</p>
+        <div class="doctor-hero-tags"><span>01 / ADD YOUR PLAYERS</span><span>02 / CHOOSE YOUR SHAPE</span><span>03 / GET YOUR REPORT</span></div>
+      </section>
+      <section class="doctor-layout">
+        <div class="doctor-panel">
+          <div class="doctor-panel-heading"><div><p class="eyebrow">SQUAD BUILDER</p><h2>ADD YOUR <span class="gold">PLAYERS.</span></h2></div><span id="doctorPlayerCount" class="doctor-count">0 / 25</span></div>
+          <form id="doctorPlayerForm" class="doctor-add-form">
+            <label>Player name<input name="name" maxlength="45" required placeholder="e.g. Kylian Mbappé"></label>
+            <label>Position<select name="position" required>${positions.map(p=>`<option value="${p}">${p}</option>`).join("")}</select></label>
+            <label>Player rating<input name="rating" type="number" min="1" max="100" value="85" required></label>
+            <button class="btn gold-btn" type="submit">+ Add player</button>
+          </form>
+          <div id="doctorPlayerList" class="doctor-player-list"><div class="doctor-empty">Your squad is empty. Add your first player above.</div></div>
+        </div>
+        <aside class="doctor-panel doctor-settings">
+          <p class="eyebrow">TACTICAL SETUP</p><h2>CHOOSE YOUR <span class="gold">FORMATION.</span></h2>
+          <label class="doctor-formation-label">Formation<select id="doctorFormation"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>3-5-2</option><option>4-1-2-1-2</option></select></label>
+          <div class="doctor-pitch"><div class="doctor-pitch-line"></div><div class="doctor-pitch-circle"></div><span>ATTACK</span><b>ST · LW · RW</b><b>AM · CM · DM</b><b>LB · CB · RB</b><b>GK</b><small>YOUR TEAM · YOUR TACTICS</small></div>
+          <button id="doctorAnalyse" class="btn gold-btn doctor-analyse" type="button">Analyse my squad ↗</button>
+          <p class="doctor-disclaimer">Use the player ratings shown on your own DLS cards. This is an independent fan-made analysis tool, not an official DLS feature.</p>
+        </aside>
+      </section>
+      <section id="doctorReport" class="doctor-report" aria-live="polite"><div class="doctor-report-empty"><p class="eyebrow">YOUR REPORT IS WAITING</p><h2>LET THE SQUAD<br><span class="gold">SPEAK.</span></h2><p class="muted">Add your players, then tap Analyse my squad to receive your report.</p></div></section>
+      <section class="doctor-bottom"><p class="eyebrow">BUILT FOR DLS MANAGERS</p><h2>KNOW YOUR SQUAD.<br><span class="gold">OWN THE PITCH.</span></h2><a class="btn outline-btn" href="#/player-comparison">Compare two players ↗</a></section>
+    `);
+    const form=document.getElementById("doctorPlayerForm");
+    const list=document.getElementById("doctorPlayerList");
+    const count=document.getElementById("doctorPlayerCount");
+    const report=document.getElementById("doctorReport");
+    const drawPlayers=()=>{
+      count.textContent=players.length+" / 25";
+      list.innerHTML=players.length?players.map((p,i)=>`<div class="doctor-player-row"><div class="doctor-player-badge">${esc(p.position)}</div><div class="doctor-player-details"><b>${esc(p.name)}</b><span>${esc(groups[p.position])}</span></div><strong>${p.rating}</strong><button type="button" data-remove-player="${i}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join(""):'<div class="doctor-empty">Your squad is empty. Add your first player above.</div>';
+      list.querySelectorAll("[data-remove-player]").forEach(btn=>btn.addEventListener("click",()=>{players.splice(Number(btn.dataset.removePlayer),1);drawPlayers();}));
+    };
+    form.addEventListener("submit",e=>{
+      e.preventDefault();
+      if(players.length>=25){toast("Squad limit reached. You can add up to 25 players.");return;}
+      const fd=new FormData(form),name=String(fd.get("name")||"").trim(),position=String(fd.get("position")),rating=Number(fd.get("rating"));
+      if(!name||!positions.includes(position)||!Number.isFinite(rating)||rating<1||rating>100){toast("Check the player details and try again.");return;}
+      players.push({name,position,rating:Math.round(rating)});form.reset();form.elements.rating.value=85;drawPlayers();
+    });
+    document.getElementById("doctorAnalyse").addEventListener("click",()=>{
+      if(!players.length){toast("Add at least one player before analysis.");return;}
+      const lineDefs=[["GK","Goalkeeper"],["DEF","Defence"],["MID","Midfield"],["ATT","Attack"]];
+      const buckets={GK:players.filter(p=>p.position==="GK"),DEF:players.filter(p=>groups[p.position]==="Defence"),MID:players.filter(p=>groups[p.position]==="Midfield"),ATT:players.filter(p=>groups[p.position]==="Attack")};
+      const averages={};lineDefs.forEach(([key])=>{const arr=buckets[key];averages[key]=arr.length?arr.reduce((s,p)=>s+p.rating,0)/arr.length:0;});
+      const score=Math.round(lineDefs.reduce((s,[key])=>s+averages[key],0)/4);
+      const weakest=lineDefs.filter(([key])=>buckets[key].length).sort((a,b)=>averages[a[0]]-averages[b[0]])[0];
+      const needs=formationNeeds[document.getElementById("doctorFormation").value];
+      const counts={GK:buckets.GK.length,DEF:buckets.DEF.length,MID:buckets.MID.length,ATT:buckets.ATT.length};
+      const missing=lineDefs.filter(([key])=>counts[key]<needs[key]).map(([key,label])=>label);
+      const verdict=score>=88?"Elite squad foundation":score>=80?"Strong squad foundation":score>=70?"Competitive, with room to grow":score>=55?"Squad needs targeted upgrades":"Your squad needs significant reinforcement";
+      const advice=weakest?({GK:"Review your goalkeeper options. A dependable last line can protect the work of the whole team.",DEF:"Prioritise your defensive unit. Strong centre-backs and balanced full-backs can make your team harder to break down.",MID:"Strengthen your midfield balance. Combine ball-winning ability, passing and players who can support attacks.",ATT:"Look for more threat in the final third. Pace, finishing and width can give your attack more options."})[weakest[0]]:"Add players across all positions to unlock a full report.";
+      const bars=lineDefs.map(([key,label])=>`<div class="doctor-stat-row"><div><span>${label}</span><b>${buckets[key].length?Math.round(averages[key])+"/100":"Not covered"}</b></div><div class="doctor-stat-track"><i style="width:${averages[key]}%"></i></div><small>${buckets[key].length} player${buckets[key].length===1?"":"s"} added</small></div>`).join("");
+      const warnings=missing.length?`<div class="doctor-warning"><b>Formation depth check</b><p>Your ${esc(document.getElementById("doctorFormation").value)} setup may lack enough players in: ${missing.join(", ")}. Add more options to cover these positions.</p></div>`:'<div class="doctor-good"><b>Formation depth looks covered.</b><p>You have enough players in each broad line for this formation.</p></div>';
+      const summary=`BANJ EMMANUEL HUB — DLS SQUAD DOCTOR REPORT\nFormation: ${document.getElementById("doctorFormation").value}\nSquad strength: ${score}/100\nVerdict: ${verdict}\n\n${lineDefs.map(([key,label])=>label+": "+(buckets[key].length?Math.round(averages[key])+"/100":"Not covered")).join("\n")}\n\nMain recommendation: ${advice}\nPlayers entered: ${players.length}\n\nFan-made analysis based on the ratings entered by the user.`;
+      report.innerHTML=`<div class="doctor-report-head"><div><p class="eyebrow">YOUR SQUAD DOCTOR REPORT</p><h2>THE MEDICAL <span class="gold">CHECK-UP.</span></h2></div><span class="doctor-report-formation">${esc(document.getElementById("doctorFormation").value)}</span></div><div class="doctor-score-card"><div><small>OVERALL SQUAD STRENGTH</small><strong>${score}<span>/100</span></strong><b>${verdict}</b></div><div class="doctor-score-orbit">SQUAD<br>RATING</div></div><div class="doctor-report-grid"><div class="doctor-breakdown"><h3>POSITIONAL BREAKDOWN</h3>${bars}</div><div class="doctor-recommendation"><p class="eyebrow">DOCTOR'S ADVICE</p><h3>${weakest?"Focus on "+weakest[1]:"Complete your squad"}</h3><p>${advice}</p>${warnings}</div></div><div class="doctor-report-actions"><button type="button" id="doctorCopyReport" class="btn gold-btn">Copy squad report ↗</button><button type="button" id="doctorResetReport" class="btn outline-btn">Reset report</button></div><p class="doctor-disclaimer">This score is an original, simple squad-balance estimate based on the ratings and positions you entered. It is not an official DLS rating or a prediction of match results.</p>`;
+      document.getElementById("doctorCopyReport").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);toast("Squad report copied.");}catch(err){toast("Copy is unavailable on this browser.");}});
+      document.getElementById("doctorResetReport").addEventListener("click",()=>{report.innerHTML='<div class="doctor-report-empty"><p class="eyebrow">YOUR REPORT IS WAITING</p><h2>LET THE SQUAD<br><span class="gold">SPEAK.</span></h2><p class="muted">Add your players, then tap Analyse my squad to receive your report.</p></div>';});
+      report.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  }
+
   async function renderDlsHub() {
     app.innerHTML=pageWrap(`
       <section class="dls-resources-hero"><p class="eyebrow">BANJ EMMANUEL · DLS GAMING HUB</p><h1 class="page-title">PLAY SMARTER.<br><span class="gold">BUILD YOUR LEGACY.</span></h1><p class="dls-resources-lead">Your home for Dream League Soccer tips, tactics, formations, player knowledge and useful resources. Learn something new, sharpen your game and take it onto the pitch.</p><div class="dls-resource-stats"><span>01 / GAMEPLAY TIPS</span><span>02 / FORMATIONS & TACTICS</span><span>03 / DLS RESOURCES</span></div></section>
@@ -245,7 +318,7 @@
     if(path==="transfer-market"){location.hash="#/dls-hub";return;}
     if(path==="squad-builder"){location.hash="#/player-comparison";return;}
     if(!path){app.querySelector(".hero")?.scrollIntoView();return;}
-    if(path==="about")return renderAbout();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
+    if(path==="squad-doctor")return renderSquadDoctor();if(path==="about")return renderAbout();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
   }
   window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();renderTurnstileWidgets();
 })();
