@@ -51,7 +51,46 @@
     });
   }
   async function renderAbout() {
-    app.innerHTML=pageWrap(`<div class="panel"><p class="eyebrow">THE PERSON BEHIND THE CONTROLLER</p><h1 class="page-title">About <span class="gold">Banj Emmanuel</span></h1><p>Banj Emmanuel, also known as Don Emmanic and Coach Banj Emmanuel, is a Dream League Soccer gamer and DLS content creator. He enjoys football gaming, sharing DLS content and connecting with fellow gamers.</p><p>In DLS, his gaming name is Coach Banj Emmanuel and his club name is Lagos FC. He is a Chelsea supporter.</p><div class="facts"><div class="fact"><small>Nickname</small><strong>Don Emmanic</strong></div><div class="fact"><small>DLS name</small><strong>Coach Banj Emmanuel</strong></div><div class="fact"><small>DLS club</small><strong>Lagos FC</strong></div><div class="fact"><small>Football allegiance</small><strong>Chelsea</strong></div></div></div>`);
+    app.innerHTML=pageWrap(`
+      <section class="about-hero">
+        <div class="about-copy">
+          <p class="eyebrow">THE PERSON BEHIND THE CONTROLLER</p>
+          <p class="about-kicker">PLAYER PROFILE <span> / 001</span></p>
+          <h1 class="about-title">MORE THAN<br><span class="gold">A GAME.</span></h1>
+          <p class="about-lead">I’m <strong>Banj Emmanuel</strong> — known in my gaming world as <strong>Don Emmanic</strong>. Football gaming is where passion, competition and creativity come together.</p>
+          <div class="about-actions"><a class="btn gold-btn" href="#/gallery">Explore my gallery ↗</a><a class="btn outline-btn" href="#/contact">Connect with me</a></div>
+        </div>
+        <div class="about-visual">
+          <div class="about-visual-glow"></div>
+          <div class="about-visual-frame"><img src="/D493AB97-7CB8-4622-A41D-5A19FD6D1C73.png" alt="Banj Emmanuel's Dream League Soccer player card" loading="lazy"></div>
+          <span class="about-visual-label">DON EMMANIC <i>·</i> LAGOS FC</span>
+          <span class="about-visual-index">BE / 01</span>
+        </div>
+        <div class="about-hero-foot"><span>IDENTITY</span><span>PASSION</span><span>FOOTBALL GAMING</span></div>
+      </section>
+      <section class="about-story">
+        <div class="about-section-label"><span>01</span><p class="eyebrow">THE STORY</p></div>
+        <div class="about-story-copy"><h2>WELCOME TO<br><span class="gold">MY WORLD.</span></h2><p>I’m a Dream League Soccer gamer and content creator. This website is my home for sharing screenshots, gaming updates, achievements and moments from my journey in the game.</p><p>Whether it’s a big match, a memorable goal or a new milestone, I enjoy documenting the experience and connecting with people who share the same love for football gaming.</p></div>
+      </section>
+      <section class="about-identity">
+        <div class="section-heading"><div><p class="eyebrow">THE PLAYER IDENTITY</p><h2>MY GAME. <span class="gold">MY COLOURS.</span></h2></div><p class="muted">The names and team behind the profile.</p></div>
+        <div class="about-identity-grid">
+          <div class="about-id-card"><span class="about-id-number">01 / ALIAS</span><small>KNOWN AS</small><strong>DON<br>EMMANIC</strong><span class="about-id-mark">DE.</span></div>
+          <div class="about-id-details">
+            <div><small>REAL NAME</small><strong>Banj Emmanuel</strong></div>
+            <div><small>DLS IN-GAME NAME</small><strong>Coach Banj Emmanuel</strong></div>
+            <div><small>DLS CLUB</small><strong>Lagos FC</strong></div>
+            <div><small>FOOTBALL SUPPORT</small><strong>Chelsea FC</strong></div>
+          </div>
+        </div>
+      </section>
+      <section class="about-values">
+        <div><span>02 / THE CREATOR</span><h3>SHARE THE MOMENTS.</h3><p>From screenshots to gaming updates, this space brings the journey together in one place.</p></div>
+        <div><span>03 / THE COMMUNITY</span><h3>CONNECT THROUGH THE GAME.</h3><p>Football gaming is even better when players can share experiences, compete and connect.</p></div>
+        <div><span>04 / THE MINDSET</span><h3>KEEP PLAYING. KEEP GROWING.</h3><p>Every match is another opportunity to learn, improve and create a moment worth remembering.</p></div>
+      </section>
+      <section class="about-bottom-cta"><p class="eyebrow">STAY IN THE GAME</p><h2>FOLLOW THE<br><span class="gold">JOURNEY.</span></h2><p class="muted">Explore the latest uploads or get in touch.</p><div class="about-actions"><a class="btn gold-btn" href="#/gallery">View gallery ↗</a><a class="btn outline-btn" href="https://www.tiktok.com/@banj.emmanuel" target="_blank" rel="noopener">Follow on TikTok ↗</a></div></section>
+    `);
   }
   async function renderGallery() {
     if(!sb){app.innerHTML=pageWrap(missing);return;}
