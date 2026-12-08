@@ -5,7 +5,7 @@
   const app = document.getElementById("app");
   const toastEl = document.getElementById("toast");
   document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("nav").classList.toggle("open"));
+  const menuToggle=document.getElementById("menuToggle"); const nav=document.getElementById("nav"); menuToggle.addEventListener("click", () => { const opened=nav.classList.toggle("open"); menuToggle.setAttribute("aria-expanded",String(opened)); }); nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const toast = msg => { toastEl.textContent=msg; toastEl.classList.add("show"); setTimeout(()=>toastEl.classList.remove("show"),2600); };
   const missing = `<div class="notice">The site owner is still connecting the content database. Please check back soon.</div>`;
