@@ -146,7 +146,8 @@
     }
     formationSelect.addEventListener("change",()=>{squad={};selectedSlot=0;renderSlots();renderPool();});
     document.getElementById("squadSearch").addEventListener("input",renderPool);
-    document.getElementById("removeSquadPlayer").addEventListener("click",()=>{delete squad[selectedSlot];renderSlots();renderPool();});\n    document.getElementById("clearSquad").addEventListener("click",()=>{squad={};selectedSlot=0;renderSlots();renderPool();});
+    document.getElementById("removeSquadPlayer").addEventListener("click",()=>{delete squad[selectedSlot];renderSlots();renderPool();});
+    document.getElementById("clearSquad").addEventListener("click",()=>{squad={};selectedSlot=0;renderSlots();renderPool();});
     renderSlots();
     try{if(!sb)throw new Error("database unavailable");const r=await sb.from("market_players").select("id,name,position,rating,club,image_url").order("created_at",{ascending:false});if(r.error)throw r.error;players=r.data||[];renderPool();}
     catch(e){pool.innerHTML='<div class="empty">Could not load the Transfer Market. Please try again later.</div>';}
