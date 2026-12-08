@@ -9,6 +9,7 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const toast = msg => { toastEl.textContent=msg; toastEl.classList.add("show"); setTimeout(()=>toastEl.classList.remove("show"),2600); };
   const missing = `<div class="notice">The site owner is still connecting the content database. Please check back soon.</div>`;
+  window.addEventListener("turnstile-loaded", renderTurnstileWidgets);
   const fmt = d => new Date(d).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
   const pageWrap = content => `<div class="page">${content}</div>`;
   async function getMedia(limit=30) {
@@ -39,7 +40,15 @@
     return (data||[]).length ? data.map(c=>`<div class="comment"><b>${esc(c.name)}</b><p>${esc(c.body)}</p><span class="meta">${fmt(c.created_at)}</span></div>`).join("") : `<p class="muted">No comments yet. Be the first to comment.</p>`;
   }
   async function commentForm(postId) {
-    return `<div class="panel"><h2>Leave a comment</h2><p class="muted">No account needed. Enter your name and comment. Comments appear after approval by the site owner.</p><form id="commentForm" class="form-grid"><input type="hidden" name="post_id" value="${esc(postId)}"><div class="field"><label>Your name</label><input name="name" maxlength="50" required placeholder="Your name"></div><div class="field"><label>Your comment</label><textarea name="body" maxlength="1000" required placeholder="Write your comment…"></textarea></div><button class="btn-small" type="submit">Send comment</button></form></div>`;
+    return `<div class="panel"><h2>Leave a comment</h2><p class="muted">No account needed. Enter your name and comment. Comments appear after approval by the site owner.</p><form id="commentForm" class="form-grid"><input type="hidden" name="post_id" value="${esc(postId)}"><div class="field"><label>Your name</label><input name="name" maxlength="50" required placeholder="Your name"></div><div class="field"><label>Your comment</label><textarea name="body" maxlength="1000" required placeholder="Write your comment…"></textarea></div><div class="turnstile-widget"></div><button class="btn-small" type="submit">Send comment</button></form></div>`;
+  }
+  function renderTurnstileWidgets() {
+    if (!window.turnstile || !window.BANJ_CONFIG?.TURNSTILE_SITE_KEY) return;
+    document.querySelectorAll(".turnstile-widget:not([data-rendered])").forEach(el => {
+      const widgetId = window.turnstile.render(el, {sitekey: window.BANJ_CONFIG.TURNSTILE_SITE_KEY, action: "comment", theme: "dark"});
+      el.dataset.widgetId = String(widgetId);
+      el.dataset.rendered = "true";
+    });
   }
   async function renderAbout() {
     app.innerHTML=pageWrap(`<div class="panel"><p class="eyebrow">THE PERSON BEHIND THE CONTROLLER</p><h1 class="page-title">About <span class="gold">Banj Emmanuel</span></h1><p>Banj Emmanuel, also known as Don Emmanic and Coach Banj Emmanuel, is a Dream League Soccer gamer and DLS content creator. He enjoys football gaming, sharing DLS content and connecting with fellow gamers.</p><p>In DLS, his gaming name is Coach Banj Emmanuel and his club name is Lagos FC. He is a Chelsea supporter.</p><div class="facts"><div class="fact"><small>Nickname</small><strong>Don Emmanic</strong></div><div class="fact"><small>DLS name</small><strong>Coach Banj Emmanuel</strong></div><div class="fact"><small>DLS club</small><strong>Lagos FC</strong></div><div class="fact"><small>Football allegiance</small><strong>Chelsea</strong></div></div></div>`);
@@ -69,6 +78,7 @@
     const {data:comments}=await sb.from("comments").select("*").eq("media_id",id).eq("status","approved").order("created_at");
     app.innerHTML=pageWrap(`<a class="text-link" href="#/gallery">← Back to gallery</a><div class="panel"><img style="width:100%;max-height:650px;object-fit:contain;border-radius:12px" src="${esc(m.image_url)}" alt="${esc(m.title)}"><h1 class="page-title">${esc(m.title)}</h1><p>${esc(m.description||"")}</p><span class="meta">${fmt(m.created_at)}</span></div><div class="panel"><h2>Comments</h2>${(comments||[]).length?comments.map(c=>`<div class="comment"><b>${esc(c.name)}</b><p>${esc(c.body)}</p></div>`).join(""):`<p class="muted">No comments yet.</p>`}<form id="photoCommentForm" class="form-grid"><input type="hidden" name="media_id" value="${esc(id)}"><div class="field"><label>Your name</label><input name="name" maxlength="50" required></div><div class="field"><label>Your comment</label><textarea name="body" maxlength="1000" required></textarea></div><button class="btn-small">Send comment</button></form></div>`);
     document.getElementById("photoCommentForm").addEventListener("submit",e=>submitComment(e));
+    renderTurnstileWidgets();
   }
   async function renderPost(id) {
     if(!sb){app.innerHTML=pageWrap(missing);return;}
@@ -76,17 +86,30 @@
     if(error||!p){app.innerHTML=pageWrap(`<div class="empty">Post not found.</div>`);return;}
     app.innerHTML=pageWrap(`<a class="text-link" href="#/posts">← Back to updates</a><article class="panel"><p class="eyebrow">${fmt(p.created_at)}</p><h1 class="page-title">${esc(p.title)}</h1><p style="white-space:pre-wrap">${esc(p.body)}</p></article><div class="panel"><h2>Comments</h2><div id="commentsList">${await commentsHtml(id)}</div></div>${await commentForm(id)}`);
     document.getElementById("commentForm").addEventListener("submit",e=>submitComment(e));
+    renderTurnstileWidgets();
   }
   async function submitComment(e) {
     e.preventDefault(); if(!sb){toast("Comments are not configured yet.");return;}
     const f=e.currentTarget, fd=new FormData(f), name=String(fd.get("name")||"").trim(), body=String(fd.get("body")||"").trim();
     if(!name||!body){toast("Please enter your name and comment.");return;}
-    const payload={name,body,status:"pending"};
+    const widgetEl=f.querySelector(".turnstile-widget");
+    const widgetId=widgetEl?.dataset.widgetId;
+    const turnstileToken=window.turnstile && widgetId ? window.turnstile.getResponse(widgetId) : "";
+    if(!turnstileToken){toast("Please complete the security check first.");return;}
+    const payload={name,body,turnstileToken};
     if(fd.get("post_id")) payload.post_id=fd.get("post_id");
     if(fd.get("media_id")) payload.media_id=fd.get("media_id");
-    const {error}=await sb.from("comments").insert(payload);
-    if(error){toast("Could not send comment. Please try again.");return;}
-    f.reset();toast("Thanks! Your comment was sent for approval.");
+    const button=f.querySelector("button[type=submit],button:not([type])");
+    if(button) button.disabled=true;
+    try {
+      const response=await fetch(`${window.BANJ_CONFIG.SUPABASE_URL}/functions/v1/submit-comment`,{
+        method:"POST",headers:{apikey:window.BANJ_CONFIG.SUPABASE_ANON_KEY,"Content-Type":"application/json"},body:JSON.stringify(payload)
+      });
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok){toast(result.error||"Could not send comment. Please try again.");return;}
+      f.reset();toast(result.message||"Thanks! Your comment was sent for approval.");
+    } catch(err) { toast("Connection problem. Please try again."); }
+    finally { if(widgetId && window.turnstile) window.turnstile.reset(widgetId); if(button) button.disabled=false; }
   }
   async function isSiteOwner(userId) {
     const {data,error}=await sb.from("site_admins").select("user_id").eq("user_id",userId).maybeSingle();
@@ -121,5 +144,5 @@
     if(!path){app.querySelector(".hero")?.scrollIntoView();return;}
     if(path==="about")return renderAbout();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
   }
-  window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();
+  window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();renderTurnstileWidgets();
 })();
