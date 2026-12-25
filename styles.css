@@ -457,3 +457,38 @@ body.home-active .home-stage-copy .hero-actions{justify-content:center}
 body.home-active .home-stage-foot{margin-top:42px}
 @media(max-width:850px){body.home-active .home-stage-main{padding-top:15px}body.home-active .home-emblem-scene{height:315px;min-height:315px;width:100%}body.home-active .emblem-plaque{width:245px;height:245px}}
 @media(max-width:560px){body.home-active .home-stage-main{padding-top:5px}body.home-active .home-emblem-scene{height:245px;min-height:245px;margin-bottom:0}body.home-active .emblem-plaque{width:190px;height:205px}body.home-active .home-stage-copy h1{font-size:clamp(3.3rem,14vw,4.7rem)}body.home-active .home-stage-copy .hero-actions{flex-direction:column;gap:18px}}
+
+
+/* Precision-engineered eight-second brand assembly */
+.precision-intro{background:radial-gradient(ellipse at 50% 44%,#343128 0,#1c1d1b 43%,#10110f 100%)}
+.precision-stage{position:relative;width:min(62vw,500px);height:min(48vw,360px);min-width:290px;min-height:210px;display:grid;place-items:center;isolation:isolate}
+.precision-emblem{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 15px 22px #0009)}
+.precision-wire,.precision-build,.precision-eight{fill:none;stroke:url(#precisionGold);stroke-linecap:round;stroke-linejoin:round}
+.precision-wire{stroke-width:1;stroke-dasharray:5 5;opacity:.7;animation:wireTrace 2.8s ease-out both}
+.precision-wire-base{stroke-dasharray:3 4;animation-delay:.3s}
+.precision-build{stroke-width:2.3;stroke-dasharray:520;stroke-dashoffset:520;animation:metalBuild 2.15s 1.15s cubic-bezier(.2,.7,.2,1) forwards}
+.precision-build-base{stroke-dasharray:150;stroke-dashoffset:150;animation-delay:1.65s}
+.precision-eight{stroke-width:7;stroke-dasharray:260;stroke-dashoffset:260;filter:drop-shadow(0 0 7px #d5b98788);animation:eightLock 1.5s 3.25s cubic-bezier(.2,.75,.2,1) forwards}
+.precision-orbit{position:absolute;width:83%;aspect-ratio:1;border:1px solid #d5b98755;border-radius:50%;opacity:0}
+.precision-orbit-a{animation:orbitAssemble 2.4s .5s ease-out forwards,orbitFade 1s 5.05s forwards}
+.precision-orbit-b{width:100%;border-style:dashed;border-color:#d5b98742;animation:orbitAssemble 2.8s .8s ease-out forwards,orbitFade 1s 5.05s forwards;transform:rotate(-24deg)}
+.precision-lock{position:absolute;width:12px;height:12px;border:1px solid #f2dba9;background:#a77d45;box-shadow:0 0 14px #d5b98799;opacity:0}
+.precision-lock-one{left:20%;top:76%;animation:componentLock .65s 2.75s forwards}
+.precision-lock-two{right:19%;top:76%;animation:componentLock .65s 3.05s forwards}
+.precision-name{animation:precisionName 1s 5.55s both}
+.precision-wordmark{animation:precisionWord 1s 6.15s both}
+.precision-motto{animation:precisionMotto 1s 6.7s both}
+.precision-scan{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#d5b987aa,transparent);box-shadow:0 0 18px #d5b98788;animation:precisionScan 2.4s ease-in-out both}
+.precision-intro .cinematic-counter{animation:cinematicSkip .5s 1s forwards}
+@keyframes wireTrace{0%{stroke-dashoffset:150;opacity:0}35%{opacity:.8}100%{stroke-dashoffset:0;opacity:.5}}
+@keyframes metalBuild{0%{stroke-dashoffset:520;opacity:.2}70%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes eightLock{0%{stroke-dashoffset:260;opacity:0;transform:scale(.78)}25%{opacity:1}100%{stroke-dashoffset:0;opacity:1;transform:scale(1)}}
+@keyframes orbitAssemble{0%{opacity:0;transform:scale(.55) rotate(-50deg)}70%{opacity:.8}100%{opacity:.65;transform:scale(1) rotate(0)}}
+@keyframes orbitFade{to{opacity:0}}
+@keyframes componentLock{0%{opacity:0;transform:translateY(-24px) rotate(90deg)}70%{opacity:1;transform:translateY(2px) rotate(0)}100%{opacity:.7;transform:translateY(0)}}
+@keyframes precisionScan{0%{transform:translateY(12vh);opacity:0}20%{opacity:.8}100%{transform:translateY(82vh);opacity:0}}
+@keyframes precisionName{0%{opacity:0;letter-spacing:.55em;filter:blur(5px)}100%{opacity:1;letter-spacing:.24em;filter:blur(0)}}
+@keyframes precisionWord{0%{opacity:0;transform:translateY(12px);filter:blur(4px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes precisionMotto{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.precision-stage{width:86vw;height:64vw;min-width:0;min-height:0}.precision-name{font-size:.9rem}.precision-wordmark{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.precision-intro{display:none!important}.precision-intro *{animation:none!important}}
