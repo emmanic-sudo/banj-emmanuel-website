@@ -360,3 +360,83 @@
 @keyframes statusBlink{0%,88%,100%{opacity:1}93%{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.emblem-ring,.emblem-ring:before,.emblem-ring:after,.emblem-plaque,.emblem-plaque:after,.emblem-plaque svg,.emblem-plaque b,.mini-emblem,.mini-emblem:after,.emblem-watermark,.manifesto-mark:before,.manifesto-mark:after,.manifesto-mountain,.end-emblem,.end-emblem:after,.home-stage-top i{animation:none!important}}
 @media(max-width:560px){.emblem-watermark{width:155px;height:120px;right:4px;top:15px}.emblem-watermark b{font-size:3rem}.emblem-ring{width:92%}}
+
+
+/* Cinematic Emmanic&Co. homepage — signature entrance and editorial refinements */
+body.home-active{--home-charcoal:#292b2d}
+body.home-active .site-header{position:absolute;top:0;left:0;right:0;height:88px;background:transparent;border-bottom:1px solid rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(0);transition:background .35s,border-color .35s,backdrop-filter .35s}
+body.home-active .site-header .brand-name,body.home-active .site-header nav a,body.home-active .site-header .menu-toggle{color:#fff}
+body.home-active .site-header .brand-mark b{color:#fff}
+body.home-active .site-header nav a:hover{color:#d5b987}
+body.home-active .site-header .nav-contact{border-color:#ffffff55}
+body.home-active.nav-scrolled .site-header{position:fixed;background:rgba(248,247,243,.94);border-color:var(--line);backdrop-filter:blur(16px)}
+body.home-active.nav-scrolled .site-header .brand-name,body.home-active.nav-scrolled .site-header nav a,body.home-active.nav-scrolled .site-header .menu-toggle{color:var(--ink)}
+body.home-active.nav-scrolled .site-header .brand-mark b{color:var(--ink)}
+body.home-active.nav-scrolled .site-header .nav-contact{border-color:#c9ccc4}
+body.home-active .home-stage{padding-top:125px;min-height:790px}
+.cinematic-intro{position:fixed;inset:0;z-index:1000;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 48%,#37332a 0,#20211f 38%,#111210 100%);color:#f8f4e9}
+.cinematic-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 20%,rgba(0,0,0,.7) 100%);pointer-events:none}
+.cinematic-light{position:absolute;width:min(72vw,760px);height:min(72vw,760px);border-radius:50%;background:radial-gradient(circle,#d5b98719 0,transparent 68%);filter:blur(16px);animation:cinematicLight 8s ease both}
+.cinematic-mark{position:relative;width:min(54vw,410px);height:min(39vw,280px);min-width:250px;min-height:170px;display:grid;place-items:center;opacity:0;transform:translateY(22px) scale(.86);animation:cinematicMark 8s cubic-bezier(.18,.72,.2,1) both}
+.cinematic-mark svg{position:absolute;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 20px #0009)}
+.cinematic-mark svg path{fill:url(#cinematicGold);stroke:#f5dfb0;stroke-width:1.1;stroke-linejoin:round}
+.cinematic-mark .cinematic-base{fill:none;stroke:#f1d8a5;stroke-width:2}
+.cinematic-mark b{position:relative;margin-top:26px;font:800 clamp(5.5rem,13vw,9rem)/1 Manrope,sans-serif;letter-spacing:-.1em;color:#d8bd88;text-shadow:0 1px #fff1cc,0 3px #8c683a,0 8px 18px #000b;opacity:0;animation:cinematicEight 8s ease both}
+.cinematic-mark-halo{position:absolute;inset:-22%;border:1px solid #d5b98745;border-radius:50%;box-shadow:0 0 70px #c5a36a17,inset 0 0 50px #c5a36a0c;opacity:0;animation:cinematicHalo 8s ease both}
+.cinematic-name,.cinematic-wordmark,.cinematic-motto{position:relative;margin:0;opacity:0;text-align:center}
+.cinematic-name{margin-top:22px;font:600 clamp(1.1rem,3vw,1.7rem) Manrope;letter-spacing:.24em;animation:cinematicText 8s ease both}
+.cinematic-wordmark{margin-top:13px;font:700 clamp(1.4rem,3.6vw,2.1rem) Manrope;letter-spacing:-.06em;animation:cinematicWord 8s ease both}
+.cinematic-wordmark span{color:#d5b987}
+.cinematic-motto{margin-top:12px;font:italic 1rem Georgia;color:#d5b987;animation:cinematicMotto 8s ease both}
+.cinematic-skip{position:absolute;right:clamp(20px,5vw,64px);bottom:clamp(22px,5vh,48px);padding:12px 15px;border:1px solid #ffffff55;background:transparent;color:#f8f4e9;font:700 .62rem "DM Sans";letter-spacing:.15em;cursor:pointer;opacity:0;animation:cinematicSkip .5s 1s forwards}
+.cinematic-skip span{margin-left:15px;color:#d5b987}
+.cinematic-counter{position:absolute;left:clamp(20px,5vw,64px);bottom:clamp(30px,5vh,55px);font-size:.55rem;letter-spacing:.2em;color:#c5a36a99;opacity:0;animation:cinematicSkip .5s 1s forwards}
+.cinematic-out{animation:cinematicExit .65s ease forwards;pointer-events:none}
+@keyframes cinematicLight{0%{opacity:0;transform:scale(.6)}25%{opacity:1}80%{opacity:.7}100%{opacity:.45;transform:scale(1.2)}}
+@keyframes cinematicMark{0%,8%{opacity:0;transform:translateY(22px) scale(.86);filter:blur(8px)}24%{opacity:1;filter:blur(0)}55%,100%{opacity:1;transform:translateY(-8px) scale(1);filter:blur(0)}}
+@keyframes cinematicEight{0%,28%{opacity:0;transform:scale(.75)}43%,100%{opacity:1;transform:scale(1)}}
+@keyframes cinematicHalo{0%,30%{opacity:0;transform:scale(.75)}55%,100%{opacity:1;transform:scale(1)}}
+@keyframes cinematicText{0%,58%{opacity:0;transform:translateY(15px);filter:blur(5px)}73%,100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cinematicWord{0%,68%{opacity:0;transform:translateY(12px)}82%,100%{opacity:1;transform:translateY(0)}}
+@keyframes cinematicMotto{0%,76%{opacity:0;transform:translateY(8px)}90%,100%{opacity:1;transform:translateY(0)}}
+@keyframes cinematicSkip{to{opacity:1}}
+@keyframes cinematicExit{to{opacity:0;visibility:hidden}}
+.home-stage{position:relative;isolation:isolate}
+.home-stage:before{content:"";position:absolute;inset:0 -6vw;z-index:-2;background:radial-gradient(ellipse at 78% 40%,#e9dfca 0,transparent 37%),linear-gradient(115deg,#f8f7f3 0%,#f4f1e9 58%,#ebe6da 100%)}
+.home-stage-copy h1{font-size:clamp(4.8rem,10.2vw,9.2rem);line-height:.91;letter-spacing:-.105em}
+.home-stage-copy h1 em{font-style:normal;color:#a98450}
+.home-wordmark{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;letter-spacing:-.07em}
+.home-stage-description{max-width:510px;font-size:1rem;line-height:1.95;color:#66685f}
+.home-emblem-scene{min-height:490px;display:grid;place-items:center}
+.emblem-plaque{width:min(360px,82%);height:350px;border-radius:3px;background:linear-gradient(135deg,#fffdf8 0%,#e9e0d0 22%,#fffaf0 44%,#d7c8ad 70%,#f8f4e9 100%);border:1px solid #c5a36a;box-shadow:0 34px 85px #4b3b221e,inset 0 0 0 9px #ffffffa6,inset 0 0 38px #b58b5020}
+.emblem-plaque:before{border-color:#ad895555}
+.emblem-plaque svg{stroke:#a77d45;filter:drop-shadow(0 2px 1px #fff9)}
+.emblem-plaque b{color:#292b2d20;text-shadow:0 1px #fff9}
+.home-intro-v3{position:relative}
+.home-intro-v3 .body-copy{font-size:1rem;line-height:2.05}
+.home-focus-v3{position:relative}
+.home-focus-heading h2,.home-intro-v3 h2,.home-manifesto h2,.home-values-v3 h2{letter-spacing:-.085em}
+.focus-tile{border-radius:2px}
+.home-manifesto{position:relative}
+.home-values-v3{position:relative}
+.home-selected-work,.home-journal-preview{padding:100px 0;border-top:1px solid var(--line)}
+.home-work-heading,.home-journal-heading{display:grid;grid-template-columns:1fr .8fr;gap:9%;align-items:end;margin-bottom:35px}
+.home-work-heading h2,.home-journal-heading h2{font:800 clamp(2.8rem,5.8vw,5.4rem)/1.02 Manrope;letter-spacing:-.085em;margin:12px 0 0}
+.home-work-note{position:relative;min-height:190px;padding:32px;border:1px solid var(--line);background:linear-gradient(115deg,#fff 0%,#f0ece3 100%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.home-work-note>span{font-size:.57rem;letter-spacing:.17em;color:var(--accent);font-weight:800}
+.home-work-note p{max-width:550px;font:italic 1.45rem/1.5 Georgia;color:#55574f}
+.home-work-note .text-link{margin-top:8px}
+.home-journal-entries{border-top:1px solid var(--line);margin-bottom:25px}
+.home-journal-entry{display:grid;grid-template-columns:55px 1fr 30px;gap:20px;align-items:start;padding:23px 0;border-bottom:1px solid var(--line)}
+.home-journal-entry>span{font:400 1.2rem Georgia;color:var(--accent)}
+.home-journal-entry time{font-size:.65rem;color:var(--muted)}
+.home-journal-entry h3{font:700 1.15rem Manrope;margin:7px 0}
+.home-journal-entry p{max-width:760px;color:#74766e;font-size:.8rem;line-height:1.8;margin:0}
+.home-journal-entry>b{color:var(--accent)}
+.home-end-v3{position:relative}
+.home-end-v3 h2{font-size:clamp(3.5rem,8vw,7.5rem);letter-spacing:-.09em}
+.home-end-v3>p:not(.eyebrow){font-size:.98rem;line-height:1.9}
+@media(max-width:850px){body.home-active .home-stage{padding-top:115px;min-height:0}.home-emblem-scene{min-height:360px}.home-work-heading,.home-journal-heading{grid-template-columns:1fr;gap:14px}.home-selected-work,.home-journal-preview{padding:75px 0}}
+@media(max-width:760px){body.home-active .site-header{height:70px}.body.home-active .site-header nav{top:70px;background:rgba(248,247,243,.98)}body.home-active .site-header .menu-toggle{color:#fff}body.home-active.nav-scrolled .site-header .menu-toggle{color:var(--ink)}}
+@media(max-width:560px){.cinematic-mark{width:78vw;height:56vw;min-width:0;min-height:0}.cinematic-name{font-size:.95rem;letter-spacing:.16em}.cinematic-wordmark{font-size:1.45rem}.cinematic-motto{font-size:.9rem}.home-stage-copy h1{font-size:clamp(3.5rem,15vw,5.3rem)}.home-emblem-scene{min-height:290px}.emblem-plaque{width:205px;height:235px}.home-selected-work,.home-journal-preview{padding:62px 0}.home-work-note{padding:24px;min-height:165px}.home-journal-entry{grid-template-columns:35px 1fr 20px;gap:12px}.home-journal-entry h3{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.cinematic-intro,.cinematic-intro *{animation:none!important}.cinematic-intro{display:none!important}}
