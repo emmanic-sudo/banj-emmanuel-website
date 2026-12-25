@@ -687,3 +687,46 @@ body.home-active.nav-scrolled .site-header nav a.is-active{color:#98713f}
 }
 @media(max-width:420px){.portfolio-method-grid{grid-template-columns:1fr}.portfolio-status-card{grid-template-columns:25px 1fr}.portfolio-card-mark{display:none}}
 @media(prefers-reduced-motion:reduce){.portfolio-status-card,.portfolio-method-grid article{transition:none!important}}
+
+
+/* Journal page — personal editorial publication */
+.journal-intro-v3{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;padding:95px 0 80px;border-bottom:1px solid var(--line)}
+.journal-intro-v3>div:last-child{max-width:740px}
+.journal-intro-v3 .body-copy{line-height:1.95;color:var(--muted);margin:0 0 18px}
+.journal-personal-note{padding:18px 22px;border-left:2px solid #b58b50;background:#eeece566;color:#5f5b52;font:italic 1rem/1.8 Georgia;margin:25px 0 0}
+.journal-feature-v3{grid-template-columns:1fr 1fr;padding:75px 0 90px}
+.journal-feature-v3 .journal-feature-art{min-height:340px;background:radial-gradient(circle at 75% 20%,#555047 0,#292b2d 55%);border:1px solid #c5a36a44}
+.journal-feature-v3 .journal-feature-art:after{content:"08";position:absolute;right:-12px;bottom:-78px;font:800 16rem/.9 Manrope;letter-spacing:-.12em;color:#ffffff0b}
+.journal-feature-v3 .journal-feature-art b{position:relative;z-index:1;line-height:.94}
+.journal-feature-v3 .journal-feature-art i{z-index:1}
+.journal-feature-v3 h2 em{font-style:normal;color:#a98450}
+.journal-feed-v3{padding:80px 0 105px}
+.journal-tools{display:grid;grid-template-columns:1fr minmax(220px,440px) auto;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.journal-tools label{font-size:.57rem;letter-spacing:.16em;font-weight:800;color:#9a7544}
+.journal-tools input{margin:0;background:#fffdf8;border:1px solid var(--line);padding:13px 15px;font:400 .82rem "DM Sans";min-width:0}
+.journal-tools input:focus{outline:1px solid #b58b50;border-color:#b58b50}
+.journal-tools>span{font-size:.65rem;color:var(--muted);white-space:nowrap}
+.journal-list-v3{padding:0}
+.journal-entry-v3{grid-template-columns:48px minmax(0,1fr) 30px;gap:22px;padding:32px 0;transition:padding .25s}
+.journal-entry-v3:hover{padding-left:8px;padding-right:8px}
+.journal-entry-v3 h3{font-size:clamp(1.25rem,2.3vw,1.7rem);letter-spacing:-.045em}
+.journal-entry-v3 p{white-space:pre-wrap;overflow-wrap:anywhere}
+.journal-empty{padding:55px 0;border-bottom:1px solid var(--line)}
+.journal-empty>span{font-size:.57rem;font-weight:800;letter-spacing:.16em;color:#9a7544}
+.journal-empty h3{font:750 clamp(1.5rem,3vw,2.2rem) Manrope;letter-spacing:-.05em;margin:18px 0 10px}
+.journal-empty p{font-size:.86rem;color:var(--muted);line-height:1.8;margin:0}
+.journal-closing-v3{padding:50px 0 100px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:25px}
+.journal-closing-v3>span{font-size:.58rem;font-weight:800;letter-spacing:.16em;color:#9a7544}
+.journal-closing-v3>p{font:italic clamp(1.2rem,2.4vw,1.8rem)/1.45 Georgia;text-align:right;color:#55574f;margin:0}
+.journal-closing-v3 em{color:#a98450}
+@media(max-width:760px){
+ .journal-intro-v3{grid-template-columns:1fr;gap:18px;padding:70px 0 55px}
+ .journal-feature-v3{grid-template-columns:1fr;gap:28px;padding:55px 0 70px}
+ .journal-feature-v3 .journal-feature-art{min-height:245px}
+ .journal-tools{grid-template-columns:1fr;gap:10px}
+ .journal-tools>span{white-space:normal}
+ .journal-entry-v3{grid-template-columns:32px minmax(0,1fr) 18px;gap:13px;padding:25px 0}
+ .journal-closing-v3{padding:40px 0 75px;align-items:flex-start;flex-direction:column}
+ .journal-closing-v3>p{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.journal-entry-v3{transition:none}}
