@@ -755,3 +755,27 @@ body.home-active.nav-scrolled .site-header nav a.is-active{color:#98713f}
  .contact-card-copy b{font-size:.8rem}
  .contact-form{padding:24px 19px}
 }
+
+
+/* Global executive footer */
+.site-footer-v3{padding:58px 6vw 24px;background:#242628;color:#f7f4ed;display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:55px 7%;align-items:start}
+.site-footer-v3 .footer-brand{color:#fff;display:inline-flex}
+.site-footer-v3 .footer-identity>p{font:700 .8rem/1.9 Manrope;letter-spacing:.12em;color:#f4f0e8;margin:22px 0 10px}
+.site-footer-v3 .footer-identity>p span{font:italic 1rem Georgia;letter-spacing:0;color:#d4b77f}
+.site-footer-v3 .footer-origin,.site-footer-v3 .footer-label{font-size:.57rem;letter-spacing:.17em;font-weight:800;color:#c5a36a}
+.site-footer-v3 .footer-navigation .footer-label,.site-footer-v3 .footer-connect .footer-label{margin:8px 0 18px}
+.site-footer-v3 .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;align-items:start}
+.site-footer-v3 .footer-links a{font-size:.76rem;color:#d8d6d0;transition:color .2s}
+.site-footer-v3 .footer-links a:hover{color:#e6c58d}
+.footer-connect{min-width:0}
+.footer-contact-link{display:grid;grid-template-columns:34px minmax(0,1fr) 15px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff20;color:#f2f0e9;font-size:.78rem}
+.footer-social-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:2px;background:#ffffff0d;color:#d7bd8d}
+.footer-social-icon svg{width:19px;height:19px}
+.footer-social-icon.whatsapp-brand{color:#42c982;background:#173b2a}
+.footer-social-icon.facebook-brand{color:#6da8ff;background:#172c49}
+.footer-contact-link>b{font-weight:400;color:#c5a36a}
+.footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:20px;border-top:1px solid #ffffff25;color:#a9aaa5}
+.footer-bottom small,.footer-bottom>span{font-size:.59rem;letter-spacing:.08em}
+.site-footer-v3 .footer-links a{color:#d8d6d0}
+@media(max-width:850px){.site-footer-v3{grid-template-columns:1fr 1fr;gap:38px 7%}.footer-connect{grid-column:1/-1;max-width:440px}.footer-bottom{grid-column:1/-1}}
+@media(max-width:560px){.site-footer-v3{grid-template-columns:1fr;gap:30px;padding:45px 6vw 22px}.footer-connect{grid-column:auto;max-width:none}.site-footer-v3 .footer-links{max-width:380px}.footer-bottom{grid-column:auto;flex-direction:column;gap:10px}}
