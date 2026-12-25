@@ -489,7 +489,7 @@
   async function route(){const raw=location.hash.slice(1)||"/";const [path,...rest]=raw.split("/").filter(Boolean);const id=rest[0]?decodeURIComponent(rest[0]):null;
     if(path==="transfer-market"){location.hash="#/dls-hub";return;}
     if(path==="squad-builder"){location.hash="#/player-comparison";return;}
-    if(!path){app.querySelector(".hero")?.scrollIntoView();return;}
+    if(!path){if(app.querySelector(".brand-hero"))return;location.href=location.pathname+location.search;return;}
     if(path==="dls-brain")return renderDlsBrain();if(path==="tactics-lab")return renderTacticsLab();if(path==="match-report")return renderMatchReportStudio();if(path==="squad-doctor")return renderSquadDoctor();if(path==="about")return renderAbout();if(path==="dls-history")return renderDlsHistory();if(path==="projects")return renderProjects();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
   }
   window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();renderTurnstileWidgets();
