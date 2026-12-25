@@ -527,3 +527,23 @@ body.home-active.nav-scrolled .site-header nav a.is-active{color:#98713f}
 @media(max-width:850px){body.home-active .home-emblem-scene{margin-bottom:125px}.emblem-explorer{top:calc(100% + 16px);width:100%}}
 @media(max-width:560px){body.home-active .home-emblem-scene{height:245px;min-height:245px;margin-bottom:155px}.emblem-explorer{top:calc(100% + 12px);width:94vw}.emblem-explorer-tabs{gap:5px}.emblem-explorer-tabs button{font-size:.46rem;padding:8px 9px}.emblem-explorer-copy{margin-top:9px;padding:10px 12px}.emblem-explorer-copy span{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.emblem-explorer-tabs button{transition:none}}
+
+
+/* Expandable editorial focus cards */
+.home-focus-v3 .focus-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0}
+.focus-card-trigger{appearance:none;position:relative;display:flex;flex:1;min-height:inherit;width:100%;padding:30px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;flex-direction:column;justify-content:space-between}
+.focus-card-trigger:focus-visible{outline:2px solid #b58b50;outline-offset:-7px}
+.focus-card-original{display:contents}
+.focus-card-original>span:first-child{font-size:.57rem;letter-spacing:.16em;font-weight:800;opacity:.65}
+.focus-card-original>div:last-child{position:relative;z-index:1}
+.focus-card-toggle-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:13px;border-top:1px solid currentColor;font-size:.55rem;letter-spacing:.15em;font-weight:800;opacity:.7}
+.focus-card-toggle-label b{font-size:1.15rem;font-weight:400;transition:transform .3s}
+.focus-tile.is-expanded .focus-card-toggle-label b{transform:rotate(45deg)}
+.focus-card-details{position:relative;z-index:2;padding:0 30px 27px;animation:focusDetailsIn .35s ease both}
+.focus-card-details p{max-width:440px;margin:0 0 13px;font-size:.79rem;line-height:1.8;opacity:.82}
+.focus-card-details a{display:inline-block;color:inherit;font-size:.65rem;font-weight:800;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.focus-card-details a:hover{opacity:.7}
+.focus-tile.is-expanded{box-shadow:0 24px 55px #22231e1c}
+@keyframes focusDetailsIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.focus-card-trigger{padding:24px}.focus-card-details{padding:0 24px 24px}.focus-card-original h3{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.focus-card-details{animation:none}.focus-card-toggle-label b{transition:none}}
