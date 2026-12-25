@@ -276,3 +276,45 @@
 @media(max-width:850px){.home-stage{min-height:0;padding-top:28px}.home-stage-main{grid-template-columns:1fr;gap:0;padding:65px 0 40px}.home-stage-copy h1{font-size:clamp(4.4rem,14vw,7rem)}.home-emblem-scene{height:330px;margin-top:10px}.emblem-plaque{width:230px}.home-intro-v3{grid-template-columns:1fr 1fr;gap:28px;padding:75px 0}.home-section-index{grid-column:1/-1;min-height:80px;flex-direction:row;align-items:center}.mini-emblem{margin:0;width:75px;height:55px}.intro-side-note{grid-column:2}.home-focus-heading{align-items:flex-start;flex-direction:column}.home-manifesto{padding:70px 6vw;gap:25px}.manifesto-mark{height:250px}.manifesto-mark b{font-size:15rem}.home-values-v3{grid-template-columns:1fr;gap:25px;padding:75px 0}}
 @media(max-width:560px){.home-stage{padding:22px 6vw 20px}.home-stage-top{font-size:.48rem;letter-spacing:.09em}.home-stage-top span:last-child{display:none}.home-stage-main{padding:55px 0 25px}.home-stage-copy h1{font-size:clamp(3.7rem,16vw,5.5rem)}.home-stage-copy>.eyebrow{font-size:.53rem;line-height:1.8}.home-stage-description{font-size:.88rem}.home-emblem-scene{height:280px}.emblem-plaque{width:205px}.home-stage-foot{font-size:.47rem;letter-spacing:.08em;flex-wrap:wrap}.home-stage-foot span:nth-child(2){display:none}.home-intro-v3{grid-template-columns:1fr;padding:65px 0;gap:25px}.home-section-index{grid-column:auto}.home-intro-v3 h2,.home-focus-heading h2,.home-manifesto h2,.home-values-v3 h2{font-size:2.75rem}.intro-side-note{grid-column:auto;margin-left:5px}.home-focus-v3{padding:65px 0 75px}.focus-mosaic{grid-template-columns:1fr;grid-template-rows:auto}.focus-large{grid-row:auto;min-height:300px}.focus-tile{min-height:230px;padding:24px}.tile-watermark{font-size:10rem}.home-manifesto{grid-template-columns:1fr;padding:55px 6vw}.manifesto-mark{height:210px}.manifesto-mark b{font-size:12rem}.home-end-v3{padding-top:75px;padding-bottom:60px}.home-end-v3 h2{font-size:3.4rem}.end-emblem{right:4%;top:25px;width:115px;height:90px;opacity:.17}.end-signature{margin-top:65px;font-size:.46rem}}
 @media(prefers-reduced-motion:reduce){.home-reveal,.home-orbit,.emblem-ring,.emblem-plaque{animation:none!important}.focus-tile,.tile-watermark,.principle-cloud span{transition:none!important}}
+
+
+/* Business page — first-person editorial profile */
+.business-opening{display:grid;grid-template-columns:.42fr 1.58fr;gap:7%;padding:85px 0 90px;border-bottom:1px solid var(--line)}
+.business-opening-index{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;font-size:.57rem;letter-spacing:.13em;color:var(--muted);font-weight:800}
+.business-opening-index b{font:300 7rem Georgia;color:#c5a36a55}
+.business-opening h2,.business-belief h2,.business-section-heading h2,.business-method h2,.business-values h2,.business-collaboration h2,.business-signoff h2{font:800 clamp(2.6rem,5vw,4.7rem)/1.04 Manrope;letter-spacing:-.075em;margin:12px 0 24px}
+.business-opening h2 em,.business-belief h2 em,.business-section-heading h2 em,.business-method h2 em,.business-values h2 em,.business-collaboration h2 em,.business-signoff h2 em{font-style:normal;color:var(--accent)}
+.business-statement{max-width:790px;font-size:.94rem;line-height:2;color:#65675f;margin:0 0 18px}
+.business-belief{display:grid;grid-template-columns:.9fr 1.1fr;gap:10%;padding:90px 0;border-bottom:1px solid var(--line)}
+.business-belief-copy p,.business-collaboration>div:nth-child(2)>p{font-size:.9rem;line-height:2;color:#65675f;margin:0 0 18px}
+.business-areas-deep{padding:90px 0}
+.business-section-heading{display:flex;justify-content:space-between;align-items:end;gap:8%;margin-bottom:38px}
+.business-section-heading>p{max-width:390px;font-size:.86rem;line-height:1.9;color:var(--muted)}
+.business-areas-deep .business-grid{gap:14px}
+.business-areas-deep .business-grid article{min-height:330px;padding:30px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.business-areas-deep .business-grid article:hover{transform:translateY(-5px);border-color:#c5a36a;box-shadow:0 18px 45px #292b2d0d}
+.business-areas-deep .business-grid h3{font-size:1.35rem}
+.business-areas-deep .business-grid p{font-size:.85rem;line-height:1.9}
+.business-areas-deep .business-grid small{display:block;margin-top:22px;font-size:.55rem;letter-spacing:.13em;color:var(--accent);font-weight:800}
+.business-method{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;padding:90px 0;background:#eeece5;margin:0 -6vw;padding-left:6vw;padding-right:6vw}
+.business-method-list article{display:grid;grid-template-columns:45px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid #292b2d20}
+.business-method-list article>b{font:400 1.5rem Georgia;color:var(--accent)}
+.business-method-list h3{font:700 1rem Manrope;margin:0 0 7px}
+.business-method-list p{font-size:.82rem;line-height:1.85;color:#686961;margin:0}
+.business-values{padding:90px 0}
+.business-values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:35px}
+.business-values-grid article{background:#fff;padding:25px;min-height:125px}
+.business-values-grid b{font:700 1rem Manrope}
+.business-values-grid p{font-size:.78rem;line-height:1.8;color:var(--muted);margin:9px 0 0}
+.business-collaboration{display:grid;grid-template-columns:1fr 1fr;gap:10%;padding:75px 0;border-top:1px solid var(--line)}
+.business-collaboration .button{margin-top:10px}
+.business-signoff{position:relative;overflow:hidden;background:#292b2d;color:#fff;margin:0 -6vw;padding:75px 6vw 65px}
+.business-signoff h2{font-size:clamp(3rem,6vw,5.5rem)}
+.business-signoff h2 em{color:#d5b987}
+.business-signoff>p:not(.eyebrow){max-width:520px;color:#c3c4bd;font-size:.9rem;line-height:1.9}
+.business-signoff>span{display:block;margin-top:45px;padding-top:18px;border-top:1px solid #ffffff25;font-size:.55rem;letter-spacing:.2em;color:#b7a17a}
+.business-signoff-emblem{position:absolute;right:10%;top:35px;width:175px;height:125px;opacity:.25}
+.business-signoff-emblem svg{width:100%;height:100%;fill:none;stroke:#d5b987;stroke-width:2}
+.business-signoff-emblem b{position:absolute;inset:35px 0 0;text-align:center;font:800 2.8rem Manrope;color:#d5b987}
+@media(max-width:850px){.business-opening{grid-template-columns:1fr;gap:20px;padding:65px 0}.business-opening-index{min-height:55px;flex-direction:row;align-items:center}.business-opening-index b{font-size:3rem}.business-belief,.business-method,.business-collaboration{grid-template-columns:1fr;gap:25px;padding-top:65px;padding-bottom:65px}.business-section-heading{display:block}.business-section-heading>p{margin-top:18px}}
+@media(max-width:560px){.business-areas-deep{padding:65px 0}.business-areas-deep .business-grid article{min-height:0;padding:24px}.business-values{padding:65px 0}.business-values-grid{grid-template-columns:1fr 1fr}.business-signoff{padding-top:65px;padding-bottom:55px}.business-signoff-emblem{right:4%;width:105px;height:80px;opacity:.16}.business-signoff h2{font-size:3.2rem}}
