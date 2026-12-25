@@ -437,6 +437,23 @@ body.home-active .home-stage{padding-top:125px;min-height:790px}
 .home-end-v3 h2{font-size:clamp(3.5rem,8vw,7.5rem);letter-spacing:-.09em}
 .home-end-v3>p:not(.eyebrow){font-size:.98rem;line-height:1.9}
 @media(max-width:850px){body.home-active .home-stage{padding-top:115px;min-height:0}.home-emblem-scene{min-height:360px}.home-work-heading,.home-journal-heading{grid-template-columns:1fr;gap:14px}.home-selected-work,.home-journal-preview{padding:75px 0}}
-@media(max-width:760px){body.home-active .site-header{height:70px}.body.home-active .site-header nav{top:70px;background:rgba(248,247,243,.98)}body.home-active .site-header .menu-toggle{color:#fff}body.home-active.nav-scrolled .site-header .menu-toggle{color:var(--ink)}}
+@media(max-width:760px){body.home-active .site-header{height:70px}.home-active .site-header nav{top:70px;background:rgba(248,247,243,.98)}body.home-active .site-header .menu-toggle{color:#fff}body.home-active.nav-scrolled .site-header .menu-toggle{color:var(--ink)}}
 @media(max-width:560px){.cinematic-mark{width:78vw;height:56vw;min-width:0;min-height:0}.cinematic-name{font-size:.95rem;letter-spacing:.16em}.cinematic-wordmark{font-size:1.45rem}.cinematic-motto{font-size:.9rem}.home-stage-copy h1{font-size:clamp(3.5rem,15vw,5.3rem)}.home-emblem-scene{min-height:290px}.emblem-plaque{width:205px;height:235px}.home-selected-work,.home-journal-preview{padding:62px 0}.home-work-note{padding:24px;min-height:165px}.home-journal-entry{grid-template-columns:35px 1fr 20px;gap:12px}.home-journal-entry h3{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.cinematic-intro,.cinematic-intro *{animation:none!important}.cinematic-intro{display:none!important}}
+
+/* Final composition alignment: centred hero and transparent ivory navigation */
+body.home-active .site-header .brand-name,body.home-active .site-header nav a,body.home-active .site-header .menu-toggle{color:var(--ink)}
+body.home-active .site-header .brand-mark b{color:var(--ink)}
+body.home-active .site-header{border-bottom-color:#292b2d18}
+body.home-active .home-stage-main{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;padding-top:25px}
+body.home-active .home-emblem-scene{order:-1;width:min(100%,620px);height:390px;min-height:390px;margin:0 auto 5px}
+body.home-active .emblem-plaque{width:300px;height:285px}
+body.home-active .home-stage-copy{display:flex;flex-direction:column;align-items:center;width:100%}
+body.home-active .home-stage-copy>.eyebrow{max-width:780px;text-align:center}
+body.home-active .home-stage-copy h1{margin:10px 0 12px}
+body.home-active .home-wordmark{margin:0 0 12px}
+body.home-active .home-stage-description{margin:0 auto;max-width:650px}
+body.home-active .home-stage-copy .hero-actions{justify-content:center}
+body.home-active .home-stage-foot{margin-top:42px}
+@media(max-width:850px){body.home-active .home-stage-main{padding-top:15px}body.home-active .home-emblem-scene{height:315px;min-height:315px;width:100%}body.home-active .emblem-plaque{width:245px;height:245px}}
+@media(max-width:560px){body.home-active .home-stage-main{padding-top:5px}body.home-active .home-emblem-scene{height:245px;min-height:245px;margin-bottom:0}body.home-active .emblem-plaque{width:190px;height:205px}body.home-active .home-stage-copy h1{font-size:clamp(3.3rem,14vw,4.7rem)}body.home-active .home-stage-copy .hero-actions{flex-direction:column;gap:18px}}
