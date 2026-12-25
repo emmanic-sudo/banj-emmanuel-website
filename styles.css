@@ -512,3 +512,18 @@ body.home-active.nav-scrolled .site-header nav a.is-active{color:#98713f}
 .emblem-plaque.emblem-focused{box-shadow:0 38px 95px #b58b5040,inset 0 0 0 9px #ffffffa6}
 .emblem-plaque:focus-visible{outline:2px solid #a98450;outline-offset:8px}
 @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.home-focus-v3 .focus-tile,.home-focus-v3 .focus-tile:after,.emblem-plaque{transition:none!important}}
+
+
+/* Signature emblem meaning explorer */
+.emblem-explorer{position:absolute;left:50%;top:calc(100% + 28px);width:min(520px,92vw);transform:translateX(-50%);text-align:center;z-index:3}
+.emblem-explorer>p{margin:0 0 12px;font-size:.52rem;letter-spacing:.23em;font-weight:800;color:#8b7b61}
+.emblem-explorer-tabs{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.emblem-explorer-tabs button{appearance:none;border:1px solid #c5a36a66;background:#fffdf8c9;color:#625640;padding:9px 12px;font:700 .52rem "DM Sans",sans-serif;letter-spacing:.11em;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.emblem-explorer-tabs button:hover,.emblem-explorer-tabs button:focus-visible{border-color:#a77d45;transform:translateY(-2px);outline:none}
+.emblem-explorer-tabs button.is-selected{background:#292b2d;color:#f4dfb7;border-color:#292b2d}
+.emblem-explorer-copy{display:grid;gap:6px;max-width:430px;margin:13px auto 0;padding:12px 17px;background:#fffdf8b8;border:1px solid #c5a36a35;backdrop-filter:blur(8px)}
+.emblem-explorer-copy strong{font-size:.56rem;letter-spacing:.18em;color:#98713f}
+.emblem-explorer-copy span{font-size:.72rem;line-height:1.65;color:#5f5b52}
+@media(max-width:850px){body.home-active .home-emblem-scene{margin-bottom:125px}.emblem-explorer{top:calc(100% + 16px);width:100%}}
+@media(max-width:560px){body.home-active .home-emblem-scene{height:245px;min-height:245px;margin-bottom:155px}.emblem-explorer{top:calc(100% + 12px);width:94vw}.emblem-explorer-tabs{gap:5px}.emblem-explorer-tabs button{font-size:.46rem;padding:8px 9px}.emblem-explorer-copy{margin-top:9px;padding:10px 12px}.emblem-explorer-copy span{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.emblem-explorer-tabs button{transition:none}}
