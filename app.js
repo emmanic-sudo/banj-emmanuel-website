@@ -42,6 +42,9 @@ root.innerHTML=wrap(intro+`
 const homeRoot=root.querySelector(".home-stage")?.parentElement;
 if(homeRoot){
  const revealTargets=homeRoot.querySelectorAll(".home-intro-v3,.home-focus-v3,.home-manifesto,.home-values-v3,.home-selected-work,.home-journal-preview,.home-end-v3");
+ const heroStage=homeRoot.querySelector(".home-stage");
+ const updateReadingProgress=()=>{if(!heroStage)return;const max=document.documentElement.scrollHeight-window.innerHeight;const progress=max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0;heroStage.style.setProperty("--reading-progress",progress.toFixed(2)+"%");};
+ updateReadingProgress();window.addEventListener("scroll",updateReadingProgress,{passive:true});window.addEventListener("resize",updateReadingProgress,{passive:true});
  revealTargets.forEach(section=>section.classList.add("scroll-reveal"));
  if("IntersectionObserver" in window){
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.14});
