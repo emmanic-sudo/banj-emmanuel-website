@@ -847,3 +847,31 @@ body:not(.home-active) .page .text-link{display:inline-flex;align-items:center;g
 @media(prefers-reduced-motion:reduce){
  body:not(.home-active) .page .button{transition:none}
 }
+
+/* Final polish for a consistent page system */
+.page{width:min(100%,1600px);margin-inline:auto}
+.page-hero-grid{align-items:center}
+.page-hero-grid>div:first-child{min-width:0}
+.page-hero-aside{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.page .body-copy{max-width:66ch}
+.page p{overflow-wrap:anywhere}
+.page .eyebrow{font-weight:800}
+.page h2,.page h3{text-wrap:balance}
+.page section:not(.page-hero-grid){box-sizing:border-box}
+.page a:not(.button){text-underline-offset:4px}
+.page button,.page a{ -webkit-tap-highlight-color:transparent}
+.page :is(.about-profile,.about-journey,.about-belief,.about-identity,.about-values,.about-brand-future,.experience-overview,.experience-path,.experience-practice,.experience-interests,.experience-principle,.experience-note,.portfolio-opening-v3,.portfolio-status-section,.portfolio-method-v3,.portfolio-future-v3,.business-opening,.business-belief,.business-areas-deep,.business-method,.business-values,.business-collaboration,.journal-intro-v3,.journal-feature-v3,.journal-feed-v3,.contact-v3){min-width:0}
+.page :is(.about-profile,.experience-overview,.portfolio-opening-v3,.business-opening,.journal-intro-v3){align-items:start}
+.page :is(.portfolio-status-card,.business-grid article,.practice-grid article,.experience-step-content,.values-grid article){transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.page :is(.portfolio-status-card,.business-grid article,.practice-grid article,.experience-step-content,.values-grid article):hover{transform:translateY(-3px);border-color:#d2bd98;box-shadow:0 14px 32px #292b2d0b}
+.page :is(input,textarea,select){max-width:100%;font:inherit}
+.page :is(input,textarea,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){
+ .page-hero-grid{grid-template-columns:minmax(0,1fr)}
+ .page-hero-aside{min-height:190px}
+ .page :is(.about-profile,.experience-overview,.portfolio-opening-v3,.business-opening,.journal-intro-v3){gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page :is(.portfolio-status-card,.business-grid article,.practice-grid article,.experience-step-content,.values-grid article){transition:none}
+ .page :is(.portfolio-status-card,.business-grid article,.practice-grid article,.experience-step-content,.values-grid article):hover{transform:none}
+}
