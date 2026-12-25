@@ -547,3 +547,43 @@ body.home-active.nav-scrolled .site-header nav a.is-active{color:#98713f}
 @keyframes focusDetailsIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){.focus-card-trigger{padding:24px}.focus-card-details{padding:0 24px 24px}.focus-card-original h3{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){.focus-card-details{animation:none}.focus-card-toggle-label b{transition:none}}
+
+
+/* About page — personal journey editorial system */
+.about-opening,.about-journey,.about-belief,.about-next-generation,.about-closing{position:relative}
+.about-journey{display:grid;grid-template-columns:.78fr 1.22fr;gap:45px 9%;padding:110px 0;border-top:1px solid var(--line)}
+.about-section-heading h2,.about-belief h2,.about-next-generation h2,.about-closing h2{font:800 clamp(3rem,6vw,5.8rem)/1.02 Manrope;letter-spacing:-.09em;margin:14px 0}
+.about-journey-copy{max-width:760px}
+.about-journey-copy .body-copy,.about-belief .body-copy,.about-values>.body-copy{margin:0 0 22px;line-height:2}
+.about-journey-mark{grid-column:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px 32px;border-left:2px solid #b58b50;background:linear-gradient(100deg,#eee8dc66,transparent)}
+.about-journey-mark span,.about-journey-mark small{font-size:.58rem;font-weight:800;letter-spacing:.18em;color:var(--accent)}
+.about-journey-mark b{font:700 clamp(1.7rem,3.5vw,3rem)/1.12 Manrope;letter-spacing:-.055em}
+.about-belief{padding:105px 0;border-top:1px solid var(--line);max-width:980px}
+.about-belief h2{max-width:700px}
+.belief-statement{max-width:850px;margin:32px 0;padding:28px 0 28px 30px;border-left:2px solid #b58b50;font:italic clamp(1.4rem,2.7vw,2.25rem)/1.5 Georgia;color:#55574f}
+.about-values{padding:100px 0;border-top:1px solid var(--line)}
+.about-values h2{font:800 clamp(3rem,6vw,5.6rem)/1.02 Manrope;letter-spacing:-.09em;margin:14px 0 22px}
+.about-next-generation{padding:105px clamp(24px,7vw,90px);margin:35px 0 0;background:#292b2d;color:#f8f7f3;overflow:hidden}
+.about-next-generation:after{content:"08";position:absolute;right:3%;top:3%;font:800 clamp(10rem,25vw,22rem)/1 Manrope;letter-spacing:-.12em;color:#ffffff08;pointer-events:none}
+.about-next-generation h2{position:relative;z-index:1}
+.about-next-generation h2 em{color:#d5b987;font-style:normal}
+.next-generation-copy{position:relative;z-index:1;max-width:780px;margin-left:auto}
+.next-generation-copy p{font-size:.96rem;line-height:2;color:#e2dfd7;margin:0 0 20px}
+.next-generation-copy strong{display:block;margin-top:32px;padding-top:24px;border-top:1px solid #ffffff30;color:#e2c995;font:700 clamp(1.1rem,2.4vw,1.65rem)/1.5 Manrope;letter-spacing:-.025em}
+.about-brand-future{padding-top:100px;padding-bottom:100px}
+.about-closing{padding:105px 0;text-align:center;display:flex;flex-direction:column;align-items:center;border-top:1px solid var(--line)}
+.about-closing-mark{position:relative;width:110px;height:95px;display:grid;place-items:center;margin-bottom:24px}
+.about-closing-mark span{position:absolute;top:0;font-size:.48rem;letter-spacing:.15em;color:var(--accent);font-weight:800}
+.about-closing-mark b{font:800 5.5rem/.9 Manrope;letter-spacing:-.1em;color:#292b2d}
+.about-closing h2{margin:14px 0}
+.about-closing h2 em{color:#a98450;font-style:normal}
+.about-closing>p:not(.eyebrow){max-width:580px;color:var(--muted);line-height:1.9;margin:0 auto 25px}
+@media(max-width:760px){
+ .about-journey{grid-template-columns:1fr;gap:24px;padding:75px 0}
+ .about-journey-mark{grid-column:1}
+ .about-belief,.about-values,.about-brand-future,.about-closing{padding-top:75px;padding-bottom:75px}
+ .about-next-generation{padding:75px 25px}
+ .next-generation-copy{margin-left:0}
+ .belief-statement{padding-left:20px}
+}
+@media(prefers-reduced-motion:reduce){.about-next-generation:after{transition:none}}
