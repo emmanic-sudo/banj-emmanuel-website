@@ -730,3 +730,28 @@ body.home-active.nav-scrolled .site-header nav a.is-active{color:#98713f}
  .journal-closing-v3>p{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.journal-entry-v3{transition:none}}
+
+
+/* Contact channels with recognizable brand marks */
+.contact-v3{align-items:start}
+.contact-channel-list{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.contact-card-v3{display:grid;grid-template-columns:54px minmax(0,1fr) 20px;align-items:center;gap:17px;padding:19px 2px;border-bottom:1px solid var(--line);transition:padding .22s,background .22s}
+.contact-card-v3:hover{padding-left:9px;padding-right:9px;background:#f4f1e966}
+.contact-brand-icon{width:50px;height:50px;display:grid;place-items:center;background:#eeece5;color:#9b7847}
+.contact-brand-icon svg{width:28px;height:28px;display:block}
+.whatsapp-brand{color:#168c56;background:#e9f3ec}
+.facebook-brand{color:#1877f2;background:#edf2fa}
+.email-brand{color:#9b7847}
+.contact-card-copy{display:grid;gap:5px;min-width:0}
+.contact-card-copy small{font-size:.57rem;letter-spacing:.15em;color:var(--muted);font-weight:800}
+.contact-card-copy b{font:700 .91rem Manrope;overflow-wrap:anywhere}
+.contact-card-copy>span{font-size:.7rem;color:var(--muted)}
+.contact-card-v3>i{font-style:normal;color:#a98450}
+@media(max-width:560px){
+ .contact-v3{grid-template-columns:1fr;gap:35px}
+ .contact-card-v3{grid-template-columns:46px minmax(0,1fr) 16px;gap:13px;padding:16px 0}
+ .contact-brand-icon{width:44px;height:44px}
+ .contact-brand-icon svg{width:25px;height:25px}
+ .contact-card-copy b{font-size:.8rem}
+ .contact-form{padding:24px 19px}
+}
