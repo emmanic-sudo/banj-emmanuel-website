@@ -1,24 +1,24 @@
-BANJ EMMANUEL — PERSONAL BRAND WEBSITE
+EMMANIC&CO. — BANJ EMMANUEL PERSONAL BRAND
 
-POSITIONING
-Creator. Builder. Entrepreneur.
-Building ideas. Creating opportunities. Documenting the journey.
+BRAND
+Name: Banj Emmanuel
+Brand name: Emmanic&Co.
+Motto: Build your legacy.
+Identity: Entrepreneur, Technology Enthusiast, Creative Thinker, Investor.
+Visual identity: Ivory white, charcoal and champagne gold; abstract mountain and number 8 emblem.
 
-PUBLIC SECTIONS
-Home, About, Projects, Business, Journal and Contact.
-The public site is intentionally free of the former gaming identity and its pages, imagery, records and navigation.
+PUBLIC PAGES
+Home, About, Experience, Portfolio, Journal, Business and Contact.
+The public content is a concise professional profile. Education is private. Portfolio entries are added only after Banj approves them. Social profile destinations remain placeholders until verified URLs are supplied.
 
 TECH
 - Static HTML, CSS and JavaScript with hash-based navigation.
 - Supabase browser client for Journal posts and owner publishing.
-- Cloudflare Pages deployment.
-- The original Git history is retained; this redesign is on the personal-brand-redesign branch.
+- Existing config.js and owner authentication are retained.
+- No YarnHub or gaming references are included in the public brand content.
 
 ADMIN
-Visit #/admin and sign in with the existing Supabase owner account. The editor publishes entries to the existing public.posts table. Existing database configuration remains in config.js.
+Visit #/admin and sign in with the existing Supabase owner account. The editor publishes entries to the existing public.posts table.
 
 DEPLOYMENT
-Review the personal-brand-redesign branch, then merge it to main when ready. Cloudflare Pages deployments from main will publish the redesign. No YarnHub repository or backend is changed.
-
-CONTACT
-The contact form prepares an email in the visitor's email application. Replace hello@banjemmanuel.com with a verified inbox before launch if this address is not configured.
+Deploy the emmanic-co-executive-brand branch for review, then merge to main when approved. Cloudflare Pages must be connected to this repository and branch for automatic deployment.
