@@ -875,3 +875,12 @@ body:not(.home-active) .page .text-link{display:inline-flex;align-items:center;g
  .page :is(.portfolio-status-card,.business-grid article,.practice-grid article,.experience-step-content,.values-grid article){transition:none}
  .page :is(.portfolio-status-card,.business-grid article,.practice-grid article,.experience-step-content,.values-grid article):hover{transform:none}
 }
+
+/* Consistent mountain and eight signature beside every brand mention */
+.brand-inline-mark{width:1.12em;height:.9em;display:inline-block;vertical-align:-.12em;flex:0 0 auto;overflow:visible}
+.brand-inline-mark path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.brand-inline-mark text{font:700 18px Georgia,serif;fill:currentColor}
+.brand-mention{display:inline-flex;align-items:baseline;gap:.24em;white-space:normal;color:inherit}
+.home-wordmark,.cinematic-wordmark{display:flex;align-items:center;justify-content:center;gap:.18em}
+.home-wordmark .brand-inline-mark,.cinematic-wordmark .brand-inline-mark{width:1.1em;height:.9em;color:var(--accent,#c5a36a)}
+.loading .brand-mark{margin:0 auto 16px}
