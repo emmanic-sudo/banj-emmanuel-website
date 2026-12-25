@@ -29,9 +29,15 @@
     return `<a class="post-card" href="#/post/${encodeURIComponent(p.id)}"><p class="eyebrow">${fmt(p.created_at)}</p><h3>${esc(p.title)}</h3><p>${esc((p.body||"").slice(0,150))}${(p.body||"").length>150?"…":""}</p><span class="text-link">Read update →</span></a>`;
   }
   async function renderHome() {
-    if(!sb){document.getElementById("homeGallery").innerHTML=missing;return;}
-    try { const ms=await getMedia(3); document.getElementById("homeGallery").innerHTML=ms.length?ms.map(mediaCard).join():`<div class="empty">No screenshots uploaded yet. New uploads will appear here.</div>`; }
-    catch(e){document.getElementById("homeGallery").innerHTML=`<div class="empty">Could not load uploads.</div>`;}
+    const target=document.getElementById("homePosts");
+    if(!target) return;
+    if(!sb){target.innerHTML='<div class="brand-empty">Journal entries and project notes will appear here.</div>';return;}
+    try {
+      const posts=await getPosts(3);
+      target.innerHTML=posts.length?posts.map(p=>`<article class="brand-journal-card"><small>${fmt(p.created_at)}</small><h3>${esc(p.title)}</h3><p>${esc((p.body||"").slice(0,180))}${(p.body||"").length>180?"…":""}</p><a href="#/post/${encodeURIComponent(p.id)}">READ MORE ↗</a></article>`).join(""):'<div class="brand-empty">Your journal is ready. New writing and updates will appear here.</div>';
+    } catch(e) {
+      target.innerHTML='<div class="brand-empty">Journal updates are temporarily unavailable.</div>';
+    }
   }
   async function commentsHtml(postId) {
     if(!sb) return missing;
