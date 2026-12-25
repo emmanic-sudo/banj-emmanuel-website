@@ -52,44 +52,57 @@
   }
   async function renderAbout() {
     app.innerHTML=pageWrap(`
-      <section class="about-hero">
-        <div class="about-copy">
-          <p class="eyebrow">THE PERSON BEHIND THE CONTROLLER</p>
-          <p class="about-kicker">PLAYER PROFILE <span> / 001</span></p>
-          <h1 class="about-title">MORE THAN<br><span class="gold">A GAME.</span></h1>
-          <p class="about-lead">I’m <strong>Banj Emmanuel</strong> — known in my gaming world as <strong>Don Emmanic</strong>. Football gaming is where passion, competition and creativity come together.</p>
-          <div class="about-actions"><a class="btn gold-btn" href="#/gallery">Explore my gallery ↗</a><a class="btn outline-btn" href="#/contact">Connect with me</a></div>
-        </div>
-        <div class="about-visual">
-          <div class="about-visual-glow"></div>
-          <div class="about-visual-frame"><img src="/D493AB97-7CB8-4622-A41D-5A19FD6D1C73.png" alt="Banj Emmanuel's Dream League Soccer player card" loading="lazy"></div>
-          <span class="about-visual-label">DON EMMANIC <i>·</i> LAGOS FC</span>
-          <span class="about-visual-index">BE / 01</span>
-        </div>
-        <div class="about-hero-foot"><span>IDENTITY</span><span>PASSION</span><span>FOOTBALL GAMING</span></div>
+      <section class="brand-inner-hero">
+        <p class="brand-section-kicker">ABOUT ME · THE PERSON BEHIND THE PROJECTS</p>
+        <h1>Still learning.<br><span>Always building.</span></h1>
+        <p class="brand-inner-lead">I’m Banj Emmanuel, also known as Don Emmanic. I’m building my path across technology, creativity and entrepreneurship — one idea, one lesson and one project at a time.</p>
       </section>
-      <section class="about-story">
-        <div class="about-section-label"><span>01</span><p class="eyebrow">THE STORY</p></div>
-        <div class="about-story-copy"><h2>WELCOME TO<br><span class="gold">MY WORLD.</span></h2><p>I’m a Dream League Soccer gamer and content creator. This website is my home for sharing screenshots, gaming updates, achievements and moments from my journey in the game.</p><p>Whether it’s a big match, a memorable goal or a new milestone, I enjoy documenting the experience and connecting with people who share the same love for football gaming.</p></div>
+      <section class="brand-about-layout">
+        <div><p class="brand-section-kicker">MY STORY</p><h2>A journey shaped by curiosity.</h2></div>
+        <div><p>I’ve always been drawn to ideas and the possibility of making something out of them. Over time, that curiosity has grown into an interest in websites, digital communities, content, business and the experiences people have online.</p><p>This website is my space to document that journey honestly: the projects I work on, the things I learn, the wins worth celebrating and the lessons that come with trying.</p><p>I’m not here to pretend I have everything figured out. I’m here to keep learning, keep improving and keep building.</p></div>
       </section>
-      <section class="about-identity">
-        <div class="section-heading"><div><p class="eyebrow">THE PLAYER IDENTITY</p><h2>MY GAME. <span class="gold">MY COLOURS.</span></h2></div><p class="muted">The names and team behind the profile.</p></div>
-        <div class="about-identity-grid">
-          <div class="about-id-card"><span class="about-id-number">01 / ALIAS</span><small>KNOWN AS</small><strong>DON<br>EMMANIC</strong><span class="about-id-mark">DE.</span></div>
-          <div class="about-id-details">
-            <div><small>REAL NAME</small><strong>Banj Emmanuel</strong></div>
-            <div><small>DLS IN-GAME NAME</small><strong>Coach Banj Emmanuel</strong></div>
-            <div><small>DLS CLUB</small><strong>Lagos FC</strong></div>
-            <div><small>FOOTBALL SUPPORT</small><strong>Chelsea FC</strong></div>
-          </div>
-        </div>
+      <section class="brand-about-pillars">
+        <article><span>01</span><h3>Technology</h3><p>Exploring web development, digital tools and how useful products are built.</p></article>
+        <article><span>02</span><h3>Creativity</h3><p>Sharing ideas, visual stories and the process behind making things.</p></article>
+        <article><span>03</span><h3>Entrepreneurship</h3><p>Developing a builder's mindset and learning to create real value.</p></article>
       </section>
-      <section class="about-values">
-        <div><span>02 / THE CREATOR</span><h3>SHARE THE MOMENTS.</h3><p>From screenshots to gaming updates, this space brings the journey together in one place.</p></div>
-        <div><span>03 / THE COMMUNITY</span><h3>CONNECT THROUGH THE GAME.</h3><p>Football gaming is even better when players can share experiences, compete and connect.</p></div>
-        <div><span>04 / THE MINDSET</span><h3>KEEP PLAYING. KEEP GROWING.</h3><p>Every match is another opportunity to learn, improve and create a moment worth remembering.</p></div>
+      <section class="brand-about-note"><p class="brand-section-kicker">A PART OF MY STORY</p><h2>Don Emmanic.</h2><p>Before this wider personal brand, there was football gaming, Dream League Soccer, Lagos FC and a community built around the game. That chapter remains part of my journey.</p><a href="#/dls-history">Visit the DLS archive ↗</a></section>
+      <section class="brand-about-cta"><h2>Thanks for being here.</h2><p>Have a project, an opportunity or an idea worth discussing?</p><a class="btn brand-primary-btn" href="#/contact">Let's connect ↗</a></section>
+    `);
+  }
+
+  function renderProjects() {
+    app.innerHTML=pageWrap(`
+      <section class="brand-inner-hero"><p class="brand-section-kicker">PROJECTS · WORK IN PROGRESS</p><h1>Things I'm<br><span>building.</span></h1><p class="brand-inner-lead">A selection of digital ideas, experiments and platforms I’m developing. I’ll keep this page updated as each project grows.</p></section>
+      <section class="brand-dls-grid brand-projects-page">
+        <a href="https://yarnhub.yarnhub.workers.dev" target="_blank" rel="noopener"><span>01 / DIGITAL COMMUNITY</span><h2>YarnHub</h2><p>An Africa-focused online community designed for connection, conversations and member participation.</p><b>VISIT YARNHUB ↗</b></a>
+        <a href="#/"><span>02 / PERSONAL BRAND</span><h2>Banj Emmanuel</h2><p>This evolving digital home for my work, ideas, story and professional journey.</p><b>YOU ARE HERE ↗</b></a>
+        <a href="#/dls-history"><span>03 / CREATIVE ARCHIVE</span><h2>DLS Gaming Journey</h2><p>A collection of tools, media and milestones from my earlier gaming-focused platform.</p><b>EXPLORE ARCHIVE ↗</b></a>
+      </section>`);
+  }
+
+  function renderDlsHistory() {
+    app.innerHTML=pageWrap(`
+      <section class="brand-inner-hero brand-dls-hero">
+        <p class="brand-section-kicker">THE ARCHIVE · AN IMPORTANT CHAPTER</p>
+        <h1>Don Emmanic.<br><span>The DLS years.</span></h1>
+        <p class="brand-inner-lead">A home for the matches, milestones, screenshots, tools and community moments that shaped my Dream League Soccer journey. The game is one chapter of a bigger story — and it stays part of the archive.</p>
+        <div class="brand-actions"><a class="btn brand-primary-btn" href="#/gallery">Explore gallery ↗</a><a class="btn brand-secondary-btn" href="#/achievements">View achievements</a></div>
       </section>
-      <section class="about-bottom-cta"><p class="eyebrow">STAY IN THE GAME</p><h2>FOLLOW THE<br><span class="gold">JOURNEY.</span></h2><p class="muted">Explore the latest uploads or get in touch.</p><div class="about-actions"><a class="btn gold-btn" href="#/gallery">View gallery ↗</a><a class="btn outline-btn" href="https://www.tiktok.com/@banj.emmanuel" target="_blank" rel="noopener">Follow on TikTok ↗</a></div></section>
+      <section class="brand-dls-grid">
+        <a href="#/gallery"><span>01 / VISUAL ARCHIVE</span><h2>Gallery</h2><p>Match screenshots and gaming moments.</p><b>OPEN GALLERY ↗</b></a>
+        <a href="#/posts"><span>02 / UPDATES</span><h2>Gaming updates</h2><p>Posts and announcements from the DLS journey.</p><b>READ UPDATES ↗</b></a>
+        <a href="#/achievements"><span>03 / MILESTONES</span><h2>Achievements</h2><p>Highlights and moments worth remembering.</p><b>VIEW MILESTONES ↗</b></a>
+        <a href="#/dls-hub"><span>04 / RESOURCES</span><h2>DLS Gaming Hub</h2><p>Guides, tips and useful resources.</p><b>EXPLORE HUB ↗</b></a>
+        <a href="#/tactics-lab"><span>05 / TOOL</span><h2>Tactics Lab</h2><p>Plan formations and your match approach.</p><b>OPEN TOOL ↗</b></a>
+        <a href="#/match-report"><span>06 / TOOL</span><h2>Match Report Studio</h2><p>Create shareable matchday graphics.</p><b>OPEN STUDIO ↗</b></a>
+        <a href="#/player-comparison"><span>07 / TOOL</span><h2>Player Comparison</h2><p>Compare player attributes side by side.</p><b>COMPARE PLAYERS ↗</b></a>
+        <a href="#/dls-brain"><span>08 / TOOL</span><h2>DLS Brain</h2><p>Explore the DLS knowledge guide.</p><b>OPEN DLS BRAIN ↗</b></a>
+        <a href="#/kits"><span>09 / COLLECTION</span><h2>Kit Showcase</h2><p>Football kit concepts and designs.</p><b>VIEW KITS ↗</b></a>
+        <a href="#/wallpapers"><span>10 / COLLECTION</span><h2>Wallpapers</h2><p>Football-inspired phone wallpapers.</p><b>VIEW WALLPAPERS ↗</b></a>
+        <a href="#/squad-doctor"><span>11 / TOOL</span><h2>Squad Doctor</h2><p>Review squad balance and tactical areas.</p><b>ANALYSE SQUAD ↗</b></a>
+        <a href="#/play-dls"><span>12 / GAME</span><h2>Play DLS</h2><p>Official game store destinations.</p><b>GAME LINKS ↗</b></a>
+      </section>
     `);
   }
 
@@ -471,7 +484,7 @@
     if(path==="transfer-market"){location.hash="#/dls-hub";return;}
     if(path==="squad-builder"){location.hash="#/player-comparison";return;}
     if(!path){app.querySelector(".hero")?.scrollIntoView();return;}
-    if(path==="dls-brain")return renderDlsBrain();if(path==="tactics-lab")return renderTacticsLab();if(path==="match-report")return renderMatchReportStudio();if(path==="squad-doctor")return renderSquadDoctor();if(path==="about")return renderAbout();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
+    if(path==="dls-brain")return renderDlsBrain();if(path==="tactics-lab")return renderTacticsLab();if(path==="match-report")return renderMatchReportStudio();if(path==="squad-doctor")return renderSquadDoctor();if(path==="about")return renderAbout();if(path==="dls-history")return renderDlsHistory();if(path==="projects")return renderProjects();if(path==="kits")return renderKitShowcase();if(path==="wallpapers")return renderWallpapers();if(path==="player-comparison")return renderPlayerComparison();if(path==="dls-hub"||path==="dls-resources")return renderDlsHub();if(path==="play-dls")return renderPlayDls();if(path==="gallery")return renderGallery();if(path==="posts")return renderPosts();if(path==="achievements")return renderAchievements();if(path==="contact")return renderContact();if(path==="photo"&&id)return renderPhoto(id);if(path==="post"&&id)return renderPost(id);if(path==="admin")return renderAdmin();app.innerHTML=pageWrap(`<div class="empty">Page not found. <a class="text-link" href="#/">Go home</a></div>`);
   }
   window.addEventListener("hashchange",route);if(sb)renderHome();else document.getElementById("homeGallery").innerHTML=missing;route();renderTurnstileWidgets();
 })();
