@@ -492,3 +492,23 @@ body.home-active .home-stage-foot{margin-top:42px}
 @keyframes precisionMotto{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){.precision-stage{width:86vw;height:64vw;min-width:0;min-height:0}.precision-name{font-size:.9rem}.precision-wordmark{font-size:1.4rem}}
 @media(prefers-reduced-motion:reduce){.precision-intro{display:none!important}.precision-intro *{animation:none!important}}
+
+
+/* Homepage interaction polish */
+body.home-active .site-header nav a{position:relative;transition:color .25s,opacity .25s}
+body.home-active .site-header nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:#c5a36a;transition:right .28s ease}
+body.home-active .site-header nav a:hover:after,body.home-active .site-header nav a.is-active:after{right:0}
+body.home-active .site-header nav a.is-active{color:#a98450}
+body.home-active.nav-scrolled .site-header nav a.is-active{color:#98713f}
+.home-stage{--reading-progress:0}
+.home-stage:after{content:"";position:absolute;z-index:5;left:0;top:0;height:2px;width:var(--reading-progress);background:linear-gradient(90deg,#9f7947,#e5cf9f);pointer-events:none}
+.scroll-reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+.home-focus-v3 .focus-tile{position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s}
+.home-focus-v3 .focus-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff26 48%,transparent 72%);transform:translateX(-130%);transition:transform .7s ease;pointer-events:none}
+.home-focus-v3 .focus-tile:hover:after,.home-focus-v3 .focus-tile:focus-visible:after{transform:translateX(130%)}
+.home-focus-v3 .focus-tile:hover,.home-focus-v3 .focus-tile:focus-visible{transform:translateY(-7px);box-shadow:0 22px 48px #292b2d16;outline:none}
+.emblem-plaque{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .22s ease-out,box-shadow .3s}
+.emblem-plaque.emblem-focused{box-shadow:0 38px 95px #b58b5040,inset 0 0 0 9px #ffffffa6}
+.emblem-plaque:focus-visible{outline:2px solid #a98450;outline-offset:8px}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.home-focus-v3 .focus-tile,.home-focus-v3 .focus-tile:after,.emblem-plaque{transition:none!important}}
