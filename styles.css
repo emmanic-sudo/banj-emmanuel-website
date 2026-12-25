@@ -779,3 +779,71 @@ body.home-active.nav-scrolled .site-header nav a.is-active{color:#98713f}
 .site-footer-v3 .footer-links a{color:#d8d6d0}
 @media(max-width:850px){.site-footer-v3{grid-template-columns:1fr 1fr;gap:38px 7%}.footer-connect{grid-column:1/-1;max-width:440px}.footer-bottom{grid-column:1/-1}}
 @media(max-width:560px){.site-footer-v3{grid-template-columns:1fr;gap:30px;padding:45px 6vw 22px}.footer-connect{grid-column:auto;max-width:none}.site-footer-v3 .footer-links{max-width:380px}.footer-bottom{grid-column:auto;flex-direction:column;gap:10px}}
+
+
+/* Site-wide consistency pass: shared rhythm, hierarchy and responsive behaviour */
+:root{--section-space:clamp(3.6rem,7vw,6.4rem);--content-measure:68ch;--page-heading:clamp(2.35rem,4.5vw,4.25rem)}
+body:not(.home-active) .page-hero-grid{min-height:390px;padding:clamp(4.2rem,7vw,6.2rem) 0 clamp(3.2rem,5vw,4.8rem);gap:clamp(2rem,5vw,5rem)}
+body:not(.home-active) .page-hero-grid h1{font-size:clamp(3.35rem,7.2vw,6.35rem);line-height:.98;letter-spacing:-.075em;margin:1.15rem 0 1.35rem}
+body:not(.home-active) .page-hero-grid>div:first-child>p:last-child{max-width:58ch;font-size:clamp(.94rem,1.2vw,1.04rem);line-height:1.85;color:var(--muted)}
+body:not(.home-active) .page-hero-aside{min-height:250px}
+body:not(.home-active) .page-hero-aside .hero-emblem{width:min(220px,80%);height:auto;aspect-ratio:220/150}
+body:not(.home-active) .page .eyebrow{font-size:.61rem;line-height:1.6;letter-spacing:.17em}
+body:not(.home-active) .page .body-copy{max-width:var(--content-measure);font-size:clamp(.91rem,1.1vw,.98rem);line-height:1.9;color:#686960}
+body:not(.home-active) .page h2{font-size:var(--page-heading);line-height:1.06;letter-spacing:-.065em}
+body:not(.home-active) .page h3{letter-spacing:-.025em}
+body:not(.home-active) .about-profile,
+body:not(.home-active) .about-journey,
+body:not(.home-active) .about-belief,
+body:not(.home-active) .about-identity,
+body:not(.home-active) .about-values,
+body:not(.home-active) .about-brand-future,
+body:not(.home-active) .experience-overview,
+body:not(.home-active) .experience-path,
+body:not(.home-active) .experience-practice,
+body:not(.home-active) .experience-interests,
+body:not(.home-active) .experience-principle,
+body:not(.home-active) .experience-note,
+body:not(.home-active) .portfolio-opening-v3,
+body:not(.home-active) .portfolio-status-section,
+body:not(.home-active) .portfolio-method-v3,
+body:not(.home-active) .portfolio-future-v3,
+body:not(.home-active) .business-opening,
+body:not(.home-active) .business-belief,
+body:not(.home-active) .business-areas-deep,
+body:not(.home-active) .business-method,
+body:not(.home-active) .business-values,
+body:not(.home-active) .business-collaboration,
+body:not(.home-active) .journal-intro-v3,
+body:not(.home-active) .journal-feature-v3,
+body:not(.home-active) .journal-feed-v3,
+body:not(.home-active) .contact-v3{scroll-margin-top:95px}
+body:not(.home-active) .portfolio-status-card,
+body:not(.home-active) .business-grid article,
+body:not(.home-active) .practice-grid article,
+body:not(.home-active) .experience-step-content,
+body:not(.home-active) .values-grid article{border-color:var(--line)}
+body:not(.home-active) .page a:focus-visible,
+body:not(.home-active) .page button:focus-visible,
+.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+body:not(.home-active) .page .button{min-height:48px;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+body:not(.home-active) .page .button:hover{transform:translateY(-2px)}
+body:not(.home-active) .page .text-link{display:inline-flex;align-items:center;gap:8px;min-height:32px}
+@media(max-width:850px){
+ body:not(.home-active) .page-hero-grid{min-height:0;padding:4.5rem 0 3.4rem}
+ body:not(.home-active) .page-hero-grid h1{font-size:clamp(3.2rem,10vw,5.1rem)}
+ body:not(.home-active) .page h2{font-size:clamp(2.25rem,7vw,3.6rem)}
+}
+@media(max-width:560px){
+ body:not(.home-active) .page{padding-left:6vw;padding-right:6vw}
+ body:not(.home-active) .page-hero-grid{padding:3.5rem 0 2.8rem}
+ body:not(.home-active) .page-hero-grid h1{font-size:clamp(2.8rem,13vw,4.25rem);line-height:1}
+ body:not(.home-active) .page-hero-grid>div:first-child>p:last-child{font-size:.91rem;line-height:1.8}
+ body:not(.home-active) .page .eyebrow{font-size:.57rem;letter-spacing:.14em}
+ body:not(.home-active) .page .body-copy{font-size:.9rem;line-height:1.85}
+ body:not(.home-active) .page h2{font-size:clamp(2.15rem,9vw,3.15rem)}
+ body:not(.home-active) .page .button{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+ body:not(.home-active) .page .button{transition:none}
+}
