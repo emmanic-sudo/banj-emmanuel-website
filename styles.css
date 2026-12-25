@@ -318,3 +318,45 @@
 .business-signoff-emblem b{position:absolute;inset:35px 0 0;text-align:center;font:800 2.8rem Manrope;color:#d5b987}
 @media(max-width:850px){.business-opening{grid-template-columns:1fr;gap:20px;padding:65px 0}.business-opening-index{min-height:55px;flex-direction:row;align-items:center}.business-opening-index b{font-size:3rem}.business-belief,.business-method,.business-collaboration{grid-template-columns:1fr;gap:25px;padding-top:65px;padding-bottom:65px}.business-section-heading{display:block}.business-section-heading>p{margin-top:18px}}
 @media(max-width:560px){.business-areas-deep{padding:65px 0}.business-areas-deep .business-grid article{min-height:0;padding:24px}.business-values{padding:65px 0}.business-values-grid{grid-template-columns:1fr 1fr}.business-signoff{padding-top:65px;padding-bottom:55px}.business-signoff-emblem{right:4%;width:105px;height:80px;opacity:.16}.business-signoff h2{font-size:3.2rem}}
+
+
+/* Signature emblem motion — the same mountain-and-8 mark throughout */
+.home-emblem-scene{perspective:1000px}
+.emblem-ring{width:88%;border-style:solid;border-color:#c5a36a38;animation:emblemOrbit 38s linear infinite}
+.emblem-ring:before,.emblem-ring:after{content:"";position:absolute;border:1px solid #c5a36a40;border-radius:50%;inset:9%;animation:emblemPulse 4.8s ease-in-out infinite}
+.emblem-ring:after{inset:-8%;border-style:dashed;animation:emblemOrbitReverse 52s linear infinite}
+.emblem-plaque{transform-style:preserve-3d;animation:emblemFloat 5.8s ease-in-out infinite,emblemGlow 5s ease-in-out infinite}
+.emblem-plaque:after{content:"";position:absolute;inset:-13px;border:1px solid #c5a36a55;border-radius:2px;transform:translateZ(-1px);animation:emblemFrame 3.8s ease-in-out infinite}
+.emblem-plaque svg{animation:emblemDraw 1.6s .35s both ease-out}
+.emblem-plaque b{animation:emblemNumber 4.2s ease-in-out infinite}
+.mini-emblem{animation:miniEmblemPop 5s ease-in-out infinite;transform-origin:center}
+.mini-emblem:after{content:"";position:absolute;inset:-8px;border:1px solid #c5a36a55;border-radius:50%;animation:emblemPulse 4s ease-in-out infinite}
+.emblem-watermark{width:210px;height:160px;right:10px;top:12px;display:grid;place-items:center;opacity:.19;transform-origin:center;animation:watermarkPop 5.2s ease-in-out infinite}
+.emblem-watermark svg{width:100%;height:100%;fill:none;stroke:#b58b50;stroke-width:2.2;stroke-linejoin:round}
+.emblem-watermark b{position:absolute;font:800 4rem Manrope;color:#b58b50;top:34%;left:0;right:0;text-align:center}
+.focus-tile:nth-child(2) .emblem-watermark{animation-delay:.7s}
+.focus-tile:nth-child(3) .emblem-watermark{animation-delay:1.4s}
+.focus-tile:nth-child(4) .emblem-watermark{animation-delay:2.1s}
+.focus-tile:hover .emblem-watermark{opacity:.34;transform:scale(1.08)}
+.manifesto-mark{isolation:isolate}
+.manifesto-mark:before,.manifesto-mark:after{content:"";position:absolute;width:76%;aspect-ratio:1;border:1px solid #c5a36a55;border-radius:50%;animation:emblemOrbit 48s linear infinite}
+.manifesto-mark:after{width:91%;border-style:dashed;animation:emblemOrbitReverse 70s linear infinite}
+.manifesto-mountain{animation:mountainShimmer 4.5s ease-in-out infinite}
+.end-emblem{animation:endMarkFloat 6s ease-in-out infinite}
+.end-emblem:after{content:"";position:absolute;inset:-13px;border:1px solid #d5b98766;border-radius:50%;animation:emblemPulse 4.5s ease-in-out infinite}
+.home-stage-top i{animation:statusBlink 2.8s ease-in-out infinite}
+@keyframes emblemOrbit{to{transform:rotate(360deg)}}
+@keyframes emblemOrbitReverse{to{transform:rotate(-360deg)}}
+@keyframes emblemPulse{0%,100%{opacity:.25;transform:scale(.94)}50%{opacity:.85;transform:scale(1.035)}}
+@keyframes emblemFloat{0%,100%{transform:translateY(0) rotate(2deg) scale(1)}50%{transform:translateY(-12px) rotate(-1deg) scale(1.025)}}
+@keyframes emblemGlow{0%,100%{box-shadow:0 28px 75px #3e36201a,inset 0 0 0 9px #ffffffa6}50%{box-shadow:0 35px 95px #b58b5030,inset 0 0 0 9px #ffffffa6}}
+@keyframes emblemFrame{0%,100%{transform:scale(.98);opacity:.35}50%{transform:scale(1.025);opacity:.9}}
+@keyframes emblemDraw{from{opacity:.15;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes emblemNumber{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:.95;transform:scale(1.08)}}
+@keyframes miniEmblemPop{0%,82%,100%{transform:scale(1)}88%{transform:scale(1.14)}94%{transform:scale(.98)}}
+@keyframes watermarkPop{0%,70%,100%{opacity:.12;transform:scale(.9) rotate(-5deg)}82%{opacity:.28;transform:scale(1.08) rotate(2deg)}91%{opacity:.18;transform:scale(1) rotate(0)}}
+@keyframes mountainShimmer{0%,100%{filter:drop-shadow(0 0 0 #c5a36a00)}50%{filter:drop-shadow(0 0 9px #c5a36a70)}}
+@keyframes endMarkFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes statusBlink{0%,88%,100%{opacity:1}93%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.emblem-ring,.emblem-ring:before,.emblem-ring:after,.emblem-plaque,.emblem-plaque:after,.emblem-plaque svg,.emblem-plaque b,.mini-emblem,.mini-emblem:after,.emblem-watermark,.manifesto-mark:before,.manifesto-mark:after,.manifesto-mountain,.end-emblem,.end-emblem:after,.home-stage-top i{animation:none!important}}
+@media(max-width:560px){.emblem-watermark{width:155px;height:120px;right:4px;top:15px}.emblem-watermark b{font-size:3rem}.emblem-ring{width:92%}}
