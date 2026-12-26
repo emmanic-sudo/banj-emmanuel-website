@@ -1,3 +1,4 @@
+# Replace the sitemap URL below if you connect a custom domain.
 User-agent: *
 Allow: /
 
