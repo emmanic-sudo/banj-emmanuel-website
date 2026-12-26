@@ -1298,3 +1298,52 @@ body.home-active .home-logo-lockup .home-fire-name{
 body.home-active .home-logo-lockup .home-name-flame,
 body.home-active .home-logo-lockup .home-name-flame::before,
 body.home-active .home-logo-lockup .home-name-flame::after{display:none!important;animation:none!important}
+
+
+/* Luxury conversation form inside the dark homepage invitation */
+.home-end-v3.home-rebuild-end{padding:clamp(48px,7vw,88px) clamp(6vw,9vw,150px) 30px}
+.home-end-v3.home-rebuild-end>p:not(.eyebrow){max-width:520px}
+.cta-conversation{position:relative;z-index:2;width:min(100%,760px);margin:38px 0 0}
+.cta-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.cta-form label{display:flex;flex-direction:column;gap:9px;color:#e9e6df;font-size:.7rem;font-weight:600;letter-spacing:.035em}
+.cta-form label>span{display:inline;color:#c7ad7e;font-size:.52rem;letter-spacing:.13em;margin-left:5px}
+.cta-form input,.cta-form select,.cta-form textarea{width:100%;min-width:0;border:1px solid rgba(255,255,255,.2);border-radius:2px;background:rgba(26,26,26,.55);color:#f6f2e9;padding:13px 14px;font:400 .84rem/1.6 "DM Sans",sans-serif;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.cta-form input,.cta-form select{min-height:47px}
+.cta-form textarea{min-height:116px;resize:vertical;overflow-y:hidden}
+.cta-form input::placeholder,.cta-form textarea::placeholder{color:#888980}
+.cta-form select{color-scheme:dark}
+.cta-form input:focus,.cta-form select:focus,.cta-form textarea:focus{border-color:#c5a36a;box-shadow:0 0 0 2px rgba(197,163,106,.12);background:rgba(26,26,26,.82)}
+.cta-form [aria-invalid="true"]{border-color:#d69b8e}
+.cta-form .field-error{min-height:0;color:#e3a99c;font-size:.66rem;line-height:1.5;letter-spacing:0}
+.cta-form .field-error:empty{display:none}
+.cta-topic{grid-column:1/-1;max-width:calc(50% - 14px)}
+.cta-message{grid-column:1/-1}
+.cta-form-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+.cta-send-button{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:48px;padding:0 21px;border:1px solid #d4c19c;border-radius:2px;background:#d4c19c;color:#252628;font:700 .72rem Manrope,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.cta-send-button:hover{background:#eadfc9;border-color:#eadfc9;transform:translateY(-2px)}
+.cta-send-button:disabled{opacity:.7;cursor:wait;transform:none}
+.cta-send-button .inline-arrow{width:15px;height:15px;margin:0}
+.cta-form-status{margin:0;color:#d3c5aa;font-size:.72rem;line-height:1.6}
+.cta-form.is-submitting .send-spinner{width:13px;height:13px;border:1px solid rgba(37,38,40,.25);border-top-color:#252628;border-radius:50%;animation:ctaSpin .7s linear infinite}
+.cta-form.is-submitting .send-label{opacity:.8}
+@keyframes ctaSpin{to{transform:rotate(360deg)}}
+.cta-form-success{padding:25px 0 5px;border-top:1px solid rgba(255,255,255,.18);color:#f6f2e9}
+.cta-form-success[hidden]{display:none}
+.cta-form-success h3{font:600 clamp(1.7rem,3vw,2.5rem) Manrope;letter-spacing:-.055em;margin:10px 0}
+.cta-form-success>p:not(.eyebrow){color:#c6c5bd;font-size:.88rem}
+.cta-send-another{margin-top:12px;padding:0 0 5px;border:0;border-bottom:1px solid #c5a36a;background:transparent;color:#d4bd94;font:600 .7rem Manrope;cursor:pointer}
+.cta-quick-links{display:flex;align-items:center;gap:19px;flex-wrap:wrap;margin:28px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.cta-quick-links>span{width:100%;font-size:.52rem;letter-spacing:.16em;color:#a9aaa2;font-weight:800}
+.cta-quick-links a{font-size:.7rem;color:#d5c5a5;transition:color .2s}
+.cta-quick-links a:hover{color:#fff}
+.home-end-v3 .end-signature{margin-top:48px}
+@media(max-width:760px){
+ .home-end-v3.home-rebuild-end{padding:52px 6vw 28px}
+ .cta-conversation{margin-top:28px}
+ .cta-form-grid{grid-template-columns:1fr;gap:17px}
+ .cta-topic,.cta-message{grid-column:auto;max-width:none}
+ .cta-form input,.cta-form select,.cta-form textarea{font-size:16px}
+ .cta-form-actions{align-items:flex-start;flex-direction:column;gap:12px}
+ .cta-quick-links{gap:14px 19px;margin-top:23px}
+ .home-end-v3 .end-signature{margin-top:35px}
+}
