@@ -992,3 +992,35 @@ body{
 @media(max-width:600px){
   body{background-size:150px 118px}
 }
+
+
+/* Homepage fire: photographic flame texture from the approved reference */
+body.home-active .home-logo-lockup .home-name-flame{
+  left:50%;top:70%;width:125%;height:clamp(175px,25vw,290px);
+  transform:translate(-50%,-50%);z-index:2;overflow:visible;
+  background-image:url("/assets/home-flame.webp");
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+  opacity:0;filter:saturate(1.18) contrast(1.08) drop-shadow(0 0 22px #ff6a1c);
+  animation:referenceFireRush 2.25s 8.05s cubic-bezier(.12,.72,.15,1) both;
+}
+body.home-active .home-logo-lockup .home-name-flame .home-flame-wave,
+body.home-active .home-logo-lockup .home-name-flame .home-flame-impact,
+body.home-active .home-logo-lockup .home-name-flame .home-ember{display:none}
+body.home-active .home-logo-lockup .home-fire-name{
+  animation:homeNameIgnites 1.05s 8.85s cubic-bezier(.16,.8,.18,1) both;
+}
+@keyframes referenceFireRush{
+  0%{opacity:0;transform:translate(-50%,-50%) scaleX(.22) scaleY(.7);filter:brightness(1.5) saturate(1.2)}
+  24%{opacity:1}
+  58%{opacity:1;transform:translate(-50%,-50%) scaleX(1.08) scaleY(1.04);filter:brightness(1.25) saturate(1.2) drop-shadow(0 0 34px #ff6a1c)}
+  100%{opacity:.78;transform:translate(-50%,-50%) scaleX(1) scaleY(1);filter:brightness(.9) saturate(1.12) drop-shadow(0 0 18px #ff6a1c)}
+}
+@media(max-width:760px){
+ body.home-active .home-logo-lockup .home-name-flame{top:68%;width:140%;height:180px}
+}
+@media(max-width:390px){
+ body.home-active .home-logo-lockup .home-name-flame{width:150%;height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.home-active .home-logo-lockup .home-name-flame{display:none}
+}
