@@ -1024,3 +1024,97 @@ body.home-active .home-logo-lockup .home-fire-name{
 @media(prefers-reduced-motion:reduce){
  body.home-active .home-logo-lockup .home-name-flame{display:none}
 }
+
+
+/* Cinematic fire reveal: split the approved flame texture into opposing walls */
+body.home-active .home-logo-lockup .home-name-flame{
+  background:none!important;
+  opacity:1!important;
+  filter:none!important;
+  overflow:visible;
+  isolation:isolate;
+}
+body.home-active .home-logo-lockup .home-name-flame::before,
+body.home-active .home-logo-lockup .home-name-flame::after{
+  content:"";
+  position:absolute;
+  top:8%;
+  width:64%;
+  height:84%;
+  background-image:url("/assets/home-flame.webp");
+  background-repeat:no-repeat;
+  background-size:200% 100%;
+  mix-blend-mode:screen;
+  opacity:0;
+  filter:saturate(1.3) contrast(1.12) drop-shadow(0 0 20px #ff681d);
+  will-change:transform,opacity,filter;
+}
+body.home-active .home-logo-lockup .home-name-flame::before{
+  left:0;
+  background-position:left center;
+  clip-path:polygon(0 20%,12% 0,20% 25%,31% 4%,40% 28%,52% 0,62% 26%,73% 5%,84% 28%,100% 12%,100% 100%,0 100%);
+  animation:emmanicFireLeft 2.45s 8.04s cubic-bezier(.12,.76,.16,1) both;
+}
+body.home-active .home-logo-lockup .home-name-flame::after{
+  right:0;
+  background-position:right center;
+  clip-path:polygon(0 12%,16% 28%,27% 5%,38% 26%,48% 0,60% 28%,69% 4%,80% 25%,88% 0,100% 20%,100% 100%,0 100%);
+  animation:emmanicFireRight 2.45s 8.04s cubic-bezier(.12,.76,.16,1) both;
+}
+body.home-active .home-logo-lockup .home-name-flame .home-flame-wave{display:none!important}
+body.home-active .home-logo-lockup .home-name-flame .home-flame-impact{
+  display:block!important;z-index:4;left:50%;top:50%;
+  width:12px;height:12px;border-radius:50%;
+  background:#fff8d9;opacity:0;
+  box-shadow:0 0 28px 18px #fff1a6,0 0 80px 48px #ff711f,0 0 150px 78px #d93612;
+  animation:emmanicFireCollision .72s 9.42s ease-out both;
+}
+body.home-active .home-logo-lockup .home-name-flame .home-ember{
+  display:block!important;z-index:5;
+  animation:emmanicFireSpark 1.05s 9.4s ease-out both;
+}
+body.home-active .home-logo-lockup .home-fire-name{
+  animation:emmanicNameReveal 1.15s 9.35s cubic-bezier(.16,.8,.18,1) both;
+}
+@keyframes emmanicFireLeft{
+  0%{opacity:0;transform:translateX(-115%) scaleX(.42);filter:brightness(1.5) saturate(1.4)}
+  18%{opacity:1}
+  55%{opacity:1;transform:translateX(54%) scaleX(1.12);filter:brightness(1.35) saturate(1.35) drop-shadow(0 0 34px #ff681d)}
+  78%{opacity:.95;transform:translateX(70%) scaleX(1.04)}
+  100%{opacity:0;transform:translateX(82%) scaleX(.92);filter:brightness(1.1) saturate(1.2)}
+}
+@keyframes emmanicFireRight{
+  0%{opacity:0;transform:translateX(115%) scaleX(.42)}
+  18%{opacity:1}
+  55%{opacity:1;transform:translateX(-54%) scaleX(1.12);filter:brightness(1.35) saturate(1.35) drop-shadow(0 0 34px #ff681d)}
+  78%{opacity:.95;transform:translateX(-70%) scaleX(1.04)}
+  100%{opacity:0;transform:translateX(-82%) scaleX(.92);filter:brightness(1.1) saturate(1.2)}
+}
+@keyframes emmanicFireCollision{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(7)}
+}
+@keyframes emmanicFireSpark{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.12)}
+}
+@keyframes emmanicNameReveal{
+  0%{opacity:.15;filter:brightness(2.2);text-shadow:0 0 25px #fff0a6,0 0 65px #ff681d,0 0 110px #df2c0b}
+  38%{opacity:1;filter:brightness(1.65);text-shadow:0 0 18px #fff0a6,0 0 48px #ff681d,0 0 78px #df2c0b}
+  100%{opacity:1;filter:brightness(1);text-shadow:0 0 5px #c5a36a55}
+}
+@media(max-width:760px){
+  body.home-active .home-logo-lockup .home-name-flame{width:140%;height:175px}
+}
+@media(max-width:390px){
+  body.home-active .home-logo-lockup .home-name-flame{width:150%;height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.home-active .home-logo-lockup .home-name-flame::before,
+  body.home-active .home-logo-lockup .home-name-flame::after,
+  body.home-active .home-logo-lockup .home-name-flame .home-flame-impact,
+  body.home-active .home-logo-lockup .home-name-flame .home-ember{display:none!important;animation:none!important}
+  body.home-active .home-logo-lockup .home-fire-name{animation:none!important;opacity:1;filter:none;text-shadow:none}
+}
