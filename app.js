@@ -63,9 +63,48 @@ root.innerHTML=wrap(`
 <section class="home-values-v3 home-rebuild-values"><div><p class="eyebrow">04 / GUIDING PRINCIPLES</p><h2>What I want<br><em>to stand by.</em></h2><p class="body-copy">I’m still growing into these values. They are the standards I want to return to in my decisions, my work and the way I treat people.</p></div><div class="principle-cloud"><span>Discipline</span><span>Growth</span><span>Integrity</span><span>Consistency</span><span>Innovation</span><span>Resilience</span><span>Service</span><span>Faith</span><span>Leadership</span></div></section>
 <section class="home-selected-work home-rebuild-work"><div class="home-work-heading"><div><p class="eyebrow">05 / PORTFOLIO</p><h2>Work worth<br><em>putting my name to.</em></h2></div><p class="body-copy">I want this space to show real work, not just fill a page. Projects will appear here when I can explain what I contributed, what I learned and what the work achieved.</p></div><div class="home-work-note"><span>PORTFOLIO / GROWING WITH EXPERIENCE</span><p>Thoughtful work takes time. I’ll share it here when it is ready.</p><a class="text-link" href="#/portfolio">Visit the portfolio <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
 <section class="home-journal-preview home-rebuild-journal"><div class="home-journal-heading"><div><p class="eyebrow">06 / JOURNAL</p><h2>Thoughts from<br><em>the journey.</em></h2></div><p class="body-copy">Reflections, lessons, ideas and moments that have shaped how I see the world and what I hope to build.</p></div><div id="homeJournalEntries" class="home-journal-entries"><p class="muted">Recent writing will appear here.</p></div><a class="text-link" href="#/journal">Read the journal <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></a></section>
-<section class="home-end-v3 home-rebuild-end"><div class="end-emblem"><svg viewBox="0 0 220 150"><path d="M15 125 82 25l35 53 25-35 63 82H15Z"/><path d="M37 125h147"/></svg><b>8</b></div><p class="eyebrow">07 / THE NEXT CHAPTER</p><h2>Let's build<br><em>what matters.</em></h2><p>For thoughtful conversations, creative collaboration and meaningful opportunities.</p><a class="button light" href="#/contact">Start a conversation <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="end-signature">EMMANIC&CO. — BUILD YOUR LEGACY.</span></section>`);
+<section class="home-end-v3 home-rebuild-end"><div class="end-emblem"><svg viewBox="0 0 220 150"><path d="M15 125 82 25l35 53 25-35 63 82H15Z"/><path d="M37 125h147"/></svg><b>8</b></div><p class="eyebrow">07 / THE NEXT CHAPTER</p><h2>Let's build<br><em>what matters.</em></h2><p>For thoughtful conversations, creative collaboration and meaningful opportunities.</p><div class="cta-conversation">
+<form id="ctaConversationForm" class="cta-form" novalidate>
+<div class="cta-form-grid">
+<label>Name <span class="required-mark">REQUIRED</span><input name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Your name"><small class="field-error" data-error="name"></small></label>
+<label>Email <span class="required-mark">REQUIRED</span><input name="email" type="email" autocomplete="email" maxlength="160" required placeholder="you@example.com"><small class="field-error" data-error="email"></small></label>
+<label class="cta-topic">Topic<select name="topic" required><option value="Collaboration">Collaboration</option><option value="Opportunity">Opportunity</option><option value="Feedback / Question">Feedback / Question</option><option value="Just saying hi">Just saying hi</option></select></label>
+<label class="cta-message">Message <span class="required-mark">REQUIRED</span><textarea name="message" rows="4" maxlength="4000" required placeholder="Tell me what is on your mind."></textarea><small class="field-error" data-error="message"></small></label>
+</div>
+<div class="cta-form-actions"><button class="cta-send-button" type="submit"><span class="send-label">Send message</span><span class="send-spinner" aria-hidden="true"></span><svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="cta-form-status" id="ctaFormStatus" role="status" aria-live="polite"></p></div>
+</form>
+<div class="cta-form-success" id="ctaFormSuccess" hidden><p class="eyebrow">MESSAGE SENT</p><h3>Thanks for reaching out.</h3><p>I'll reply soon.</p><button type="button" class="cta-send-another" id="ctaSendAnother">Send another message</button></div>
+<p class="cta-quick-links"><span>OR REACH ME DIRECTLY</span><a href="mailto:emmanueloyebamiji37@gmail.com">Email</a><a href="https://wa.me/2348127133432" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=61586673421514&amp;mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></p>
+</div><span class="end-signature">EMMANIC&CO. — BUILD YOUR LEGACY.</span></section>`);
 const homeRoot=root.querySelector(".home-stage")?.parentElement;
 if(homeRoot){
+ const ctaForm=homeRoot.querySelector("#ctaConversationForm"),ctaSuccess=homeRoot.querySelector("#ctaFormSuccess"),ctaStatus=homeRoot.querySelector("#ctaFormStatus");
+ if(ctaForm){
+  // Connect Formspree, Web3Forms or your own endpoint by pasting its URL here.
+  const CONTACT_FORM_ENDPOINT="";
+  const messageField=ctaForm.querySelector('[name="message"]');
+  if(messageField){const grow=()=>{messageField.style.height="auto";messageField.style.height=Math.min(messageField.scrollHeight,260)+"px";};messageField.addEventListener("input",grow);}
+  const showFieldError=(name,message)=>{const field=ctaForm.elements[name],error=ctaForm.querySelector('[data-error="'+name+'"]');if(error)error.textContent=message;if(field)field.setAttribute("aria-invalid",message?"true":"false");};
+  ctaForm.addEventListener("submit",async event=>{
+   event.preventDefault();ctaStatus.textContent="";
+   const data=new FormData(ctaForm),name=String(data.get("name")||"").trim(),email=String(data.get("email")||"").trim(),message=String(data.get("message")||"").trim();
+   let valid=true;
+   const errors={name:!name?"Please enter your name.":"",email:!email?"Please enter your email address.":(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?"Please enter a valid email address.":""),message:!message?"Please add a message.":""};
+   Object.entries(errors).forEach(([key,value])=>{showFieldError(key,value);if(value)valid=false;});
+   if(!valid){const first=ctaForm.querySelector('[aria-invalid="true"]');first?.focus();return;}
+   if(!CONTACT_FORM_ENDPOINT){ctaStatus.textContent="The form is ready. Add your form endpoint in app.js to receive messages.";return;}
+   const button=ctaForm.querySelector(".cta-send-button");button.disabled=true;ctaForm.classList.add("is-submitting");ctaStatus.textContent="Sending your message…";
+   try{
+    const payload=new FormData(ctaForm);
+    const response=await fetch(CONTACT_FORM_ENDPOINT,{method:"POST",body:payload,headers:{"Accept":"application/json"}});
+    if(!response.ok)throw new Error("The message could not be sent. Please try again.");
+    ctaForm.hidden=true;ctaSuccess.hidden=false;
+   }catch(error){ctaStatus.textContent=error.message||"Something went wrong. Please try again.";button.disabled=false;ctaForm.classList.remove("is-submitting");}
+  });
+  ctaForm.querySelectorAll("input,textarea,select").forEach(field=>field.addEventListener("input",()=>{const error=ctaForm.querySelector('[data-error="'+field.name+'"]');if(error&&error.textContent)showFieldError(field.name,"");}));
+  homeRoot.querySelector("#ctaSendAnother")?.addEventListener("click",()=>{ctaForm.reset();ctaForm.hidden=false;ctaSuccess.hidden=true;ctaStatus.textContent="";ctaForm.querySelectorAll(".field-error").forEach(node=>node.textContent="");ctaForm.querySelectorAll("[aria-invalid]").forEach(node=>node.removeAttribute("aria-invalid"));ctaForm.querySelector(".cta-send-button").disabled=false;ctaForm.classList.remove("is-submitting");});
+ }
+
  const revealTargets=homeRoot.querySelectorAll(".home-intro-v3,.home-focus-v3,.home-manifesto,.home-values-v3,.home-selected-work,.home-journal-preview,.home-end-v3");
  const heroStage=homeRoot.querySelector(".home-stage");
  const updateReadingProgress=()=>{if(!heroStage)return;const max=document.documentElement.scrollHeight-window.innerHeight;const progress=max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0;heroStage.style.setProperty("--reading-progress",progress.toFixed(2)+"%");};
