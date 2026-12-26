@@ -955,3 +955,27 @@ body.home-active .home-fire-name em{color:inherit}
 @media(max-width:760px){.home-name-flame{left:-8%;width:84%;height:160px}}
 @media(max-width:420px){.home-name-flame{left:-10%;width:88%;height:130px}}
 @media(prefers-reduced-motion:reduce){.home-name-flame{display:none}body.home-active .home-fire-name{animation:none!important}}
+
+
+/* Unified homepage logo lockup: emblem, name and brand wordmark */
+body.home-active .home-name-lockup.home-logo-lockup{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:min(100%,850px);margin:0 auto;padding:4px 0 12px;text-align:center}
+body.home-active .home-logo-lockup .home-emblem-inline{order:0;position:relative;width:clamp(150px,22vw,220px);height:clamp(150px,22vw,220px);min-height:0;margin:0 auto}
+body.home-active .home-logo-lockup .home-emblem-inline .emblem-plaque{width:100%;height:100%}
+body.home-active .home-logo-lockup .home-fire-name{order:1;position:relative;z-index:3;width:100%;margin:0;text-align:center;font-size:clamp(3.4rem,8.5vw,7rem);line-height:.88;letter-spacing:-.075em;white-space:normal}
+body.home-active .home-logo-lockup .home-fire-name em{display:inline-block;font-style:normal}
+body.home-active .home-logo-lockup .home-wordmark{order:2;margin:0;text-align:center;letter-spacing:.12em}
+body.home-active .home-logo-lockup .home-name-flame{left:50%;top:70%;width:115%;height:clamp(145px,21vw,245px);transform:translate(-50%,-50%);z-index:2}
+body.home-active .home-logo-lockup .home-flame-left{left:-8%}
+body.home-active .home-logo-lockup .home-flame-right{right:-8%}
+@media(max-width:760px){
+ body.home-active .home-name-lockup.home-logo-lockup{gap:10px;padding-top:0}
+ body.home-active .home-logo-lockup .home-emblem-inline{width:clamp(128px,34vw,170px);height:clamp(128px,34vw,170px)}
+ body.home-active .home-logo-lockup .home-fire-name{font-size:clamp(2.8rem,10.4vw,4.8rem);letter-spacing:-.085em}
+ body.home-active .home-logo-lockup .home-name-flame{top:68%;width:135%;height:155px}
+ body.home-active .home-logo-lockup .home-wordmark{font-size:clamp(1rem,4vw,1.35rem)}
+}
+@media(max-width:390px){
+ body.home-active .home-logo-lockup .home-emblem-inline{width:120px;height:120px}
+ body.home-active .home-logo-lockup .home-fire-name{font-size:clamp(2.35rem,10vw,3.25rem)}
+ body.home-active .home-logo-lockup .home-name-flame{width:145%;height:130px}
+}
