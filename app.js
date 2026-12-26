@@ -81,7 +81,7 @@ if(homeRoot){
  const ctaForm=homeRoot.querySelector("#ctaConversationForm"),ctaSuccess=homeRoot.querySelector("#ctaFormSuccess"),ctaStatus=homeRoot.querySelector("#ctaFormStatus");
  if(ctaForm){
   // Connect Formspree, Web3Forms or your own endpoint by pasting its URL here.
-  const CONTACT_FORM_ENDPOINT="";
+  const CONTACT_FORM_ENDPOINT="https://formspree.io/f/xdezyzjg";
   const messageField=ctaForm.querySelector('[name="message"]');
   if(messageField){const grow=()=>{messageField.style.height="auto";messageField.style.height=Math.min(messageField.scrollHeight,260)+"px";};messageField.addEventListener("input",grow);}
   const showFieldError=(name,message)=>{const field=ctaForm.elements[name],error=ctaForm.querySelector('[data-error="'+name+'"]');if(error)error.textContent=message;if(field)field.setAttribute("aria-invalid",message?"true":"false");};
