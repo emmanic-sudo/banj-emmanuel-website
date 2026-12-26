@@ -917,3 +917,36 @@ body.home-active .home-stage-copy{width:100%;max-width:1120px;margin:0 auto}
  .home-emblem-inline .emblem-plaque{width:88px;height:100px}
  .home-name-lockup h1{font-size:clamp(2.8rem,10.8vw,4rem)}
 }
+
+
+/* Cinematic twin flame reveal for the name */
+.name-flame-reveal{position:absolute;left:50%;top:calc(50% + 105px);width:min(100vw,1200px);height:clamp(100px,18vw,190px);transform:translate(-50%,-50%);pointer-events:none;z-index:2;overflow:visible;isolation:isolate}
+.flame-wave{position:absolute;top:50%;width:58%;height:100%;opacity:0;filter:blur(1.5px);mix-blend-mode:screen}
+.flame-wave:before,.flame-wave:after{content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse at 50% 50%,#fff9c8 0 3%,#ffd56b 8%,#ff8a24 21%,#ed3c13 38%,#9d1e13 51%,transparent 72%),
+ repeating-conic-gradient(from 10deg at 50% 50%,#ffd77b 0deg 5deg,transparent 7deg 16deg,#f34a18 18deg 24deg,transparent 27deg 38deg);
+ clip-path:polygon(0 45%,7% 30%,14% 44%,21% 12%,29% 40%,37% 4%,45% 38%,53% 0,61% 37%,69% 12%,77% 43%,85% 20%,93% 44%,100% 35%,100% 72%,92% 65%,84% 91%,75% 67%,67% 100%,58% 66%,49% 94%,40% 65%,31% 88%,22% 64%,13% 84%,5% 62%,0 70%);
+ filter:drop-shadow(0 0 18px #ff741d) drop-shadow(0 0 38px #f33b12);
+}
+.flame-wave:after{inset:14% 4%;background:radial-gradient(ellipse at 50% 50%,#fffde0 0 4%,#ffd36b 10%,#ff7620 24%,transparent 68%);filter:blur(8px);clip-path:ellipse(50% 48% at 50% 50%)}
+.flame-wave-left{left:-5%;transform-origin:left center}
+.flame-wave-right{right:-5%;transform-origin:right center;transform:scaleX(-1)}
+.flame-wave-left:before{animation:flameSurgeLeft 1.35s 5.05s cubic-bezier(.12,.76,.18,1) both}
+.flame-wave-right:before{animation:flameSurgeRight 1.35s 5.05s cubic-bezier(.12,.76,.18,1) both}
+.flame-wave-left:after{animation:flameCoreLeft 1.25s 5.1s ease-out both}
+.flame-wave-right:after{animation:flameCoreRight 1.25s 5.1s ease-out both}
+.flame-impact{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#fff8d9;opacity:0;transform:translate(-50%,-50%);box-shadow:0 0 20px 12px #ffe7a8,0 0 70px 35px #ff7021,0 0 150px 70px #d92e12;animation:flameImpact .9s 5.82s ease-out both}
+.ember{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#ffd98b;box-shadow:0 0 12px 4px #ff6a1c;opacity:0}
+.ember-one{--ember-x:-210px;--ember-y:-65px;animation:emberFly .9s 5.8s ease-out both}
+.ember-two{--ember-x:230px;--ember-y:54px;animation:emberFly 1s 5.82s ease-out both}
+.ember-three{--ember-x:-125px;--ember-y:74px;animation:emberFly .85s 5.9s ease-out both}
+.ember-four{--ember-x:145px;--ember-y:-82px;animation:emberFly 1.05s 5.84s ease-out both}
+.precision-name{position:relative;z-index:3;opacity:0;animation:precisionName 1s 6.05s both!important;text-shadow:0 0 22px #f4c16a55}
+@keyframes flameSurgeLeft{0%{opacity:0;transform:translateX(-45%) scaleX(.12) scaleY(.55)}18%{opacity:1}58%{opacity:1;transform:translateX(43%) scaleX(1.08) scaleY(1.12)}100%{opacity:0;transform:translateX(82%) scaleX(.72) scaleY(.2)}}
+@keyframes flameSurgeRight{0%{opacity:0;transform:translateX(45%) scaleX(.12) scaleY(.55)}18%{opacity:1}58%{opacity:1;transform:translateX(-43%) scaleX(1.08) scaleY(1.12)}100%{opacity:0;transform:translateX(-82%) scaleX(.72) scaleY(.2)}}
+@keyframes flameCoreLeft{0%{opacity:0;transform:translateX(-55%) scale(.25, .6)}35%{opacity:1}72%{opacity:.95;transform:translateX(55%) scale(1.15,1.1)}100%{opacity:0;transform:translateX(80%) scale(1.3,.25)}}
+@keyframes flameCoreRight{0%{opacity:0;transform:translateX(55%) scale(.25,.6)}35%{opacity:1}72%{opacity:.95;transform:translateX(-55%) scale(1.15,1.1)}100%{opacity:0;transform:translateX(-80%) scale(1.3,.25)}}
+@keyframes flameImpact{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(8)}}
+@keyframes emberFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--ember-x)),calc(-50% + var(--ember-y))) scale(.1)}}
+@media(max-width:560px){.name-flame-reveal{top:calc(50% + 72px);width:115vw;height:115px}.flame-wave{width:66%}.precision-name{font-size:.92rem;letter-spacing:.18em!important}}
+@media(prefers-reduced-motion:reduce){.name-flame-reveal{display:none}.precision-name{opacity:1;animation:none!important}}
