@@ -1198,3 +1198,95 @@ body.home-active .home-stage.home-rebuild-hero{
 @media(prefers-reduced-motion:reduce){
  .home-rebuild-hero *{scroll-behavior:auto}
 }
+
+
+/* Editorial refinement: clean hero metadata, signature spacing and no flame treatment */
+.cinematic-intro,.home-name-flame{display:none!important}
+.home-rebuild-hero .home-stage-top{justify-content:flex-end}
+.home-rebuild-hero .home-stage-foot{display:grid;grid-template-columns:1fr 1fr auto;align-items:center}
+.home-rebuild-signature{padding:34px 22px 30px;min-height:0}
+.home-rebuild-signature .home-name-lockup{padding:8px 0 24px!important}
+.home-rebuild-signature .home-logo-lockup .home-fire-name{margin-bottom:5px!important}
+.home-rebuild-signature-caption{margin-top:20px;padding-top:15px}
+.home-rebuild-signature .emblem-plaque{transform:none!important}
+.inline-arrow{display:inline-block;width:.9em;height:.9em;vertical-align:-.08em;margin-left:.18em;overflow:visible}
+a .inline-arrow,b .inline-arrow,button .inline-arrow{color:currentColor}
+
+/* Topographic contour lines behind the cream hero and interests section */
+.home-rebuild-hero,.home-rebuild-focus{position:relative;isolation:isolate}
+.home-rebuild-hero::before,.home-rebuild-focus::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.045;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 420' fill='none'%3E%3Cg stroke='%23a98450' stroke-width='1.1'%3E%3Cpath d='M-40 310C65 255 88 355 190 296S330 202 421 257 555 340 690 250'/%3E%3Cpath d='M-40 280C65 225 88 325 190 266S330 172 421 227 555 310 690 220'/%3E%3Cpath d='M-40 250C65 195 88 295 190 236S330 142 421 197 555 280 690 190'/%3E%3Cpath d='M-40 220C65 165 88 265 190 206S330 112 421 167 555 250 690 160'/%3E%3Cpath d='M-40 190C65 135 88 235 190 176S330 82 421 137 555 220 690 130'/%3E%3Cpath d='M-40 160C65 105 88 205 190 146S330 52 421 107 555 190 690 100'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:640px 420px;background-position:center;background-repeat:repeat;
+}
+.home-rebuild-focus::before{opacity:.055;background-position:35% 20%}
+
+/* Fine stationery grain over both light and dark surfaces */
+body::after{
+ content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.026;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+ background-size:180px 180px;mix-blend-mode:soft-light
+}
+
+/* Bento layout for four areas of interest */
+.home-rebuild-focus .focus-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(260px,auto));gap:14px}
+.home-rebuild-focus .focus-tile,.home-rebuild-focus .focus-large,.home-rebuild-focus .focus-wide{grid-row:auto;grid-column:auto;min-height:285px}
+.home-rebuild-focus .focus-tile{padding:30px}
+.home-rebuild-focus .focus-dark{background:#292b2d}
+.home-rebuild-focus .focus-gold{background:#e9e1d2}
+
+/* Continuous principles ticker */
+.home-rebuild-values .principle-cloud{display:flex;flex-wrap:nowrap;gap:0;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.principle-track{display:flex;flex:0 0 auto;align-items:center;gap:10px;padding-right:10px;animation:principleMarquee 34s linear infinite}
+.principle-track span{flex:0 0 auto;padding:12px 17px;border:1px solid rgba(169,132,80,.42);background:transparent;font-size:.72rem;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.home-rebuild-values .principle-cloud:hover .principle-track{animation-play-state:paused}
+@keyframes principleMarquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+/* Compact paired portfolio and journal columns */
+.page:has(.home-rebuild-work){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(26px,4vw,58px);align-items:start}
+.page:has(.home-rebuild-work)>:not(.home-rebuild-work):not(.home-rebuild-journal){grid-column:1/-1}
+.page:has(.home-rebuild-work)>.home-rebuild-work,.page:has(.home-rebuild-work)>.home-rebuild-journal{width:100%;margin:0;padding:78px 0 70px;min-width:0}
+.page:has(.home-rebuild-work) .home-work-heading,.page:has(.home-rebuild-work) .home-journal-heading{display:block;margin-bottom:22px}
+.page:has(.home-rebuild-work) .home-work-heading h2,.page:has(.home-rebuild-work) .home-journal-heading h2{font-size:clamp(2.2rem,3.6vw,3.6rem)}
+.page:has(.home-rebuild-work) .home-work-heading>.body-copy,.page:has(.home-rebuild-work) .home-journal-heading>.body-copy{font-size:.86rem;line-height:1.75;margin-top:15px}
+.page:has(.home-rebuild-work) .home-work-note{min-height:165px;padding:24px;display:block}
+.page:has(.home-rebuild-work) .home-work-note p{font-size:1.15rem;margin:16px 0}
+.page:has(.home-rebuild-work) .home-journal-entries{margin:20px 0}
+.page:has(.home-rebuild-work) .home-journal-entry{grid-template-columns:30px minmax(0,1fr) 18px;gap:12px;padding:16px 0}
+.page:has(.home-rebuild-work) .home-journal-entry p{font-size:.78rem;line-height:1.65}
+
+/* Architectural dot grid for work and journal surfaces */
+.home-rebuild-work,.home-rebuild-journal{position:relative;isolation:isolate}
+.home-rebuild-work::before,.home-rebuild-journal::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.045;
+ background-image:radial-gradient(circle,rgba(125,117,99,.75) .7px,transparent .85px);
+ background-size:28px 28px
+}
+
+/* Muted monochrome social icons in the dark footer */
+.site-footer-v3 .footer-social-icon.whatsapp-brand,.site-footer-v3 .footer-social-icon.facebook-brand{
+ color:#c8ad7c;background:rgba(200,173,124,.09)
+}
+.site-footer-v3 .footer-social-icon.email-brand{color:#c8ad7c;background:rgba(200,173,124,.09)}
+.site-footer-v3 .footer-contact-link>b{color:#c8ad7c}
+@media(max-width:900px){
+ .home-rebuild-hero .home-stage-foot{grid-template-columns:1fr 1fr}
+ .home-rebuild-hero .home-stage-foot>a{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .home-rebuild-focus .focus-mosaic{display:flex;overflow-x:auto;overflow-y:hidden;gap:12px;padding:0 6vw 16px;margin:0 -6vw;scroll-snap-type:x mandatory;scroll-padding-inline:6vw;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+ .home-rebuild-focus .focus-tile,.home-rebuild-focus .focus-large,.home-rebuild-focus .focus-wide{flex:0 0 min(82vw,340px);min-height:280px;scroll-snap-align:start}
+ .home-rebuild-focus .focus-tile{padding:25px}
+ .page:has(.home-rebuild-work){display:block}
+ .page:has(.home-rebuild-work)>.home-rebuild-work,.page:has(.home-rebuild-work)>.home-rebuild-journal{width:88%;padding:42px 0;margin-inline:auto}
+ .page:has(.home-rebuild-work) .home-work-heading h2,.page:has(.home-rebuild-work) .home-journal-heading h2{font-size:clamp(2.1rem,9vw,3.1rem)}
+ .page:has(.home-rebuild-work) .home-work-note{min-height:0;padding:22px}
+ .page:has(.home-rebuild-work) .home-journal-entry{padding:13px 0}
+ .home-rebuild-signature{padding:28px 12px 26px}
+ .home-rebuild-signature .home-name-lockup{padding-bottom:24px!important}
+ .home-rebuild-hero .home-stage-foot{display:flex;flex-wrap:wrap;gap:12px 18px}
+ .home-rebuild-hero .home-stage-foot>*{font-size:.48rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .principle-track{animation:none}
+}
