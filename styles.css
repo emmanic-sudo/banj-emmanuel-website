@@ -979,3 +979,16 @@ body.home-active .home-logo-lockup .home-flame-right{right:-8%}
  body.home-active .home-logo-lockup .home-fire-name{font-size:clamp(2.35rem,10vw,3.25rem)}
  body.home-active .home-logo-lockup .home-name-flame{width:145%;height:130px}
 }
+
+
+/* Emmanic&Co. signature watermark pattern across every page */
+body{
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='150' viewBox='0 0 190 150'%3E%3Cg fill='none' stroke='%23b8955d' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' opacity='.19'%3E%3Cpath d='M28 82 58 49 75 66 96 29 119 66 135 49 164 82 119 67 96 45 75 67Z'/%3E%3C/g%3E%3Ctext x='96' y='91' text-anchor='middle' font-family='Georgia,serif' font-size='37' fill='%23b8955d' opacity='.19'%3E8%3C/text%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:190px 150px;
+  background-attachment:fixed;
+}
+@media(max-width:600px){
+  body{background-size:150px 118px}
+}
