@@ -1405,7 +1405,7 @@ body.home-active .home-logo-lockup .home-name-flame::after{display:none!importan
  .site-header .brand-mark-unified{width:32px;height:27px}
  .menu-toggle{display:flex}
  #nav{display:none}
- #nav.is-open{display:flex}
+ #nav.open{display:flex}
  .home-signature-hero{min-height:calc(100svh - 68px);padding:22px 20px 18px}
  .home-signature-content{padding:8px 0 18px}
  .home-signature-tags{max-width:420px;gap:7px 9px;font-size:.49rem;letter-spacing:.095em;margin-bottom:22px}
