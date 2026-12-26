@@ -22,28 +22,24 @@ function pageHero(kicker,title,copy,meta=""){return '<section class="page-hero p
 function home(){
 const intro="";
 root.innerHTML=wrap(`
-<section class="home-stage home-rebuild-hero">
- <div class="home-stage-grid"></div><div class="home-orbit"></div>
- <div class="home-stage-top"><span>EMMANIC&CO. / 08</span></div>
- <div class="home-rebuild-hero-inner">
-  <div class="home-rebuild-copy">
-   <p class="eyebrow home-reveal">A PERSONAL BRAND BUILT AROUND POSSIBILITY</p>
-   <h2 class="home-rebuild-intro-line">Curiosity is where<br><em>the climb begins.</em></h2>
-   <p class="home-stage-description">I’m Banj Emmanuel. I’m learning, exploring ideas and working towards a future where thoughtful work can create meaningful opportunities for people.</p>
-   <div class="hero-actions"><a class="button dark" href="#/about">Get to know me <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="text-link" href="#/portfolio">Explore my work</a></div>
-   <div class="home-rebuild-meta"><span>ENTREPRENEURSHIP</span><span>TECHNOLOGY</span><span>CREATIVE THINKING</span><span>INVESTMENT</span></div>
-  </div>
-  <div class="home-rebuild-signature">
-   <div class="home-name-lockup home-logo-lockup">
-    
-    <div class="home-emblem-scene home-emblem-inline home-reveal delay-one"><div class="emblem-ring"></div><div class="emblem-plaque"><span>THE SIGNATURE MARK · 08</span><svg viewBox="0 0 220 150" role="img" aria-label="Original mountain and eight emblem"><path d="M15 125 82 25l35 53 25-35 63 82H15Z"/><path d="M37 125h147"/></svg><b>8</b><small>EMMANIC&CO.</small></div></div>
-    <h1 class="home-reveal delay-two home-fire-name">BANJ<br><em>EMMANUEL.</em></h1>
-    <div class="home-wordmark home-reveal delay-three">Emmanic<span>&</span>Co.</div>
+<section class="home-stage home-rebuild-hero home-signature-hero">
+ <div class="home-stage-grid"></div>
+ <div class="home-signature-content">
+  <div class="home-signature-tags" aria-label="Areas of interest"><span>ENTREPRENEURSHIP</span><i>·</i><span>TECHNOLOGY</span><i>·</i><span>CREATIVE THINKING</span><i>·</i><span>INVESTMENT</span></div>
+  <div class="home-signature-card">
+   <div class="home-signature-card-inner">
+    <p class="home-signature-kicker">THE SIGNATURE MARK · 08</p>
+    <div class="home-signature-emblem"><svg class="mountain8-mark" viewBox="0 0 120 96" role="img" aria-label="Mountain 8 emblem" xmlns="http://www.w3.org/2000/svg">
+<path class="mountain8-charcoal" d="M8 76 35 30 51 54 68 18 112 76" fill="none" stroke="#1E1E1E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="mountain8-gold" d="M8 76h104" fill="none" stroke="#C49A53" stroke-width="3.2" stroke-linecap="round"/>
+<path class="mountain8-gold" d="M48 48c0-9 6-15 13-15s13 6 13 13-6 12-13 12-13 6-13 13 6 13 13 13 13-6 13-13-6-13-13-13" fill="none" stroke="#C49A53" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
    </div>
-   <div class="home-rebuild-signature-caption"><span>THE SIGNATURE</span><span>BUILD YOUR LEGACY.</span></div>
   </div>
+  <div class="home-signature-name"><h1>BANJ<br>EMMANUEL.</h1><p class="home-signature-wordmark"><span aria-hidden="true">▲</span> Emmanic &amp; Co.</p></div>
+  <div class="home-rebuild-signature-caption"><span>THE SIGNATURE</span><span>BUILD YOUR LEGACY.</span></div>
  </div>
- <div class="home-stage-foot"><span>INDEPENDENT MIND · NIGERIA</span><span>DISCIPLINE · GROWTH · INTEGRITY</span><a href="#home-introduction">SCROLL TO EXPLORE ↓</a></div>
+ <div class="home-stage-foot home-signature-foot"><span>INDEPENDENT MIND · NIGERIA</span><a href="#home-introduction">SCROLL TO EXPLORE ↓</a></div>
 </section>
 <section class="home-intro-v3 home-rebuild-introduction section" id="home-introduction">
  <div class="home-section-index"><span>01 / THE INTRODUCTION</span><div class="mini-emblem"><svg viewBox="0 0 220 150"><path d="M15 125 82 25l35 53 25-35 63 82H15Z"/><path d="M37 125h147"/></svg><b>8</b></div></div>
