@@ -919,76 +919,39 @@ body.home-active .home-stage-copy{width:100%;max-width:1120px;margin:0 auto}
 }
 
 
-/* Cinematic twin flame reveal for the name */
-.name-flame-reveal{position:absolute;left:50%;top:calc(50% + 105px);width:min(100vw,1200px);height:clamp(100px,18vw,190px);transform:translate(-50%,-50%);pointer-events:none;z-index:2;overflow:visible;isolation:isolate}
-.flame-wave{position:absolute;top:50%;width:58%;height:100%;opacity:0;filter:blur(1.5px);mix-blend-mode:screen}
-.flame-wave:before,.flame-wave:after{content:"";position:absolute;inset:0;background:
- radial-gradient(ellipse at 50% 50%,#fff9c8 0 3%,#ffd56b 8%,#ff8a24 21%,#ed3c13 38%,#9d1e13 51%,transparent 72%),
- repeating-conic-gradient(from 10deg at 50% 50%,#ffd77b 0deg 5deg,transparent 7deg 16deg,#f34a18 18deg 24deg,transparent 27deg 38deg);
- clip-path:polygon(0 45%,7% 30%,14% 44%,21% 12%,29% 40%,37% 4%,45% 38%,53% 0,61% 37%,69% 12%,77% 43%,85% 20%,93% 44%,100% 35%,100% 72%,92% 65%,84% 91%,75% 67%,67% 100%,58% 66%,49% 94%,40% 65%,31% 88%,22% 64%,13% 84%,5% 62%,0 70%);
- filter:drop-shadow(0 0 18px #ff741d) drop-shadow(0 0 38px #f33b12);
-}
-.flame-wave:after{inset:14% 4%;background:radial-gradient(ellipse at 50% 50%,#fffde0 0 4%,#ffd36b 10%,#ff7620 24%,transparent 68%);filter:blur(8px);clip-path:ellipse(50% 48% at 50% 50%)}
-.flame-wave-left{left:-5%;transform-origin:left center}
-.flame-wave-right{right:-5%;transform-origin:right center;transform:scaleX(-1)}
-.flame-wave-left:before{animation:flameSurgeLeft 1.35s 5.05s cubic-bezier(.12,.76,.18,1) both}
-.flame-wave-right:before{animation:flameSurgeRight 1.35s 5.05s cubic-bezier(.12,.76,.18,1) both}
-.flame-wave-left:after{animation:flameCoreLeft 1.25s 5.1s ease-out both}
-.flame-wave-right:after{animation:flameCoreRight 1.25s 5.1s ease-out both}
-.flame-impact{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#fff8d9;opacity:0;transform:translate(-50%,-50%);box-shadow:0 0 20px 12px #ffe7a8,0 0 70px 35px #ff7021,0 0 150px 70px #d92e12;animation:flameImpact .9s 5.82s ease-out both}
-.ember{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#ffd98b;box-shadow:0 0 12px 4px #ff6a1c;opacity:0}
-.ember-one{--ember-x:-210px;--ember-y:-65px;animation:emberFly .9s 5.8s ease-out both}
-.ember-two{--ember-x:230px;--ember-y:54px;animation:emberFly 1s 5.82s ease-out both}
-.ember-three{--ember-x:-125px;--ember-y:74px;animation:emberFly .85s 5.9s ease-out both}
-.ember-four{--ember-x:145px;--ember-y:-82px;animation:emberFly 1.05s 5.84s ease-out both}
-.precision-name{position:relative;z-index:3;opacity:0;animation:precisionName 1s 6.05s both!important;text-shadow:0 0 22px #f4c16a55}
-@keyframes flameSurgeLeft{0%{opacity:0;transform:translateX(-45%) scaleX(.12) scaleY(.55)}18%{opacity:1}58%{opacity:1;transform:translateX(43%) scaleX(1.08) scaleY(1.12)}100%{opacity:0;transform:translateX(82%) scaleX(.72) scaleY(.2)}}
-@keyframes flameSurgeRight{0%{opacity:0;transform:translateX(45%) scaleX(.12) scaleY(.55)}18%{opacity:1}58%{opacity:1;transform:translateX(-43%) scaleX(1.08) scaleY(1.12)}100%{opacity:0;transform:translateX(-82%) scaleX(.72) scaleY(.2)}}
-@keyframes flameCoreLeft{0%{opacity:0;transform:translateX(-55%) scale(.25, .6)}35%{opacity:1}72%{opacity:.95;transform:translateX(55%) scale(1.15,1.1)}100%{opacity:0;transform:translateX(80%) scale(1.3,.25)}}
-@keyframes flameCoreRight{0%{opacity:0;transform:translateX(55%) scale(.25,.6)}35%{opacity:1}72%{opacity:.95;transform:translateX(-55%) scale(1.15,1.1)}100%{opacity:0;transform:translateX(-80%) scale(1.3,.25)}}
-@keyframes flameImpact{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(8)}}
-@keyframes emberFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--ember-x)),calc(-50% + var(--ember-y))) scale(.1)}}
-@media(max-width:560px){.name-flame-reveal{top:calc(50% + 72px);width:115vw;height:115px}.flame-wave{width:66%}.precision-name{font-size:.92rem;letter-spacing:.18em!important}}
-@media(prefers-reduced-motion:reduce){.name-flame-reveal{display:none}.precision-name{opacity:1;animation:none!important}}
 
 
-/* Homepage name clarity and cinematic fire formed lettering */
-body.home-active .home-name-lockup{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:22px;width:min(100%,1050px);margin:0 auto}
-body.home-active .home-name-lockup h1{font-size:clamp(3.8rem,7.2vw,6.8rem);line-height:.88;letter-spacing:-.085em;text-align:left;white-space:normal;overflow-wrap:normal}
-body.home-active .home-name-lockup h1 em{display:inline-block;font-style:normal}
-body.home-active .home-emblem-inline{width:190px;height:190px;min-height:0}
-@media(max-width:760px){
- body.home-active .home-name-lockup{grid-template-columns:minmax(0,1fr) 112px;gap:6px}
- body.home-active .home-name-lockup h1{font-size:clamp(2.65rem,9.8vw,4.3rem);line-height:.92;letter-spacing:-.09em}
- body.home-active .home-emblem-inline{width:112px;height:132px}
- body.home-active .home-emblem-inline .emblem-plaque{width:100px;height:112px}
-}
-@media(max-width:390px){
- body.home-active .home-name-lockup{grid-template-columns:minmax(0,1fr) 88px;gap:2px}
- body.home-active .home-name-lockup h1{font-size:clamp(2.35rem,9.4vw,3.1rem)}
- body.home-active .home-emblem-inline{width:88px;height:112px}
- body.home-active .home-emblem-inline .emblem-plaque{width:82px;height:96px}
-}
-
-/* Opposing fire fronts collide, then ignite the actual name */
-.name-flame-reveal{top:calc(50% + 112px);width:min(125vw,1500px);height:clamp(180px,34vw,330px);z-index:4;overflow:visible}
-.flame-wave{width:76%;height:100%;filter:blur(.5px);mix-blend-mode:screen}
-.flame-wave:before{background:
+/* Homepage name reveal: opposing fire walls collide to form the name */
+body.home-active .home-name-lockup{position:relative;isolation:isolate}
+.home-name-flame{position:absolute;z-index:2;left:-8%;top:50%;width:82%;height:clamp(150px,22vw,250px);transform:translateY(-50%);pointer-events:none;overflow:visible;isolation:isolate}
+.home-flame-wave{position:absolute;top:0;width:76%;height:100%;opacity:0;mix-blend-mode:screen;filter:blur(.4px)}
+.home-flame-wave:before,.home-flame-wave:after{content:"";position:absolute;inset:0;background:
  radial-gradient(ellipse at 50% 50%,#fffef0 0 2%,#fff0a2 5%,#ffc34f 12%,#ff6a1b 27%,#e52c0b 43%,#75130c 58%,transparent 74%),
  repeating-conic-gradient(from 0deg at 50% 50%,#fff1a6 0deg 3deg,transparent 4deg 9deg,#ff641b 10deg 15deg,transparent 17deg 25deg);
  clip-path:polygon(0 42%,4% 18%,9% 43%,15% 5%,21% 39%,27% 0,33% 42%,39% 8%,45% 38%,51% 0,57% 42%,63% 7%,69% 39%,75% 0,81% 42%,87% 10%,93% 40%,100% 22%,100% 80%,94% 65%,88% 100%,81% 68%,74% 95%,68% 64%,61% 100%,54% 66%,47% 96%,40% 63%,33% 100%,26% 65%,19% 95%,12% 62%,6% 90%,0 66%);
  filter:drop-shadow(0 0 24px #ff741d) drop-shadow(0 0 70px #f33b12)}
-.flame-wave:after{inset:8% 2%;background:radial-gradient(ellipse at 50% 50%,#fffde4 0 5%,#ffe08a 12%,#ff7620 28%,#e32d0d 48%,transparent 70%);filter:blur(5px);clip-path:polygon(0 42%,12% 10%,22% 44%,34% 0,45% 42%,55% 0,66% 42%,78% 5%,89% 42%,100% 15%,100% 80%,88% 65%,77% 100%,66% 64%,55% 100%,44% 65%,33% 100%,22% 66%,11% 95%,0 65%)}
-.flame-wave-left{left:-13%}
-.flame-wave-right{right:-13%}
-.flame-wave-left:before{animation:flameSurgeLeft 1.5s 5.02s cubic-bezier(.08,.78,.12,1) both}
-.flame-wave-right:before{animation:flameSurgeRight 1.5s 5.02s cubic-bezier(.08,.78,.12,1) both}
-.flame-wave-left:after{animation:flameCoreLeft 1.42s 5.08s cubic-bezier(.12,.8,.16,1) both}
-.flame-wave-right:after{animation:flameCoreRight 1.42s 5.08s cubic-bezier(.12,.8,.16,1) both}
-.flame-impact{width:24px;height:24px;box-shadow:0 0 35px 22px #fff3bd,0 0 100px 58px #ff7021,0 0 220px 100px #d92e12;animation:flameImpact 1.15s 5.72s ease-out both}
-.precision-name{z-index:5;position:relative;opacity:0;animation:nameIgnitesFromCollision 1.15s 5.86s cubic-bezier(.16,.8,.18,1) both!important;text-shadow:none!important}
-.precision-name span{display:inline-block;color:#fff1b1;background:linear-gradient(180deg,#fffce2 0%,#ffe18b 24%,#ff8a27 52%,#e63712 76%,#7e180d 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px #ffd36b) drop-shadow(0 0 18px #ff641c) drop-shadow(0 0 38px #e22b0d);animation:fireLetterFlicker .18s 6.1s 5 alternate}
-@keyframes nameIgnitesFromCollision{0%{opacity:0;letter-spacing:.9em;filter:blur(18px);transform:scale(.72)}28%{opacity:1;filter:blur(4px);transform:scale(1.12)}55%{letter-spacing:.12em;filter:blur(0);transform:scale(.98)}100%{opacity:1;letter-spacing:.24em;filter:blur(0);transform:scale(1)}}
-@keyframes fireLetterFlicker{from{filter:drop-shadow(0 0 5px #fff0a1) drop-shadow(0 0 16px #ff641c)}to{filter:drop-shadow(0 0 10px #fff8d2) drop-shadow(0 0 28px #ff3c0b) drop-shadow(0 0 44px #ff9b28)}}
-@media(max-width:560px){.name-flame-reveal{top:calc(50% + 78px);width:145vw;height:190px}.flame-wave{width:82%}.precision-name{font-size:.84rem;letter-spacing:.1em!important}.precision-name span{white-space:nowrap}}
-@media(prefers-reduced-motion:reduce){.precision-name{opacity:1;animation:none!important}.precision-name span{animation:none!important;filter:none}}
+.home-flame-wave:after{inset:8% 2%;background:radial-gradient(ellipse at 50% 50%,#fffde4 0 5%,#ffe08a 12%,#ff7620 28%,#e32d0d 48%,transparent 70%);filter:blur(5px);clip-path:polygon(0 42%,12% 10%,22% 44%,34% 0,45% 42%,55% 0,66% 42%,78% 5%,89% 42%,100% 15%,100% 80%,88% 65%,77% 100%,66% 64%,55% 100%,44% 65%,33% 100%,22% 66%,11% 95%,0 65%)}
+.home-flame-left{left:-12%}
+.home-flame-right{right:-12%;transform:scaleX(-1)}
+.home-flame-left:before{animation:homeFireFromLeft 1.65s 8.15s cubic-bezier(.08,.78,.12,1) both}
+.home-flame-right:before{animation:homeFireFromRight 1.65s 8.15s cubic-bezier(.08,.78,.12,1) both}
+.home-flame-left:after{animation:homeFireCoreLeft 1.55s 8.2s cubic-bezier(.12,.8,.16,1) both}
+.home-flame-right:after{animation:homeFireCoreRight 1.55s 8.2s cubic-bezier(.12,.8,.16,1) both}
+.home-flame-impact{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:#fff8d9;opacity:0;transform:translate(-50%,-50%);box-shadow:0 0 35px 22px #fff3bd,0 0 100px 58px #ff7021,0 0 220px 100px #d92e12;animation:homeFireImpact 1.1s 9.02s ease-out both}
+.home-ember{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#ffd98b;box-shadow:0 0 12px 4px #ff6a1c;opacity:0}
+.home-ember-one{--x:-190px;--y:-55px;animation:homeEmber .95s 9.02s ease-out both}
+.home-ember-two{--x:210px;--y:48px;animation:homeEmber 1s 9.04s ease-out both}
+.home-ember-three{--x:-110px;--y:65px;animation:homeEmber .9s 9.1s ease-out both}
+.home-ember-four{--x:140px;--y:-70px;animation:homeEmber 1s 9.06s ease-out both}
+body.home-active .home-fire-name{position:relative;z-index:3;animation:homeNameIgnites 1.05s 9.08s cubic-bezier(.16,.8,.18,1) both;text-shadow:0 0 0 transparent}
+body.home-active .home-fire-name em{color:inherit}
+@keyframes homeFireFromLeft{0%{opacity:0;transform:translateX(-65%) scaleX(.1) scaleY(.45)}18%{opacity:1}58%{opacity:1;transform:translateX(70%) scaleX(1.12) scaleY(1.12)}100%{opacity:0;transform:translateX(125%) scaleX(.7) scaleY(.2)}}
+@keyframes homeFireFromRight{0%{opacity:0;transform:translateX(65%) scaleX(.1) scaleY(.45)}18%{opacity:1}58%{opacity:1;transform:translateX(-70%) scaleX(1.12) scaleY(1.12)}100%{opacity:0;transform:translateX(-125%) scaleX(.7) scaleY(.2)}}
+@keyframes homeFireCoreLeft{0%{opacity:0;transform:translateX(-65%) scale(.2,.5)}35%{opacity:1}72%{opacity:.95;transform:translateX(70%) scale(1.15,1.1)}100%{opacity:0;transform:translateX(120%) scale(1.3,.2)}}
+@keyframes homeFireCoreRight{0%{opacity:0;transform:translateX(65%) scale(.2,.5)}35%{opacity:1}72%{opacity:.95;transform:translateX(-70%) scale(1.15,1.1)}100%{opacity:0;transform:translateX(-120%) scale(1.3,.2)}}
+@keyframes homeFireImpact{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(8)}}
+@keyframes homeEmber{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.1)}}
+@keyframes homeNameIgnites{0%{text-shadow:0 0 0 transparent;filter:brightness(1)}22%{text-shadow:0 0 18px #fff1a1,0 0 48px #ff641c,0 0 85px #e22b0d;filter:brightness(1.8)}65%{text-shadow:0 0 10px #ffe4a1,0 0 28px #ff641c;filter:brightness(1.25)}100%{text-shadow:0 0 5px #d5b98755;filter:brightness(1)}}
+@media(max-width:760px){.home-name-flame{left:-8%;width:84%;height:160px}}
+@media(max-width:420px){.home-name-flame{left:-10%;width:88%;height:130px}}
+@media(prefers-reduced-motion:reduce){.home-name-flame{display:none}body.home-active .home-fire-name{animation:none!important}}
