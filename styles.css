@@ -1118,3 +1118,83 @@ body.home-active .home-logo-lockup .home-fire-name{
   body.home-active .home-logo-lockup .home-name-flame .home-ember{display:none!important;animation:none!important}
   body.home-active .home-logo-lockup .home-fire-name{animation:none!important;opacity:1;filter:none;text-shadow:none}
 }
+
+
+/* Complete homepage layout rebuild: editorial identity and clear storytelling */
+body.home-active #app{overflow:clip}
+body.home-active .home-stage.home-rebuild-hero{
+ min-height:min(880px,calc(100svh - 76px));padding:clamp(34px,5vw,72px) clamp(6vw,9vw,150px) 30px;
+ display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;
+}
+.home-rebuild-hero .home-stage-top{position:relative;z-index:2;margin:0 auto;width:min(100%,1320px)}
+.home-rebuild-hero .home-rebuild-hero-inner{
+ position:relative;z-index:2;width:min(100%,1320px);margin:0 auto;display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(360px,.92fr);align-items:center;gap:clamp(34px,6vw,100px);
+ padding:clamp(40px,7vh,90px) 0;
+}
+.home-rebuild-copy{max-width:620px}
+.home-rebuild-copy>.eyebrow{margin-bottom:28px}
+.home-rebuild-intro-line{font-size:clamp(3rem,6.4vw,6.7rem);line-height:.96;letter-spacing:-.075em;font-weight:600;margin:0 0 28px;max-width:720px}
+.home-rebuild-intro-line em{font-family:Georgia,serif;font-weight:400;color:var(--accent);letter-spacing:-.07em}
+.home-rebuild-copy .home-stage-description{max-width:48ch;font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.9;color:var(--muted);margin:0 0 30px}
+.home-rebuild-copy .hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.home-rebuild-meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:clamp(36px,6vh,65px);padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.58rem;font-weight:800;letter-spacing:.13em}
+.home-rebuild-signature{position:relative;min-width:0;padding:24px 0}
+.home-rebuild-signature .home-name-lockup.home-logo-lockup{width:100%;max-width:560px;gap:13px}
+.home-rebuild-signature .home-logo-lockup .home-emblem-inline{width:clamp(150px,17vw,205px);height:clamp(150px,17vw,205px)}
+.home-rebuild-signature .home-logo-lockup .home-fire-name{font-size:clamp(3.25rem,6.3vw,6rem);line-height:.9;letter-spacing:-.085em}
+.home-rebuild-signature .home-logo-lockup .home-wordmark{font-size:clamp(1.05rem,1.5vw,1.35rem)}
+.home-rebuild-signature .home-logo-lockup .home-name-flame{width:120%;height:clamp(160px,20vw,250px);top:70%}
+.home-rebuild-signature-caption{display:flex;justify-content:space-between;gap:15px;max-width:480px;margin:18px auto 0;padding-top:12px;border-top:1px solid var(--line);font-size:.55rem;letter-spacing:.16em;color:var(--muted)}
+.home-rebuild-hero .home-stage-foot{position:relative;z-index:2;width:min(100%,1320px);margin:0 auto}
+.home-rebuild-introduction{width:min(100% - 12vw,1280px);margin-inline:auto;grid-template-columns:.55fr 1.5fr .7fr;gap:clamp(25px,5vw,80px);padding-block:clamp(80px,12vw,155px)}
+.home-rebuild-introduction h2{font-size:clamp(2.7rem,5.3vw,5.2rem)}
+.home-rebuild-introduction .intro-side-note{align-self:end}
+.home-rebuild-focus{width:min(100% - 12vw,1280px);margin:0 auto;padding-block:clamp(70px,10vw,130px)}
+.home-rebuild-focus .home-focus-heading{align-items:end;margin-bottom:42px}
+.home-rebuild-focus .home-focus-heading h2{font-size:clamp(2.7rem,5vw,5rem)}
+.home-rebuild-focus .focus-mosaic{gap:14px}
+.home-rebuild-focus .focus-tile{min-height:300px}
+.home-rebuild-manifesto{width:min(100% - 12vw,1280px);margin:0 auto;padding-block:clamp(90px,12vw,155px)}
+.home-rebuild-values{width:min(100% - 12vw,1280px);margin:0 auto;padding-block:clamp(80px,10vw,130px)}
+.home-rebuild-work,.home-rebuild-journal{width:min(100% - 12vw,1280px);margin:0 auto;padding-block:clamp(75px,9vw,115px)}
+.home-rebuild-work .home-work-note{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.home-rebuild-work .home-work-note p{margin:0;max-width:45ch}
+.home-rebuild-journal .home-journal-entries{margin:28px 0}
+.home-rebuild-end{margin-top:35px;min-height:580px;padding:clamp(70px,10vw,130px) 24px}
+.home-rebuild-end h2{font-size:clamp(3.2rem,7vw,6.5rem)}
+@media(max-width:900px){
+ body.home-active .home-stage.home-rebuild-hero{min-height:auto;padding:35px 6vw 25px}
+ .home-rebuild-hero .home-rebuild-hero-inner{grid-template-columns:1fr;gap:35px;padding:65px 0 50px}
+ .home-rebuild-copy{max-width:760px}
+ .home-rebuild-signature{width:min(100%,620px);margin:0 auto}
+ .home-rebuild-signature .home-logo-lockup .home-emblem-inline{width:170px;height:170px}
+ .home-rebuild-signature .home-logo-lockup .home-fire-name{font-size:clamp(3.4rem,9vw,5.7rem)}
+ .home-rebuild-introduction{grid-template-columns:1fr 2fr;gap:25px}
+ .home-rebuild-introduction .intro-side-note{grid-column:2}
+}
+@media(max-width:600px){
+ body.home-active .home-stage.home-rebuild-hero{padding:25px 6vw 22px}
+ .home-rebuild-hero .home-stage-top{font-size:.52rem;letter-spacing:.1em}
+ .home-rebuild-hero .home-rebuild-hero-inner{padding:55px 0 35px;gap:24px}
+ .home-rebuild-intro-line{font-size:clamp(2.9rem,12vw,4.6rem);margin-bottom:20px}
+ .home-rebuild-copy .home-stage-description{font-size:.95rem;line-height:1.8}
+ .home-rebuild-copy .hero-actions{gap:16px}
+ .home-rebuild-meta{gap:9px 12px;font-size:.49rem;margin-top:30px}
+ .home-rebuild-signature .home-logo-lockup .home-emblem-inline{width:138px;height:138px}
+ .home-rebuild-signature .home-logo-lockup .home-fire-name{font-size:clamp(2.7rem,10.7vw,4.3rem)}
+ .home-rebuild-signature .home-logo-lockup .home-name-flame{height:145px;width:145%}
+ .home-rebuild-signature-caption{font-size:.48rem}
+ .home-rebuild-introduction,.home-rebuild-focus,.home-rebuild-manifesto,.home-rebuild-values,.home-rebuild-work,.home-rebuild-journal{width:88%;padding-block:65px}
+ .home-rebuild-introduction{grid-template-columns:1fr;gap:24px}
+ .home-rebuild-introduction .intro-side-note{grid-column:auto}
+ .home-rebuild-introduction h2,.home-rebuild-focus .home-focus-heading h2{font-size:clamp(2.55rem,10vw,3.6rem)}
+ .home-rebuild-focus .home-focus-heading{display:block}
+ .home-rebuild-focus .focus-tile{min-height:260px}
+ .home-rebuild-work .home-work-note{display:block}
+ .home-rebuild-work .home-work-note p{margin:18px 0}
+ .home-rebuild-end{min-height:500px;padding:75px 6vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-rebuild-hero *{scroll-behavior:auto}
+}
