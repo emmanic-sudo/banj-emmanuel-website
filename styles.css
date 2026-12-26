@@ -950,3 +950,45 @@ body.home-active .home-stage-copy{width:100%;max-width:1120px;margin:0 auto}
 @keyframes emberFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--ember-x)),calc(-50% + var(--ember-y))) scale(.1)}}
 @media(max-width:560px){.name-flame-reveal{top:calc(50% + 72px);width:115vw;height:115px}.flame-wave{width:66%}.precision-name{font-size:.92rem;letter-spacing:.18em!important}}
 @media(prefers-reduced-motion:reduce){.name-flame-reveal{display:none}.precision-name{opacity:1;animation:none!important}}
+
+
+/* Homepage name clarity and cinematic fire formed lettering */
+body.home-active .home-name-lockup{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:22px;width:min(100%,1050px);margin:0 auto}
+body.home-active .home-name-lockup h1{font-size:clamp(3.8rem,7.2vw,6.8rem);line-height:.88;letter-spacing:-.085em;text-align:left;white-space:normal;overflow-wrap:normal}
+body.home-active .home-name-lockup h1 em{display:inline-block;font-style:normal}
+body.home-active .home-emblem-inline{width:190px;height:190px;min-height:0}
+@media(max-width:760px){
+ body.home-active .home-name-lockup{grid-template-columns:minmax(0,1fr) 112px;gap:6px}
+ body.home-active .home-name-lockup h1{font-size:clamp(2.65rem,9.8vw,4.3rem);line-height:.92;letter-spacing:-.09em}
+ body.home-active .home-emblem-inline{width:112px;height:132px}
+ body.home-active .home-emblem-inline .emblem-plaque{width:100px;height:112px}
+}
+@media(max-width:390px){
+ body.home-active .home-name-lockup{grid-template-columns:minmax(0,1fr) 88px;gap:2px}
+ body.home-active .home-name-lockup h1{font-size:clamp(2.35rem,9.4vw,3.1rem)}
+ body.home-active .home-emblem-inline{width:88px;height:112px}
+ body.home-active .home-emblem-inline .emblem-plaque{width:82px;height:96px}
+}
+
+/* Opposing fire fronts collide, then ignite the actual name */
+.name-flame-reveal{top:calc(50% + 112px);width:min(125vw,1500px);height:clamp(180px,34vw,330px);z-index:4;overflow:visible}
+.flame-wave{width:76%;height:100%;filter:blur(.5px);mix-blend-mode:screen}
+.flame-wave:before{background:
+ radial-gradient(ellipse at 50% 50%,#fffef0 0 2%,#fff0a2 5%,#ffc34f 12%,#ff6a1b 27%,#e52c0b 43%,#75130c 58%,transparent 74%),
+ repeating-conic-gradient(from 0deg at 50% 50%,#fff1a6 0deg 3deg,transparent 4deg 9deg,#ff641b 10deg 15deg,transparent 17deg 25deg);
+ clip-path:polygon(0 42%,4% 18%,9% 43%,15% 5%,21% 39%,27% 0,33% 42%,39% 8%,45% 38%,51% 0,57% 42%,63% 7%,69% 39%,75% 0,81% 42%,87% 10%,93% 40%,100% 22%,100% 80%,94% 65%,88% 100%,81% 68%,74% 95%,68% 64%,61% 100%,54% 66%,47% 96%,40% 63%,33% 100%,26% 65%,19% 95%,12% 62%,6% 90%,0 66%);
+ filter:drop-shadow(0 0 24px #ff741d) drop-shadow(0 0 70px #f33b12)}
+.flame-wave:after{inset:8% 2%;background:radial-gradient(ellipse at 50% 50%,#fffde4 0 5%,#ffe08a 12%,#ff7620 28%,#e32d0d 48%,transparent 70%);filter:blur(5px);clip-path:polygon(0 42%,12% 10%,22% 44%,34% 0,45% 42%,55% 0,66% 42%,78% 5%,89% 42%,100% 15%,100% 80%,88% 65%,77% 100%,66% 64%,55% 100%,44% 65%,33% 100%,22% 66%,11% 95%,0 65%)}
+.flame-wave-left{left:-13%}
+.flame-wave-right{right:-13%}
+.flame-wave-left:before{animation:flameSurgeLeft 1.5s 5.02s cubic-bezier(.08,.78,.12,1) both}
+.flame-wave-right:before{animation:flameSurgeRight 1.5s 5.02s cubic-bezier(.08,.78,.12,1) both}
+.flame-wave-left:after{animation:flameCoreLeft 1.42s 5.08s cubic-bezier(.12,.8,.16,1) both}
+.flame-wave-right:after{animation:flameCoreRight 1.42s 5.08s cubic-bezier(.12,.8,.16,1) both}
+.flame-impact{width:24px;height:24px;box-shadow:0 0 35px 22px #fff3bd,0 0 100px 58px #ff7021,0 0 220px 100px #d92e12;animation:flameImpact 1.15s 5.72s ease-out both}
+.precision-name{z-index:5;position:relative;opacity:0;animation:nameIgnitesFromCollision 1.15s 5.86s cubic-bezier(.16,.8,.18,1) both!important;text-shadow:none!important}
+.precision-name span{display:inline-block;color:#fff1b1;background:linear-gradient(180deg,#fffce2 0%,#ffe18b 24%,#ff8a27 52%,#e63712 76%,#7e180d 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px #ffd36b) drop-shadow(0 0 18px #ff641c) drop-shadow(0 0 38px #e22b0d);animation:fireLetterFlicker .18s 6.1s 5 alternate}
+@keyframes nameIgnitesFromCollision{0%{opacity:0;letter-spacing:.9em;filter:blur(18px);transform:scale(.72)}28%{opacity:1;filter:blur(4px);transform:scale(1.12)}55%{letter-spacing:.12em;filter:blur(0);transform:scale(.98)}100%{opacity:1;letter-spacing:.24em;filter:blur(0);transform:scale(1)}}
+@keyframes fireLetterFlicker{from{filter:drop-shadow(0 0 5px #fff0a1) drop-shadow(0 0 16px #ff641c)}to{filter:drop-shadow(0 0 10px #fff8d2) drop-shadow(0 0 28px #ff3c0b) drop-shadow(0 0 44px #ff9b28)}}
+@media(max-width:560px){.name-flame-reveal{top:calc(50% + 78px);width:145vw;height:190px}.flame-wave{width:82%}.precision-name{font-size:.84rem;letter-spacing:.1em!important}.precision-name span{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.precision-name{opacity:1;animation:none!important}.precision-name span{animation:none!important;filter:none}}
