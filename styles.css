@@ -884,3 +884,36 @@ body:not(.home-active) .page .text-link{display:inline-flex;align-items:center;g
 .home-wordmark,.cinematic-wordmark{display:flex;align-items:center;justify-content:center;gap:.18em}
 .home-wordmark .brand-inline-mark,.cinematic-wordmark .brand-inline-mark{width:1.1em;height:.9em;color:var(--accent,#c5a36a)}
 .loading .brand-mark{margin:0 auto 16px}
+
+/* Homepage hero: place the signature emblem beside the name */
+body.home-active .home-stage-main{grid-template-columns:minmax(0,1fr);gap:0}
+body.home-active .home-stage-copy{width:100%;max-width:1120px;margin:0 auto}
+.home-name-lockup{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:28px;max-width:1050px}
+.home-name-lockup h1{margin:25px 0 20px}
+.home-emblem-inline{height:190px;width:190px;margin:0;min-height:0}
+.home-emblem-inline .emblem-ring{width:92%;border-color:rgba(184,148,91,.5)}
+.home-emblem-inline .emblem-plaque{width:148px;height:158px;aspect-ratio:auto;transform:rotate(0);animation:plaqueFloat 6s ease-in-out infinite}
+.home-emblem-inline .emblem-plaque:before{inset:10px}
+.home-emblem-inline .emblem-plaque svg{width:68%;margin-top:8px}
+.home-emblem-inline .emblem-plaque b{top:37%;font-size:3.2rem}
+.home-emblem-inline .emblem-plaque span,.home-emblem-inline .emblem-plaque small{font-size:.42rem}
+.home-emblem-inline .emblem-plaque small{margin-top:7px}
+.home-stage-copy>.emblem-explorer{position:static;left:auto;top:auto;transform:none;width:min(520px,100%);margin:22px 0 0;text-align:left}
+.home-stage-copy>.emblem-explorer .emblem-explorer-tabs{justify-content:flex-start}
+.home-stage-copy>.emblem-explorer .emblem-explorer-copy{margin-left:0}
+@media(max-width:760px){
+ .home-name-lockup{grid-template-columns:minmax(0,1fr) 125px;gap:8px}
+ .home-emblem-inline{width:125px;height:145px}
+ .home-emblem-inline .emblem-plaque{width:108px;height:120px}
+ .home-emblem-inline .emblem-plaque span,.home-emblem-inline .emblem-plaque small{font-size:.34rem;letter-spacing:.12em}
+ .home-emblem-inline .emblem-plaque b{font-size:2.5rem}
+ .home-emblem-inline .emblem-plaque:before{inset:8px}
+ .home-name-lockup h1{font-size:clamp(3.2rem,11vw,5.7rem);letter-spacing:-.09em}
+ body.home-active .home-stage-main{padding-top:45px}
+}
+@media(max-width:420px){
+ .home-name-lockup{grid-template-columns:minmax(0,1fr) 100px;gap:4px}
+ .home-emblem-inline{width:100px;height:120px}
+ .home-emblem-inline .emblem-plaque{width:88px;height:100px}
+ .home-name-lockup h1{font-size:clamp(2.8rem,10.8vw,4rem)}
+}
