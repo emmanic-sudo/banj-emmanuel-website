@@ -1290,3 +1290,11 @@ body::after{
 @media(prefers-reduced-motion:reduce){
  .principle-track{animation:none}
 }
+
+/* Keep the signature entirely typographic: no flame, glow or ignition animation */
+body.home-active .home-logo-lockup .home-fire-name{
+ animation:none!important;filter:none!important;text-shadow:none!important;opacity:1!important
+}
+body.home-active .home-logo-lockup .home-name-flame,
+body.home-active .home-logo-lockup .home-name-flame::before,
+body.home-active .home-logo-lockup .home-name-flame::after{display:none!important;animation:none!important}
