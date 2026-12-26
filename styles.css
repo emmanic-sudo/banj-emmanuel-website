@@ -1347,3 +1347,21 @@ body.home-active .home-logo-lockup .home-name-flame::after{display:none!importan
  .cta-quick-links{gap:14px 19px;margin-top:23px}
  .home-end-v3 .end-signature{margin-top:35px}
 }
+
+
+/* Lightweight global experience enhancements */
+.scroll-progress{position:fixed;inset:0 auto auto 0;width:100%;height:2px;z-index:1000;pointer-events:none}
+.scroll-progress span{display:block;width:0;height:100%;background:var(--accent);transition:width .08s linear}
+.footer-status{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin-top:8px;color:#d0c3a9;font-size:.65rem;letter-spacing:.045em}
+.footer-status .status-dot{font-size:.58rem;color:#9aa987}
+.copy-email-button{width:34px;height:34px;display:inline-grid;place-items:center;margin:0 0 0 8px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:transparent;color:#d8c6a4;cursor:pointer;vertical-align:middle;transition:background .2s,border-color .2s,transform .2s}
+.copy-email-button:hover{background:rgba(197,163,106,.13);border-color:var(--accent);transform:translateY(-1px)}
+.copy-email-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.site-toast{position:fixed;left:50%;bottom:28px;z-index:1001;transform:translate(-50%,12px);padding:11px 17px;border:1px solid rgba(197,163,106,.4);background:#292b2d;color:#f8f7f3;font-size:.76rem;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.site-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.back-to-top{position:fixed;right:22px;bottom:22px;z-index:90;width:44px;height:44px;border:1px solid rgba(197,163,106,.65);border-radius:50%;background:rgba(248,247,243,.94);color:var(--ink);font-size:1.25rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .25s ease,visibility .25s ease,transform .25s ease}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.reveal-on-scroll{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s ease-out}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.reveal-on-scroll{opacity:1!important;transform:none!important;transition:none!important}.back-to-top,.site-toast,.scroll-progress span{transition:none!important}}
+@media(max-width:760px){.footer-status{line-height:1.7;flex-wrap:wrap}.back-to-top{right:16px;bottom:16px;width:42px;height:42px}.site-toast{bottom:18px;white-space:nowrap}}
